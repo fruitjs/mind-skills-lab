@@ -1,5 +1,6 @@
 // On-device interpretation of Brain Lab results. Nothing is sent anywhere.
-const log = (k) => store.get('brain-log-' + k, []);
+const ONLY_STD = new URLSearchParams(location.search).get('std') === '1';
+const log = (k) => store.get('brain-log-' + k, []).filter((e) => !ONLY_STD || e.std);
 const median = (a) => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : Math.round(((s[m - 1] + s[m]) / 2) * 10) / 10; };
 const P = getProfile() || {};
 const age = P.age, edu = P.eduYears, touch = /Touch/.test(P.device || '');
@@ -169,3 +170,8 @@ $('#csv').addEventListener('click', () => save(csv(), `mind-skills-results-${new
 $('#txt').addEventListener('click', () => save(interpretationText(), `mind-skills-interpretation-${new Date().toISOString().slice(0, 10)}.txt`, 'text/plain'));
 
 renderProfile(); renderOverall(); renderDomains();
+(function stdToggle() {
+  const cb = el('input', { type: 'checkbox', id: 'onlystd', style: 'width:auto;margin-right:8px' }); cb.checked = ONLY_STD;
+  cb.addEventListener('change', () => { location.search = cb.checked ? '?std=1' : ''; });
+  $('#domains').before(el('label', { for: 'onlystd', style: 'display:flex;align-items:center;font-weight:500;margin:0 0 8px' }, cb, 'Only use sessions run in standardised mode'));
+})();

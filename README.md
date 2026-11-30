@@ -32,6 +32,13 @@ The home page groups activities by how long they take:
 - **My progress** (`progress.html`) shows everything saved in the browser. You can email it (this opens your own mail app with a summary filled in), download it, copy it, or reset some or all of it.
 - **For clinicians** (`clinicians.html`) covers the model behind each activity, how to use it with clients, and cautions.
 
+## Results, standardised mode and data collection
+
+- **Results** (`results.html`): an on-device, domain-by-domain interpretation against broad reference ranges and your own trend, with a CSV export. It is not diagnostic.
+- **Profile:** optional age, gender, education, handedness, language, device, sleep and colour vision, attached to each session.
+- **Standardised mode:** same instructions for everyone, practice trials, seeded trial orders and layouts, full screen, and a frame-rate check.
+- **Google Sheet saving:** optional and opt-in. See [docs/google-sheets-setup.md](docs/google-sheets-setup.md).
+
 ## Important
 
 This site is **educational, not therapy**. It does not diagnose or treat anything and does not replace a qualified professional. EMDR is only explained here and should never be self-administered. Trauma-focused exposure belongs with a trained therapist.

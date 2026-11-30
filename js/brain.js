@@ -134,10 +134,57 @@ document.addEventListener('keydown', (e) => {
 });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const mean = (a) => (a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : 0);
-function intro(box, text, label, go) {
-  box.innerHTML = '';
-  box.append(el('div', { class: 'stage' }, el('p', {}, text), el('button', { onclick: go }, label)));
+// ---------- Standardised mode, practice, seeding, sharing ----------
+let STD = store.get('std-mode', false), PRACTICE = false, CUR = null, FPS = null;
+const NATIVE_RANDOM = Math.random;
+function seeded(str) {
+  let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  let a = h >>> 0;
+  return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
+const cap = (n) => (PRACTICE ? Math.min(n, 6) : n);
+(function measureFrames() {
+  const ts = []; const f = (t) => { ts.push(t); if (ts.length < 40) requestAnimationFrame(f); else { const d = ts.slice(1).map((x, i) => x - ts[i]).sort((a, b) => a - b); FPS = Math.round(1000 / d[d.length >> 1]); } };
+  requestAnimationFrame(f);
+})();
+const coarseOnly = () => matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
+function intro(box, text, label, go, practice) {
+  box.innerHTML = '';
+  const start = (isPractice) => () => {
+    PRACTICE = isPractice;
+    CUR = { box, go: start(false) };
+    Math.random = STD ? seeded(label + (isPractice ? ':practice' : '')) : NATIVE_RANDOM;
+    if (STD && !isPractice && document.fullscreenEnabled && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    go();
+  };
+  const btns = el('div', { class: 'row', style: 'justify-content:center' });
+  practice = practice || /^Start (Stroop|Emotional|Flanker|Go \/ No-Go|\d-back|threat)/.test(label);
+  if (STD && practice) btns.append(el('button', { class: 'ghost', onclick: start(true) }, 'Practice first (not scored)'));
+  btns.append(el('button', { onclick: start(false) }, label));
+  const warn = STD && coarseOnly() ? el('p', { class: 'meta', style: 'color:var(--warn)' }, 'Standardised mode expects a keyboard or mouse. Touch timing is less precise, so this session will be flagged.') : '';
+  box.append(el('div', { class: 'stage' }, STD ? el('span', { class: 'chip region' }, 'Standardised protocol') : '', el('p', {}, text), warn, btns));
+}
+function practiceDone() {
+  const c = CUR; if (!c) return;
+  setTimeout(() => {
+    PRACTICE = false;
+    c.box.innerHTML = '';
+    c.box.append(el('div', { class: 'stage' }, el('h3', {}, 'Practice finished'), el('p', {}, 'That round was not saved. When you are ready, start the real test. It has more trials and will be scored.'), el('button', { onclick: c.go }, 'Start the real test')));
+  }, 0);
+}
+function shareResult(k, entry) {
+  const cfg = window.SHEET_CONFIG || {};
+  if (!cfg.endpoint || store.get('share-consent', null) !== 'yes') return;
+  const { t, p, ...metrics } = entry;
+  const body = { pid: participantId(), task: k, time: new Date(t).toISOString(), std: !!entry.std, fps: entry.fps || '', profile: getProfile ? getProfile() || {} : {}, metrics };
+  try { fetch(cfg.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).catch(() => {}); } catch {}
+}
+function participantId() {
+  let id = store.get('pid', null);
+  if (!id) { id = 'P-' + Array.from(crypto.getRandomValues(new Uint8Array(4))).map((b) => b.toString(16).padStart(2, '0')).join('').toUpperCase(); store.set('pid', id); }
+  return id;
+}
+
 const stageEl = (box, i, n) => {
   box.innerHTML = '';
   if (n) box.append(el('div', { class: 'row tprog', style: 'margin:0 auto 8px;gap:8px' }, el('div', { class: 'progress', style: 'flex:1' }, el('div', { style: `width:${(i / n) * 100}%` })), el('span', { class: 'meta' }, `${i + 1} / ${n}`)));
@@ -165,7 +212,10 @@ const LOGS = {
 };
 const logGet = (k) => store.get('brain-log-' + k, []);
 function logAdd(k, e) {
-  const l = logGet(k); l.push({ t: Date.now(), ...e, p: typeof profileSnap === 'function' ? profileSnap() : {} }); store.set('brain-log-' + k, l.slice(-100));
+  if (PRACTICE) return practiceDone();
+  const entry = { t: Date.now(), ...e, p: typeof profileSnap === 'function' ? profileSnap() : {}, std: STD, fps: FPS };
+  const l = logGet(k); l.push(entry); store.set('brain-log-' + k, l.slice(-100));
+  shareResult(k, entry);
   renderProgress(k);
 }
 function sparkline(vals) {
@@ -222,7 +272,7 @@ function stroop(box, done, n = 24, mode) {
       if (emo) { const cong = i % 2 === 1; return { ink, text: cong ? neu[i % neu.length] : thr[i % thr.length], cong }; }
       const word = i % 2 ? ink : (ink + 1 + Math.floor(Math.random() * 3)) % 4;
       return { ink, text: INK[word][0], cong: ink === word };
-    }));
+    })).slice(0, cap(n));
     const res = [];
     for (const [ti, t] of trials.entries()) {
       if (my !== runId) return;
@@ -266,7 +316,7 @@ const stat = (label, v) => el('div', { class: 'stat' }, el('div', { class: 'v' }
 function gonogo(box, done, n = 40) {
   intro(box, `${n} shapes. Respond quickly to green circles, hold back on red squares.`, 'Start Go / No-Go', async () => {
     const my = ++runId;
-    const trials = shuffle(Array.from({ length: n }, (_, i) => i < n * 0.75));
+    const trials = shuffle(Array.from({ length: n }, (_, i) => i < n * 0.75)).slice(0, cap(n));
     let hits = 0, misses = 0, fa = 0; const rts = [];
     for (const [ti, go] of trials.entries()) {
       if (my !== runId) return;
@@ -335,7 +385,7 @@ function nback(box, done, n = 24, level) {
     const my = ++runId;
     const L = 'BCDFGHJKLMNPQRST'.split('');
     const seq = [];
-    for (let i = 0; i < n + k; i++) {
+    for (let i = 0; i < cap(n) + k; i++) {
       if (i >= k && Math.random() < 0.33) seq.push(seq[i - k]);
       else { let c; do { c = L[Math.floor(Math.random() * L.length)]; } while (i >= k && c === seq[i - k]); seq.push(c); }
     }
@@ -409,7 +459,7 @@ function pairs() {
 function threat(box, done, n = 12) {
   intro(box, `${n} grids of faces. Click the one face that is different.`, 'Start threat search', async () => {
     const my = ++runId; const res = [];
-    const types = shuffle(Array.from({ length: n }, (_, i) => i % 2 === 0));
+    const types = shuffle(Array.from({ length: n }, (_, i) => i % 2 === 0)).slice(0, cap(n));
     for (const [ti, angryTarget] of types.entries()) {
       if (my !== runId) return;
       const s = stageEl(box, ti, types.length);
@@ -443,10 +493,10 @@ function threat(box, done, n = 12) {
 function flanker(box, done, n = 32) {
   intro(box, `${n} rows of arrows. Respond to the middle arrow only.`, 'Start Flanker', async () => {
     const my = ++runId; const res = [];
-    const trials = shuffle(Array.from({ length: n }, (_, i) => ({ dir: i % 2 ? 'R' : 'L', cong: (i >> 1) % 2 === 0 })));
+    const trials = shuffle(Array.from({ length: n }, (_, i) => ({ dir: i % 2 ? 'R' : 'L', cong: (i >> 1) % 2 === 0 }))).slice(0, cap(n));
     for (const [ti, t] of trials.entries()) {
       if (my !== runId) return;
-      const s = stageEl(box, ti, n);
+      const s = stageEl(box, ti, trials.length);
       s.append(el('div', { class: 'stim', style: 'opacity:.3' }, '+')); await wait(400 + Math.random() * 300);
       if (my !== runId) return;
       s.innerHTML = '';
@@ -527,6 +577,7 @@ function trail(box) {
 }
 function runTrail(box, part, acc) {
   const my = ++runId;
+  Math.random = STD ? seeded('trail:' + part) : NATIVE_RANDOM;
   const labels = part === 'A' ? Array.from({ length: 25 }, (_, i) => String(i + 1))
     : Array.from({ length: 25 }, (_, i) => (i % 2 ? 'ABCDEFGHIJKL'[(i - 1) / 2] : String(i / 2 + 1)));
   const pts = layout(25);
@@ -729,6 +780,31 @@ function history() {
 // ---------- Init ----------
 setupTabs();
 if (typeof profileGate === 'function') profileGate($('#gate'));
+function renderSettings() {
+  const host = $('#settings'); host.innerHTML = '';
+  const cb = el('input', { type: 'checkbox', id: 'std', style: 'width:auto;margin-right:8px' }); cb.checked = STD;
+  cb.addEventListener('change', () => { STD = cb.checked; store.set('std-mode', STD); runId++; keyHandler = null; location.reload(); });
+  host.append(el('div', { class: 'row', style: 'gap:6px' }, el('label', { for: 'std', style: 'margin:0;display:flex;align-items:center' }, cb, 'Standardised mode'), el('span', { class: 'meta' }, STD ? '· on' : '· off')),
+    el('p', { class: 'meta', style: 'margin:6px 0 0' }, 'Use it for research or repeated testing. Everyone gets the same instructions, an optional practice round, identical trial orders and Trail Making layouts, and full screen. Each session is flagged with the frame rate as a timing check' + (FPS ? ` (this screen: about ${FPS} Hz)` : '') + '. Use a keyboard or mouse in a quiet room.'));
+  const cfg = window.SHEET_CONFIG || {};
+  if (cfg.endpoint) {
+    const c = store.get('share-consent', null);
+    const box = el('div', { class: 'feedback', style: 'margin-top:12px' });
+    if (c === null) {
+      box.append(el('b', {}, 'Share your results with the researcher? '),
+        'If you agree, each finished task sends your scores, profile and an anonymous code to a Google Sheet owned by the site author. It does not send your name, email or anything you typed in other exercises. You can stop at any time here. ',
+        el('div', { class: 'row', style: 'margin-top:8px' },
+          el('button', { onclick: () => { store.set('share-consent', 'yes'); renderSettings(); } }, 'Yes, share anonymously'),
+          el('button', { class: 'ghost', onclick: () => { store.set('share-consent', 'no'); renderSettings(); } }, 'No, keep on this device')));
+    } else {
+      box.append(c === 'yes' ? `Sharing anonymous results is ON. Your participant code is ${participantId()}; quote it if you want your data removed. ` : 'Results stay on this device. ',
+        el('button', { class: 'ghost', style: 'padding:4px 10px', onclick: () => { store.set('share-consent', c === 'yes' ? 'no' : 'yes'); renderSettings(); } }, c === 'yes' ? 'Stop sharing' : 'Start sharing'));
+    }
+    host.append(box);
+  }
+}
+setTimeout(renderSettings, 800);
+renderSettings();
 renderMap();
 stroop($('#stroop'));
 gonogo($('#gonogo'));
