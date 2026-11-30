@@ -169,3 +169,49 @@ const NEEDS = [
 const RISK = { id: 'risk', l: 'Thoughts of suicide or self-harm', s: 'Thinking about ending your life or hurting yourself.' };
 
 function needsFor(actId) { return NEEDS.filter((n) => n.items.some(([a]) => a === actId)).map((n) => n.l); }
+
+// Specific symptoms, each linked to the needs it most reflects (weight 1 = main, 0.5 = partly).
+const SYMPTOMS = [
+  ['sad', 'Feeling sad, empty or flat most of the day', { mood: 1 }],
+  ['anhedonia', 'Lost interest or pleasure in things', { mood: 1 }],
+  ['energy', 'Low energy, doing much less than before', { mood: 1, stress: 0.5 }],
+  ['hopeless', 'Hopeless thoughts about the future', { mood: 1, critic: 0.5 }],
+  ['worry', 'Worrying a lot and finding it hard to stop', { worry: 1 }],
+  ['overthink', 'Going over the past again and again', { worry: 1, mood: 0.5 }],
+  ['night', 'Mind racing at night', { worry: 1, stress: 0.5 }],
+  ['surges', 'Sudden surges of fear with a racing heart or breathlessness', { panic: 1 }],
+  ['fearsens', 'Fear of fainting, dying or losing control when anxious', { panic: 1, avoid: 0.5 }],
+  ['avoid', 'Avoiding places, objects or situations', { avoid: 1 }],
+  ['judged', 'Fear of being judged or embarrassed', { social: 1, avoid: 0.5 }],
+  ['lonely', 'Feeling lonely or cut off from others', { social: 1, mood: 0.5 }],
+  ['zero100', 'Emotions go from 0 to 100 very fast', { emotion: 1 }],
+  ['anger', 'Anger outbursts', { emotion: 1, conflict: 0.5 }],
+  ['impulse', 'Acting on impulse and regretting it later', { urges: 1, emotion: 0.5 }],
+  ['argue', 'Frequent arguments or tension with someone close', { conflict: 1 }],
+  ['giving', 'Giving in to keep the peace, then feeling resentful', { conflict: 1, critic: 0.5 }],
+  ['loss', 'Grieving someone or something you lost', { grief: 1 }],
+  ['change', 'Struggling with a big life change', { change: 1 }],
+  ['critic', 'A harsh inner critic, feeling useless or ashamed', { critic: 1, mood: 0.5 }],
+  ['flash', 'Flashbacks, nightmares or being easily startled', { trauma: 1 }],
+  ['numb', 'Feeling numb, detached or unreal', { trauma: 1 }],
+  ['distract', 'Easily distracted, losing track of tasks', { attention: 1 }],
+  ['forget', 'Forgetting things more than usual', { memory: 1 }],
+  ['slow', 'Thinking feels slow or foggy', { memory: 1, mood: 0.5 }],
+  ['tense', 'Feeling tense, irritable or overwhelmed', { stress: 1 }],
+  ['risk', 'Thoughts of suicide or self-harm', { risk: 1 }],
+];
+
+// Score activities from weighted needs. Core items weigh 3, supportive 1.
+function recommendWeighted(weights) {
+  const rec = {};
+  Object.entries(weights).forEach(([id, w]) => {
+    const n = NEEDS.find((x) => x.id === id);
+    if (!n) return;
+    n.items.forEach(([a, why, core]) => {
+      rec[a] = rec[a] || { id: a, score: 0, why: [] };
+      rec[a].score += w * (core === 1 ? 3 : 1);
+      if (!rec[a].why.some(([l]) => l === n.l)) rec[a].why.push([n.l, why]);
+    });
+  });
+  return Object.values(rec).sort((x, y) => y.score - x.score);
+}

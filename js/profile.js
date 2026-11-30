@@ -1,9 +1,11 @@
 // Optional participant profile, stored only in this browser.
 const PROFILE_FIELDS = [
+  ['name', 'Name (or first name)', 'text', { placeholder: 'e.g. Asha', autocomplete: 'given-name' }],
   ['age', 'Age (years)', 'number', { min: 10, max: 110 }],
   ['gender', 'Gender', 'select', ['', 'Female', 'Male', 'Non-binary', 'Self-describe', 'Prefer not to say']],
+  ['occupation', 'Occupation', 'text', { placeholder: 'e.g. Teacher, student, retired' }],
   ['eduYears', 'Years of formal education (school + college)', 'number', { min: 0, max: 30 }],
-  ['eduLevel', 'Highest education completed', 'select', ['', 'Up to 10th', '12th / higher secondary', 'Diploma', "Bachelor's", "Master's", 'Doctorate / MPhil', 'Other']],
+  ['eduLevel', 'Highest qualification', 'select', ['', 'Up to 10th', '12th / higher secondary', 'Diploma', "Bachelor's", "Master's", 'Doctorate / MPhil', 'Other']],
   ['hand', 'Handedness', 'select', ['', 'Right', 'Left', 'Both']],
   ['lang', 'First language', 'text', { placeholder: 'e.g. Hindi' }],
   ['taskLang', 'Is English your most fluent reading language?', 'select', ['', 'Yes', 'No']],
@@ -48,3 +50,44 @@ function profileGate(host) {
   card.append(formHost, el('button', { class: 'ghost', style: 'margin-top:10px', onclick: () => { store.set('profile-skip', true); card.remove(); } }, 'Skip for now'));
   host.prepend(card);
 }
+
+// Welcome check-in, asked once per visit (browser session), prefilled from last time.
+const WELCOME_FIELDS = ['name', 'age', 'gender', 'occupation', 'eduLevel'];
+function profileWelcome(force) {
+  let seen = false;
+  try { seen = sessionStorage.getItem('welcomed') === '1'; } catch {}
+  if (seen && !force) return;
+  const p = getProfile() || {};
+  const dlg = el('dialog', { class: 'info-dlg welcome-dlg', 'aria-labelledby': 'wl-title' });
+  const form = el('form', { class: 'pform', method: 'dialog' });
+  PROFILE_FIELDS.filter(([k]) => WELCOME_FIELDS.includes(k)).forEach(([k, label, type, opt]) => {
+    const id = 'wl-' + k;
+    const input = type === 'select'
+      ? el('select', { id }, ...opt.map((o) => el('option', o === (p[k] || '') ? { value: o, selected: '' } : { value: o }, o || '—')))
+      : el('input', { id, type, value: p[k] ?? '', ...(opt || {}) });
+    form.append(el('div', {}, el('label', { for: id }, label), input));
+  });
+  const done = () => { try { sessionStorage.setItem('welcomed', '1'); } catch {} dlg.close(); dlg.remove(); };
+  form.append(el('div', { class: 'row', style: 'grid-column:1/-1;margin-top:6px' },
+    el('button', { type: 'submit' }, p.name ? 'Confirm and continue' : 'Save and continue'),
+    el('button', { type: 'button', class: 'ghost', onclick: done }, 'Skip for now')));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const out = { ...(getProfile() || {}), updated: Date.now() };
+    PROFILE_FIELDS.filter(([k]) => WELCOME_FIELDS.includes(k)).forEach(([k, , type]) => {
+      const v = $('#wl-' + k, form).value.trim();
+      if (v !== '') out[k] = type === 'number' ? +v : v; else delete out[k];
+    });
+    store.set('profile', out);
+    done();
+    document.dispatchEvent(new CustomEvent('profile-saved', { detail: out }));
+  });
+  dlg.addEventListener('cancel', () => { try { sessionStorage.setItem('welcomed', '1'); } catch {} });
+  dlg.append(el('div', { class: 'info-head' }, el('h2', { id: 'wl-title' }, p.name ? `Welcome back, ${p.name}` : 'Welcome to Mind Skills Lab')),
+    el('p', { class: 'lede' }, p.name ? 'Please check these are still right. They help interpret your results.' : 'Before you start, a few details help interpret your results and tailor suggestions.'),
+    form,
+    el('p', { class: 'meta', style: 'margin-top:10px' }, 'Stored only in this browser. Your name is never sent to the research sheet. You can change these any time on the Results page.'));
+  document.body.append(dlg);
+  dlg.showModal();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => profileWelcome()); else profileWelcome();

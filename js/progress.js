@@ -50,9 +50,10 @@ const GROUPS = [
 ];
 
 function summary() {
-  const who = $('#who').value.trim();
+  const who = $('#who').value.trim() || (store.get('profile', {}) || {}).name || '';
   const lines = [`Mind Skills Lab progress${who ? ' for ' + who : ''}`, `Generated ${new Date().toLocaleString()}`, ''];
   const pr = store.get('profile', null);
+  if (pr) lines.push(`Name: ${pr.name || '-'} | Occupation: ${pr.occupation || '-'} | Qualification: ${pr.eduLevel || '-'}`);
   if (pr) lines.push(`Profile: age ${pr.age ?? '-'}, ${pr.gender || '-'}, ${pr.eduYears ?? '-'} yrs education (${pr.eduLevel || '-'}), ${pr.hand ? pr.hand + '-handed' : 'handedness -'}, first language ${pr.lang || '-'}, device ${pr.device || '-'}, sleep ${pr.sleep ?? '-'} h`, '');
   let any = false;
   GROUPS.forEach(([name, , fn]) => { const l = fn(); if (l.length) { any = true; lines.push(name.toUpperCase(), ...l, ''); } });

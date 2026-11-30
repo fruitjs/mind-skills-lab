@@ -299,3 +299,20 @@ button.pcard:hover { border-color: var(--accent); }
 .rx-why { margin: 6px 0 0; padding-left: 20px; color: var(--muted); font-size: .93rem; }
 .rx-why b { color: var(--text); font-weight: 600; }
 .helps { font-size: .8rem; color: var(--muted); margin-top: 6px !important; }
+
+/* Symptom pathway */
+.sym-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.sym { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); cursor: pointer; font-size: .95rem; }
+.sym input { width: 18px; height: 18px; margin-top: 2px; flex: none; }
+.sym:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.sym.risk { border-style: dashed; border-color: var(--warn); }
+.sym.risk:has(input:checked) { background: var(--warn-soft); border-style: solid; }
+.path-steps { list-style: none; margin: 0; padding: 0; }
+.step { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
+.step-num { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--surface-2); border: 2px solid var(--border); }
+.step.next .step-num { border-color: var(--accent); color: var(--accent); }
+.step.done .step-num { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.step.done .rx-title { text-decoration: line-through; color: var(--muted); }
+.step-body { flex: 1; min-width: 0; }
+.welcome-dlg .pform { margin-top: 6px; }
+.pform input { width: 100%; box-sizing: border-box; }

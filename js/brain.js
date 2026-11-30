@@ -176,7 +176,7 @@ function shareResult(k, entry) {
   const cfg = window.SHEET_CONFIG || {};
   if (!cfg.endpoint || store.get('share-consent', null) !== 'yes') return;
   const { t, p, ...metrics } = entry;
-  const body = { pid: participantId(), task: k, time: new Date(t).toISOString(), std: !!entry.std, fps: entry.fps || '', profile: getProfile ? getProfile() || {} : {}, metrics };
+  const body = { pid: participantId(), task: k, time: new Date(t).toISOString(), std: !!entry.std, fps: entry.fps || '', profile: (({ name, ...rest }) => rest)(getProfile() || {}), metrics };
   try { fetch(cfg.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).catch(() => {}); } catch {}
 }
 function participantId() {

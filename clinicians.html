@@ -18,6 +18,7 @@
     <h2>Using the site with clients</h2>
     <ul>
       <li><b>Homework and rehearsal.</b> Most rooms work as between-session practice for a skill already introduced in session.</li>
+      <li><b>Welcome check-in.</b> Each new visit asks for name, age, gender, occupation and qualification, prefilled from last time and skippable. They stay in the browser and appear in text and CSV exports, except that the name is left out of the CSV and is never sent to the research sheet.</li>
       <li><b>Sharing data.</b> Clients can send you a plain-text summary from <a href="progress.html">My progress</a> by email or download. Nothing is stored on a server. The summary is only transmitted when the client presses send, so they control what is shared.</li>
       <li><b>Screen for risk first.</b> The site shows crisis numbers on every page, but it is not designed for clients in acute crisis or at high risk.</li>
       <li><b>Not for assessment.</b> Scores, including Brain Lab task scores, have no norms and no reliability data. Do not use them diagnostically.</li>
@@ -26,7 +27,7 @@
 
   <section class="card">
     <h2>Prescribing by need</h2>
-    <p><a href="prescribe.html">Find by need</a> maps 15 presenting needs (for example low mood, worry and rumination, panic, avoidance, emotion dysregulation, urges, conflict, grief, role transition, social anxiety, self-criticism, trauma reminders, attention and memory concerns) to activities. Each pairing has a stated rationale. Core items are first-line for that need; supportive items add psychoeducation or practice. Items are ordered as learn, in-the-moment skills, regular practice, work over weeks, and demonstrations.</p>
+    <p><a href="symptoms.html">Symptoms</a> lets clients tick 26 plain-language symptoms (plus a risk item). Each symptom is weighted onto one or more needs, and the matched activities appear as up to 10 numbered steps in order of completion (learn, in-the-moment skills, regular practice, work over weeks, demonstrations), with a progress bar. Brain Lab steps complete themselves when a result is logged. <a href="prescribe.html">Find by need</a> maps 15 presenting needs (for example low mood, worry and rumination, panic, avoidance, emotion dysregulation, urges, conflict, grief, role transition, social anxiety, self-criticism, trauma reminders, attention and memory concerns) to activities. Each pairing has a stated rationale. Core items are first-line for that need; supportive items add psychoeducation or practice. Items are ordered as learn, in-the-moment skills, regular practice, work over weeks, and demonstrations.</p>
     <p>In clinician mode you can tick, add and set a frequency for each activity, add a note, and create a plan link. The plan is encoded in the link itself, so nothing is stored on a server. Do not put names or identifying details in the note. The client sees the plan, can tick off practice, and sees how many of the last 7 days they practised.</p>
     <p><b>Cautions:</b> The needs are described as experiences, not diagnoses, and the mapping is guidance based on the usual indications of each model, not a validated algorithm. Selecting "thoughts of suicide or self-harm" shows crisis contacts and a prompt to make a safety plan with a professional; it does not replace a risk assessment. Reaction time and the Brain Workout are not mapped to any need, because they have no clear therapeutic indication.</p>
   </section>
@@ -97,5 +98,6 @@
   </section>
 </main>
 <script src="js/common.js"></script>
+<script src="js/profile.js"></script>
 </body>
 </html>

@@ -147,7 +147,7 @@ function csv() {
   const rows = [];
   ALL_KEYS.forEach((k) => log(k).forEach((e) => {
     const { t, p: snap, ...metrics } = e;
-    rows.push({ task: k, datetime: new Date(t).toISOString(), age: snap?.age ?? p.age ?? '', gender: p.gender ?? '', edu_years: snap?.edu ?? p.eduYears ?? '', edu_level: p.eduLevel ?? '', handedness: p.hand ?? '', first_language: p.lang ?? '', device: snap?.device ?? p.device ?? '', sleep_h: snap?.sleep ?? p.sleep ?? '', ...metrics });
+    rows.push({ task: k, datetime: new Date(t).toISOString(), age: snap?.age ?? p.age ?? '', gender: p.gender ?? '', edu_years: snap?.edu ?? p.eduYears ?? '', edu_level: p.eduLevel ?? '', occupation: p.occupation ?? '', handedness: p.hand ?? '', first_language: p.lang ?? '', device: snap?.device ?? p.device ?? '', sleep_h: snap?.sleep ?? p.sleep ?? '', ...metrics });
   }));
   const cols = [...new Set(rows.flatMap((r) => Object.keys(r)))];
   const esc = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
@@ -160,6 +160,7 @@ function save(text, name, type) {
 function interpretationText() {
   const out = ['Mind Skills Lab: results and interpretation', `Generated ${new Date().toLocaleString()}`, ''];
   const p = getProfile();
+  if (p) out.push(`Name: ${p.name || '-'} | Occupation: ${p.occupation || '-'} | Qualification: ${p.eduLevel || '-'}`);
   if (p) out.push(`Profile: age ${p.age ?? '-'}, ${p.gender || '-'}, ${p.eduYears ?? '-'} yrs education, ${p.hand ? p.hand + '-handed' : 'handedness -'}, device ${p.device || '-'}, sleep ${p.sleep ?? '-'} h`, '');
   out.push('SUMMARY', ...overallText().map((l) => '- ' + l), '');
   results.forEach((r) => out.push(`${r.m.domain} | ${r.m.label ? r.m.label(r.entries) : r.m.name}: ${r.recent}${r.m.unit}${r.range ? ` (ref ${r.range[0]}-${r.range[1]})` : ''} [${LBL[r.verdict][0]}] ${r.trend}`));

@@ -2,6 +2,7 @@
 (function () {
   const pages = [
     ['index.html', 'Home'],
+    ['symptoms.html', 'Symptoms'],
     ['prescribe.html', 'Find by need'],
     ['cbt.html', 'CBT'],
     ['dbt.html', 'DBT'],
