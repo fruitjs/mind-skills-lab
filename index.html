@@ -14,6 +14,12 @@
     <p>Games and exercises built on CBT, DBT, interpersonal therapy, exposure and EMDR, and mindfulness and ACT, plus a Brain Lab of cortical and subcortical tasks. Pick by how much time you have: a quick reset, a medium game, or a long one you can come back to over days.</p>
   </section>
 
+  <a class="tile" href="prescribe.html" style="--c:var(--accent);display:block;margin-bottom:22px">
+    <span class="tag">New · matched to needs</span>
+    <h3>Not sure where to start? Find activities by what you want help with</h3>
+    <p>Pick needs such as low mood, worry, panic, avoidance, intense emotions or relationship conflict, and get an ordered set with the reason for each. Clinicians can send a client a practice plan as a link.</p>
+  </a>
+
   <div class="row" style="margin-bottom:6px">
     <div class="tabs" id="len" role="group" aria-label="Filter by length" style="margin:0">
       <button aria-pressed="true" data-len="all">All</button>
@@ -37,6 +43,7 @@
   </section>
 </main>
 <script src="js/common.js"></script>
+<script src="js/needs.js"></script>
 <script>
 const APPR = { CBT: 'var(--cbt)', DBT: 'var(--dbt)', IPT: 'var(--ipt)', 'Exposure & EMDR': 'var(--exp)', 'Mindfulness & ACT': 'var(--mind)', 'All five': 'var(--accent)', 'Brain science': 'var(--brain)' };
 const LEN = {
@@ -92,6 +99,11 @@ document.querySelectorAll('#len button').forEach((b) => b.addEventListener('clic
   document.querySelectorAll('#len button').forEach((x) => x.setAttribute('aria-pressed', x === b));
   draw();
 }));
+function helps(href) {
+  const id = Object.keys(ACTS).find((k) => ACTS[k].href === href);
+  const n = id ? needsFor(id) : [];
+  return n.length ? [el('p', { class: 'helps' }, 'Helps with: ' + n.join(' · '))] : [];
+}
 function draw() {
   const c = document.getElementById('catalog'); c.innerHTML = '';
   Object.entries(LEN).forEach(([k, [name, desc]]) => {
@@ -101,7 +113,7 @@ function draw() {
     c.append(el('h2', { style: 'margin-top:20px;margin-bottom:2px' }, name), el('p', { class: 'meta' }, desc));
     const grid = el('div', { class: 'grid' });
     items.forEach(([, a, t, d, href, time]) => grid.append(el('a', { class: 'tile', href, style: `--c:${APPR[a]}` },
-      el('span', { class: 'tag' }, a), el('h3', {}, t), el('p', {}, d), el('p', { class: 'meta', style: 'margin-top:8px' }, '🕒 ' + time))));
+      el('span', { class: 'tag' }, a), el('h3', {}, t), el('p', {}, d), ...helps(href), el('p', { class: 'meta', style: 'margin-top:8px' }, '🕒 ' + time))));
     c.append(grid);
   });
   if (!c.children.length) c.append(el('p', { class: 'meta' }, 'Nothing in this combination yet. Try another filter.'));

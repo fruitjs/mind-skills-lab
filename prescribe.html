@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find Activities</title>
+<meta name="description" content="Pick the needs or symptoms you want to work on and get a matched set of activities, with the reason for each. Clinicians can prescribe a plan as a link.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="hero" id="hero">
+    <span class="meta">Matched to needs and symptoms</span>
+    <h1>Find the right activities</h1>
+    <p>Pick what you want to work on. You get a short, ordered set of activities, each with the reason it fits. Clinicians can adjust the set, add how often to practise, and send it to a client as a link.</p>
+  </section>
+
+  <div id="finder">
+    <div class="tabs" id="mode" role="group" aria-label="Who is this for">
+      <button aria-selected="true" data-mode="self">For myself</button>
+      <button aria-selected="false" data-mode="clin">I'm a clinician prescribing for a client</button>
+    </div>
+    <section class="card">
+      <h2>What would you like help with?</h2>
+      <p class="lede">Choose one to three. These describe experiences, not diagnoses.</p>
+      <div id="needs" class="need-grid"></div>
+    </section>
+    <div id="out"></div>
+  </div>
+
+  <div id="plan" class="hidden"></div>
+</main>
+<script src="js/common.js"></script>
+<script src="js/needs.js"></script>
+<script src="js/prescribe.js"></script>
+</body>
+</html>

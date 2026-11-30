@@ -283,3 +283,19 @@ button.pcard:hover { border-color: var(--accent); }
 .info-dlg .info-head h2 { margin: 0; flex: 1; }
 .info-dlg .info-x { flex: none; min-height: 0; padding: 4px 10px; }
 .chip.region { display: inline-block; white-space: normal; }
+
+/* Needs finder and plans */
+.btn.ghost { background: transparent; color: var(--accent); text-decoration: none; }
+.need-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.need { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; background: var(--surface-2); color: var(--text); border: 2px solid var(--border); font-weight: 400; height: auto; }
+.need span { font-size: .87rem; color: var(--muted); }
+.need[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.need.risk { border-style: dashed; border-color: var(--warn); }
+.need.risk[aria-pressed="true"] { background: var(--warn-soft); border-style: solid; }
+.rx-item { border-top: 1px solid var(--border); padding: 12px 0; }
+.rx-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rx-head input[type=checkbox] { width: 20px; height: 20px; }
+.rx-title { font-weight: 700; font-size: 1.05rem; }
+.rx-why { margin: 6px 0 0; padding-left: 20px; color: var(--muted); font-size: .93rem; }
+.rx-why b { color: var(--text); font-weight: 600; }
+.helps { font-size: .8rem; color: var(--muted); margin-top: 6px !important; }
