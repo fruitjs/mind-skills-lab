@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind Skills Lab</title>
+<meta name="description" content="Interactive games and exercises that teach skills from CBT, DBT, IPT, exposure therapy, EMDR, mindfulness and ACT.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <h1>Practise the skills behind five therapy approaches</h1>
+    <p>Games and exercises built on CBT, DBT, interpersonal therapy, exposure and EMDR, and mindfulness and ACT. Pick by how much time you have: a quick reset, a medium game, or a long one you can come back to over days.</p>
+  </section>
+
+  <div class="row" style="margin-bottom:6px">
+    <div class="tabs" id="len" role="group" aria-label="Filter by length" style="margin:0">
+      <button aria-pressed="true" data-len="all">All</button>
+      <button aria-pressed="false" data-len="quick">⚡ Quick</button>
+      <button aria-pressed="false" data-len="medium">⏱ Medium</button>
+      <button aria-pressed="false" data-len="long">🧭 Long</button>
+    </div>
+  </div>
+  <div class="chips" id="appr" role="group" aria-label="Filter by approach" style="margin-bottom:20px"></div>
+
+  <div id="catalog"></div>
+
+  <section class="card" style="margin-top:28px">
+    <h2>How to use these</h2>
+    <ul>
+      <li>Go slowly. These are practice spaces, not tests.</li>
+      <li>If an exercise brings up strong distress, stop and use a quick grounding skill or reach out to someone.</li>
+      <li>Exposure for trauma, and EMDR in particular, should be done with a trained therapist. This site only explains EMDR.</li>
+      <li>Your answers and progress are saved only in this browser.</li>
+    </ul>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script>
+const APPR = { CBT: 'var(--cbt)', DBT: 'var(--dbt)', IPT: 'var(--ipt)', 'Exposure & EMDR': 'var(--exp)', 'Mindfulness & ACT': 'var(--mind)', 'All five': 'var(--accent)' };
+const LEN = {
+  quick: ['⚡ Quick', 'Under 3 minutes. For a fast reset in a hard moment.'],
+  medium: ['⏱ Medium', '5 to 15 minutes. A game or exercise you finish in one sitting.'],
+  long: ['🧭 Long', '20 minutes or more, or played over days and weeks. Progress is saved.'],
+};
+const GAMES = [
+  ['quick', 'Mindfulness & ACT', 'Breathing pacer', 'Follow an expanding circle with even, box or long-exhale breathing.', 'mindfulness.html#p-breath', '1 to 10 min'],
+  ['quick', 'Mindfulness & ACT', '5-4-3-2-1 grounding', 'Name what you can see, touch, hear, smell and taste to land in the present.', 'mindfulness.html#p-ground', '2 min'],
+  ['quick', 'Mindfulness & ACT', 'Leaves on a stream', 'Type your thoughts and watch them float away on leaves.', 'mindfulness.html#p-stream', '2 to 5 min'],
+  ['quick', 'Mindfulness & ACT', 'Unhooking from a thought', 'Four defusion steps that loosen a sticky thought, with a grip rating.', 'mindfulness.html#p-defuse', '2 min'],
+  ['quick', 'DBT', 'STOP walkthrough', 'Four guided steps for the moment before you react.', 'dbt.html#p-stop', '2 min'],
+  ['quick', 'DBT', 'TIPP and paced breathing', 'Body-based skills for very high distress, with a 2 minute pacer.', 'dbt.html#p-tipp', '2 to 3 min'],
+  ['medium', 'CBT', 'Distortion Detective', 'Solve 18 cases across three levels by spotting the thinking trap.', 'cbt.html#p-game', '10 to 15 min'],
+  ['medium', 'CBT', 'Thought record', 'Rewrite one of your own thoughts in seven columns and re-rate the feeling.', 'cbt.html#p-record', '10 min'],
+  ['medium', 'DBT', 'Skill Switchboard', 'Match 15 tough moments to the DBT skill that fits, over three rounds.', 'dbt.html#p-game', '10 min'],
+  ['medium', 'IPT', 'Conversation Crossroads: one story', 'Pick your words in a relationship scenario and watch connection and mood shift.', 'ipt.html#p-game', '5 min each'],
+  ['medium', 'IPT', 'My relationship map', 'Place the important people in your life on three circles of closeness.', 'ipt.html#p-inv', '5 min'],
+  ['medium', 'Exposure & EMDR', 'EMDR explained + Myth or fact', 'Learn the eight phases of EMDR and test yourself on exposure myths.', 'exposure.html#p-quiz', '5 to 10 min'],
+  ['medium', 'Mindfulness & ACT', 'Values compass', 'Choose your top values and commit to one small step this week.', 'mindfulness.html#p-values', '5 min'],
+  ['long', 'All five', 'Seven Days', 'A story game: guide Riya through a hard week using skills from every approach.', 'story.html', '25 to 30 min'],
+  ['long', 'Exposure & EMDR', 'Fear Ladder journey', 'Build a graded ladder and climb it over days or weeks, logging anxiety each time.', 'exposure.html#p-ladder', 'Over weeks'],
+  ['long', 'IPT', 'Conversation Crossroads: full campaign', 'Play all four IPT problem areas: dispute, transition, grief and sensitivity.', 'ipt.html#p-game', '20 min'],
+];
+let len = 'all', appr = null;
+const ap = document.getElementById('appr');
+Object.keys(APPR).forEach((a) => {
+  const b = el('button', { class: 'chip', style: `border-color:${APPR[a]};cursor:pointer;color:var(--text);background:var(--surface-2);font-weight:500`, 'aria-pressed': 'false', onclick: () => {
+    appr = appr === a ? null : a;
+    [...ap.children].forEach((x) => { const on = x.textContent === appr; x.setAttribute('aria-pressed', on); x.style.background = on ? APPR[x.textContent] : 'var(--surface-2)'; x.style.color = on ? 'var(--bg)' : 'var(--text)'; });
+    draw();
+  } }, a);
+  ap.append(b);
+});
+document.querySelectorAll('#len button').forEach((b) => b.addEventListener('click', () => {
+  len = b.dataset.len;
+  document.querySelectorAll('#len button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  draw();
+}));
+function draw() {
+  const c = document.getElementById('catalog'); c.innerHTML = '';
+  Object.entries(LEN).forEach(([k, [name, desc]]) => {
+    if (len !== 'all' && len !== k) return;
+    const items = GAMES.filter((g) => g[0] === k && (!appr || g[1] === appr));
+    if (!items.length) return;
+    c.append(el('h2', { style: 'margin-top:20px;margin-bottom:2px' }, name), el('p', { class: 'meta' }, desc));
+    const grid = el('div', { class: 'grid' });
+    items.forEach(([, a, t, d, href, time]) => grid.append(el('a', { class: 'tile', href, style: `--c:${APPR[a]}` },
+      el('span', { class: 'tag' }, a), el('h3', {}, t), el('p', {}, d), el('p', { class: 'meta', style: 'margin-top:8px' }, '🕒 ' + time))));
+    c.append(grid);
+  });
+  if (!c.children.length) c.append(el('p', { class: 'meta' }, 'Nothing in this combination yet. Try another filter.'));
+}
+draw();
+</script>
+<style>#len button[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }</style>
+</body>
+</html>

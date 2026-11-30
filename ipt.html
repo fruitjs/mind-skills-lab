@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPT Conversation Crossroads</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <span class="meta">Interpersonal Therapy</span>
+    <h1>Conversation Crossroads</h1>
+    <p>IPT links mood to what is happening in our relationships. It focuses on four areas: grief, disputes with people close to us, life transitions, and feeling isolated. Choose your words in each story and watch how connection and mood shift.</p>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-panel="p-game">Stories</button>
+    <button role="tab" aria-selected="false" data-panel="p-inv">My relationship map</button>
+  </div>
+
+  <section id="p-game" class="card">
+    <div id="picker"></div>
+    <div id="story" class="hidden">
+      <div class="row"><strong id="s-title"></strong><span class="spacer"></span><button class="ghost" id="back">All stories</button></div>
+      <div class="row meta" style="margin:8px 0">
+        <span>Connection</span><div class="progress" style="flex:1;min-width:80px"><div id="m-conn" style="background:var(--ipt)"></div></div>
+        <span>Mood</span><div class="progress" style="flex:1;min-width:80px"><div id="m-mood"></div></div>
+      </div>
+      <div class="convo" id="convo"></div>
+      <div id="choices" class="options"></div>
+    </div>
+  </section>
+
+  <section id="p-inv" class="card hidden">
+    <h2>Interpersonal inventory</h2>
+    <p class="lede">IPT often starts by mapping the important people in your life. Add a few people, then look at where support is strong and where it is thin. This stays on your device.</p>
+    <form id="inv-form" class="row">
+      <input type="text" id="inv-name" placeholder="Name or initials" style="flex:2;min-width:140px" aria-label="Name">
+      <select id="inv-close" style="flex:1;min-width:120px" aria-label="Closeness">
+        <option value="1">Very close</option><option value="2">Close</option><option value="3">Somewhat</option>
+      </select>
+      <select id="inv-feel" style="flex:1;min-width:120px" aria-label="How it feels">
+        <option>Supportive</option><option>Mixed</option><option>Strained</option>
+      </select>
+      <button type="submit">Add</button>
+    </form>
+    <svg id="inv-map" viewBox="0 0 400 400" style="width:100%;max-width:420px;display:block;margin:16px auto" role="img" aria-label="Relationship circles"></svg>
+    <div id="inv-tip" class="feedback hidden"></div>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/ipt.js"></script>
+</body>
+</html>

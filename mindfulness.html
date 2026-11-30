@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breath and Stream</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <span class="meta">Mindfulness-based approaches and ACT</span>
+    <h1>Breath &amp; Stream</h1>
+    <p>Mindfulness trains attention on the present moment, without judging it. Acceptance and Commitment Therapy (ACT) adds defusion, which means stepping back from thoughts, and values, which means moving toward what matters even when it is hard.</p>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-panel="p-breath">Breathing pacer</button>
+    <button role="tab" aria-selected="false" data-panel="p-stream">Leaves on a stream</button>
+    <button role="tab" aria-selected="false" data-panel="p-defuse">Defusion steps</button>
+    <button role="tab" aria-selected="false" data-panel="p-ground">5-4-3-2-1</button>
+    <button role="tab" aria-selected="false" data-panel="p-values">Values compass</button>
+  </div>
+
+  <section id="p-breath" class="card">
+    <div class="row">
+      <label for="pat" style="margin:0">Pattern</label>
+      <select id="pat" style="width:auto">
+        <option value="coh">Even breathing (5 in, 5 out)</option>
+        <option value="box">Box breathing (4-4-4-4)</option>
+        <option value="long">Long exhale (4 in, 6 out)</option>
+      </select>
+      <label for="dur" style="margin:0">Length</label>
+      <select id="dur" style="width:auto"><option value="60">1 min</option><option value="180" selected>3 min</option><option value="300">5 min</option><option value="600">10 min</option></select>
+    </div>
+    <div class="pacer-wrap"><div class="pacer"><div class="orb" id="orb"></div><div class="label" id="plabel">Ready</div></div></div>
+    <div class="row" style="justify-content:center"><button id="pstart">Begin</button></div>
+    <p class="meta" style="text-align:center;margin-top:12px">If you feel dizzy, return to normal breathing. When your mind wanders, that's fine: notice it and come back to the circle.</p>
+  </section>
+
+  <section id="p-stream" class="card hidden">
+    <h2>Leaves on a stream</h2>
+    <p class="lede">Imagine sitting by a stream. Each time a thought shows up, type it and place it on a leaf. Watch it float by. You don't need to push it away or follow it.</p>
+    <div class="stream" id="stream" aria-live="polite"></div>
+    <form id="leaf-form" class="row" style="margin-top:10px">
+      <input type="text" id="leaf-txt" placeholder="I'm going to fail this exam" style="flex:1;min-width:180px" aria-label="Thought" maxlength="80">
+      <button type="submit">Place on a leaf</button>
+    </form>
+    <p class="meta" id="leaf-count"></p>
+  </section>
+
+  <section id="p-defuse" class="card hidden">
+    <h2>Unhooking from a thought</h2>
+    <p class="lede">Type a sticky thought about yourself. Step through each version and rate how much it grips you.</p>
+    <input type="text" id="d-txt" placeholder="I'm not good enough" aria-label="Sticky thought" maxlength="80">
+    <div id="defuse" style="margin-top:12px"></div>
+  </section>
+
+  <section id="p-ground" class="card hidden">
+    <h2>5-4-3-2-1 grounding</h2>
+    <p class="lede">A quick way back to the present when you feel overwhelmed. Name each thing out loud or type it.</p>
+    <div id="ground"></div>
+  </section>
+
+  <section id="p-values" class="card hidden">
+    <h2>Values compass</h2>
+    <p class="lede">Values are directions, not goals: you never "finish" being kind. Pick up to five that matter most to you, then choose one small step for this week.</p>
+    <div class="chips" id="vals"></div>
+    <div id="vstep" style="margin-top:16px"></div>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/breath.js"></script>
+<script src="js/mindfulness.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBT Distortion Detective</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <span class="meta">Cognitive Behavioural Therapy</span>
+    <h1>Distortion Detective</h1>
+    <p>CBT teaches that how we interpret events shapes how we feel and act. Thinking traps, also called cognitive distortions, are common, automatic and fixable. Solve cases across three levels, then try a thought record on a thought of your own.</p>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-panel="p-game">Detective game</button>
+    <button role="tab" aria-selected="false" data-panel="p-record">Thought record</button>
+    <button role="tab" aria-selected="false" data-panel="p-guide">Trap guide</button>
+  </div>
+
+  <section id="p-game" class="card">
+    <div class="row"><strong id="lvl-name"></strong><span class="spacer"></span><span>Score <span class="score" id="score">0</span></span></div>
+    <div class="progress" style="margin:10px 0"><div id="bar" style="width:0"></div></div>
+    <div id="game"></div>
+  </section>
+
+  <section id="p-record" class="card hidden">
+    <h2>Seven-column thought record</h2>
+    <p class="lede">Pick a recent moment that upset you, a mild one is best for practice. Your entries stay on this device.</p>
+    <form id="tr">
+      <label for="tr-sit">1. Situation: what happened, where, when?</label>
+      <textarea id="tr-sit" placeholder="My friend didn't reply to my message all day."></textarea>
+      <label for="tr-emo">2. Emotion and how strong (0 to 100)</label>
+      <div class="row"><input type="text" id="tr-emo" placeholder="Anxious, hurt" style="flex:1"><output id="tr-e1o">60</output></div>
+      <input type="range" id="tr-e1" min="0" max="100" value="60" aria-label="Emotion intensity before">
+      <label for="tr-hot">3. Automatic thought: what went through your mind?</label>
+      <textarea id="tr-hot" placeholder="They're annoyed with me. I must have said something wrong."></textarea>
+      <label for="tr-trap">Which trap might this be?</label>
+      <select id="tr-trap"></select>
+      <label for="tr-for">4. Evidence that supports the thought</label>
+      <textarea id="tr-for"></textarea>
+      <label for="tr-against">5. Evidence that does not fit the thought</label>
+      <textarea id="tr-against" placeholder="They told me this week is busy at work. They replied warmly yesterday."></textarea>
+      <label for="tr-bal">6. A more balanced thought</label>
+      <textarea id="tr-bal" placeholder="They're probably busy. If something is wrong, I can ask."></textarea>
+      <label>7. Re-rate the emotion now</label>
+      <div class="row"><input type="range" id="tr-e2" min="0" max="100" value="60" aria-label="Emotion intensity after" style="flex:1"><output id="tr-e2o">60</output></div>
+      <div class="row" style="margin-top:14px"><button type="submit">Save entry</button><span class="meta" id="tr-msg"></span></div>
+    </form>
+    <h3 style="margin-top:24px">Your saved records</h3>
+    <div id="tr-list" class="meta">None yet.</div>
+  </section>
+
+  <section id="p-guide" class="card hidden">
+    <h2>Common thinking traps</h2>
+    <div id="guide"></div>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/cbt.js"></script>
+</body>
+</html>

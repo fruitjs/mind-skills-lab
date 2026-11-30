@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exposure Fear Ladder</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <span class="meta">Exposure therapy and EMDR</span>
+    <h1>Fear Ladder</h1>
+    <p>Exposure therapy works by approaching feared situations gradually, staying long enough for the brain to learn that the danger is smaller than it feels. Build a ladder, climb it over days or weeks, and log what happens. Then learn how EMDR is used for trauma.</p>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-panel="p-ladder">My ladder</button>
+    <button role="tab" aria-selected="false" data-panel="p-emdr">EMDR explained</button>
+    <button role="tab" aria-selected="false" data-panel="p-quiz">Myth or fact</button>
+  </div>
+
+  <section id="p-ladder" class="card">
+    <div class="feedback warn"><strong>Use this for everyday fears</strong> such as spiders, lifts, speaking up or busy places. For trauma, PTSD, OCD or severe panic, plan exposure with a therapist.</div>
+    <div id="builder">
+      <h2>1. Build your ladder</h2>
+      <p class="lede">List 6 to 10 situations, from slightly uncomfortable to very hard. Rate how anxious each would make you on the SUDS scale (Subjective Units of Distress, 0 = calm, 100 = worst ever).</p>
+      <form id="add" class="row">
+        <input type="text" id="a-txt" placeholder="e.g. Look at a photo of a dog" style="flex:3;min-width:180px" aria-label="Situation">
+        <input type="number" id="a-suds" min="0" max="100" value="40" style="width:80px;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text)" aria-label="SUDS">
+        <button type="submit">Add step</button>
+      </form>
+      <div class="row" style="margin-top:8px"><span class="meta">Or start from an example:</span>
+        <button class="ghost" data-ex="dogs">Dogs</button><button class="ghost" data-ex="social">Speaking up</button><button class="ghost" data-ex="lift">Lifts</button>
+        <span class="spacer"></span><button class="ghost" id="clear">Clear ladder</button>
+      </div>
+      <ul class="ladder" id="ladder"></ul>
+      <p class="meta" id="lstat"></p>
+    </div>
+    <div id="session" class="hidden">
+      <h2 id="ses-title">Practice</h2>
+      <p class="lede" id="ses-intro"></p>
+      <div id="ses-body"></div>
+      <svg class="chart" id="chart" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="SUDS over time"></svg>
+      <p class="meta">Each point is one rating you give. Exposure works best when you stay until your anxiety drops noticeably, or at least until you've learned something new.</p>
+    </div>
+  </section>
+
+  <section id="p-emdr" class="card hidden">
+    <h2>What is EMDR?</h2>
+    <p>Eye Movement Desensitisation and Reprocessing is a structured therapy for trauma and PTSD, recommended by the WHO and many clinical guidelines. While a person briefly holds a distressing memory in mind, the therapist guides bilateral stimulation, such as side-to-side eye movements or alternating taps. Over sessions, the memory tends to feel less vivid and less charged.</p>
+    <div class="feedback warn"><strong>Not a self-help technique.</strong> EMDR should only be done with a trained, licensed clinician who can keep you safe if strong feelings come up. This page explains it; it does not deliver it.</div>
+    <h3>The eight phases</h3>
+    <div id="phases"></div>
+  </section>
+
+  <section id="p-quiz" class="card hidden">
+    <div class="row"><strong>Myth or fact?</strong><span class="spacer"></span><span>Score <span class="score" id="q-score">0</span></span></div>
+    <div id="quiz"></div>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/exposure.js"></script>
+</body>
+</html>

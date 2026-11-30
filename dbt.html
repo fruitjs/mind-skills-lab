@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DBT Skill Switchboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <span class="meta">Dialectical Behaviour Therapy</span>
+    <h1>Skill Switchboard</h1>
+    <p>DBT balances acceptance and change through four skill sets: mindfulness, distress tolerance, emotion regulation and interpersonal effectiveness. Match each moment to a skill that fits, then practise STOP and TIPP.</p>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-panel="p-game">Switchboard game</button>
+    <button role="tab" aria-selected="false" data-panel="p-stop">STOP walkthrough</button>
+    <button role="tab" aria-selected="false" data-panel="p-tipp">TIPP</button>
+  </div>
+
+  <section id="p-game" class="card">
+    <div class="row"><strong id="round"></strong><span class="spacer"></span><span>Score <span class="score" id="score">0</span></span></div>
+    <div class="progress" style="margin:10px 0"><div id="bar" style="width:0"></div></div>
+    <div class="chips" id="modules" style="margin-bottom:8px"></div>
+    <div id="game"></div>
+  </section>
+
+  <section id="p-stop" class="card hidden">
+    <h2>STOP: for the moment before you react</h2>
+    <p class="lede">Picture a recent moment when you were about to act on a strong urge. Move through each step at your own pace.</p>
+    <div id="stop"></div>
+  </section>
+
+  <section id="p-tipp" class="card hidden">
+    <h2>TIPP: change your body chemistry fast</h2>
+    <p class="lede">TIPP is for emotion at a level where thinking skills can't get through. Check with a doctor before using cold water or intense exercise if you have a heart condition or an eating disorder.</p>
+    <ol class="steps">
+      <li><b>Temperature.</b> Hold something cold to your face, or splash cold water, for 15 to 30 seconds while holding your breath briefly. This triggers the body's dive reflex and slows the heart.</li>
+      <li><b>Intense exercise.</b> Burn off the energy: jog on the spot, do star jumps or walk fast for a few minutes.</li>
+      <li><b>Paced breathing.</b> Breathe out for longer than you breathe in. Try the pacer below.</li>
+      <li><b>Paired muscle relaxation.</b> Tense a muscle group while breathing in, then release it as you breathe out.</li>
+    </ol>
+    <h3>Paced breathing, in 4 and out 6</h3>
+    <div class="pacer-wrap"><div class="pacer"><div class="orb" id="orb"></div><div class="label" id="plabel">Ready</div></div></div>
+    <div class="row" style="justify-content:center"><button id="pstart">Start 2 minutes</button></div>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/breath.js"></script>
+<script src="js/dbt.js"></script>
+</body>
+</html>
