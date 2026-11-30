@@ -375,3 +375,11 @@ header.site .wrap { max-width: none; }
   body.nav-drawer-open .nav-scrim { display: block; position: fixed; inset: var(--hh) 0 0 0; background: rgba(0,0,0,.4); z-index: 54; }
   body.nav-drawer-open { overflow: hidden; }
 }
+
+/* Language */
+.theme-pop .lang-row { display: flex; flex-direction: column; align-items: stretch; text-align: left; gap: 4px; margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--border); cursor: default !important; }
+.lang-row select { width: 100%; }
+.theme-pop { width: 240px; }
+.goog-te-banner-frame, iframe.skiptranslate, .skiptranslate > iframe, #goog-gt-tt, .goog-te-balloon-frame, .goog-tooltip { display: none !important; }
+body { top: 0 !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }

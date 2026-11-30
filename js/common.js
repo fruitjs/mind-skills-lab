@@ -24,11 +24,13 @@
   header.className = 'site';
   header.innerHTML =
     '<div class="wrap"><a class="brand" href="index.html">🌿 Mind Skills Lab</a>' +
-    '<div class="theme-wrap"><button class="cog-btn" type="button" aria-label="Settings: theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-pop" title="Settings">' +
+    '<div class="theme-wrap notranslate" translate="no"><button class="cog-btn" type="button" aria-label="Settings: theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-pop" title="Settings">' +
     '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>' +
     '<div class="theme-pop" id="theme-pop" hidden role="radiogroup" aria-label="Appearance"><b>Appearance</b>' +
     [['system', '🖥️ System'], ['light', '☀️ Light'], ['dark', '🌙 Dark']].map(([v, l]) => `<label><input type="radio" name="theme" value="${v}"> ${l}</label>`).join('') +
-    '<span class="meta">System follows your device setting.</span></div></div>' +
+    '<span class="meta">System follows your device setting.</span>' +
+    '<label class="lang-row notranslate" translate="no"><b>Language</b><select id="langsel" aria-label="Language"></select></label>' +
+    '<span class="meta" id="lang-note">Other languages use Google automatic translation, which may contain errors.</span></div></div>' +
     '</div>';
   header.querySelector('.wrap').prepend(Object.assign(document.createElement('button'), {
     className: 'menu-btn', type: 'button', innerHTML: '<span></span><span></span><span></span>',
@@ -106,6 +108,31 @@
     if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme');
     try { if (t === 'system') localStorage.removeItem('theme'); else localStorage.setItem('theme', t); } catch {}
   };
+  // Language: English is the original. Other languages load Google Website Translator only when chosen.
+  const LANGS = [['en', 'English'], ['hi', 'हिन्दी (Hindi)'], ['bn', 'বাংলা (Bengali)'], ['ta', 'தமிழ் (Tamil)'], ['te', 'తెలుగు (Telugu)'], ['mr', 'मराठी (Marathi)'], ['ur', 'اردو (Urdu)'], ['es', 'Español (Spanish)'], ['fr', 'Français (French)'], ['de', 'Deutsch (German)'], ['pt', 'Português (Portuguese)'], ['ar', 'العربية (Arabic)']];
+  const langsel = pop.querySelector('#langsel');
+  LANGS.forEach(([v, l]) => langsel.append(Object.assign(document.createElement('option'), { value: v, textContent: l })));
+  const setTransCookie = (v) => { try { const h = location.hostname; ['', '; domain=' + h, '; domain=.' + h].forEach((d) => { document.cookie = 'googtrans=' + (v || '') + '; path=/' + d + (v ? '' : '; expires=Thu, 01 Jan 1970 00:00:00 GMT'); }); } catch {} };
+  let lang = 'en';
+  try { const q = new URLSearchParams(location.search).get('lang'); if (q && LANGS.some(([c]) => c === q)) { lang = q; localStorage.setItem('lang', q); } else lang = localStorage.getItem('lang') || 'en'; } catch {}
+  if (!LANGS.some(([c]) => c === lang)) lang = 'en';
+  langsel.value = lang;
+  if (lang !== 'en') {
+    setTransCookie('/en/' + lang);
+    const holder = document.createElement('div'); holder.id = 'google_translate_element'; holder.className = 'notranslate'; holder.style.cssText = 'position:absolute;left:-9999px;top:0;height:0;overflow:hidden';
+    document.body.append(holder);
+    window.googleTranslateElementInit = () => { try { new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: LANGS.slice(1).map(([c]) => c).join(','), autoDisplay: false }, 'google_translate_element'); } catch {} };
+    const sc = document.createElement('script'); sc.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'; sc.async = true;
+    sc.onerror = () => { pop.querySelector('#lang-note').textContent = 'Translation could not load. Check your internet connection.'; };
+    document.head.append(sc);
+  } else setTransCookie('');
+  langsel.addEventListener('change', () => {
+    const c = langsel.value;
+    try { localStorage.setItem('lang', c); } catch {}
+    setTransCookie(c === 'en' ? '' : '/en/' + c);
+    try { const u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(null, '', u.pathname + u.search + location.hash); } catch {}
+    location.reload();
+  });
   pop.querySelectorAll('input').forEach((r) => { r.checked = r.value === theme; r.addEventListener('change', () => applyTheme(r.value)); });
   const togglePop = (open) => { pop.hidden = !open; cog.setAttribute('aria-expanded', open); };
   cog.addEventListener('click', (e) => { e.stopPropagation(); togglePop(pop.hidden); if (!pop.hidden) pop.querySelector('input:checked')?.focus(); });
