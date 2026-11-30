@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Mind Skills Lab</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <h1>About</h1>
+  </section>
+
+  <section class="card hidden" id="author">
+    <div class="row" style="align-items:flex-start;gap:18px">
+      <img id="a-photo" alt="" style="width:120px;height:120px;border-radius:50%;object-fit:cover;display:none">
+      <div style="flex:1;min-width:220px">
+        <h2 id="a-name" style="margin-bottom:2px"></h2>
+        <p class="meta" id="a-title"></p>
+        <p id="a-bio"></p>
+        <div class="row" id="a-links"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>About Mind Skills Lab</h2>
+    <p>Mind Skills Lab is a free set of interactive exercises and games. They teach skills from evidence-based psychological therapies, CBT, DBT, IPT, exposure and EMDR, and mindfulness and ACT, and add a Brain Lab of classic cognitive tasks linked to cortical and subcortical brain systems.</p>
+    <p>Activities are grouped by length: <b>quick</b> resets for hard moments, <b>medium</b> games you finish in one sitting, and <b>long</b> journeys you can return to over days.</p>
+    <h3>Principles</h3>
+    <ul>
+      <li><b>Educational, not therapy.</b> Nothing here diagnoses or treats a condition.</li>
+      <li><b>Private by design.</b> Progress is stored in your browser and is only sent when you choose to email it.</li>
+      <li><b>Original content.</b> Exercises are written for this site. Licensed tests such as the MoCA, MMSE and WCST are not reproduced. Practice versions are labelled as such.</li>
+    </ul>
+    <p>Clinicians can find notes on the model, use and cautions for each activity on the <a href="clinicians.html">For clinicians</a> page.</p>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/about-config.js"></script>
+<script>
+(function () {
+  const a = window.ABOUT_AUTHOR || {};
+  if (!a.name) return;
+  $('#author').classList.remove('hidden');
+  $('#a-name').textContent = a.name;
+  $('#a-title').textContent = a.title || '';
+  $('#a-bio').textContent = a.bio || '';
+  if (a.photo) { const img = $('#a-photo'); img.src = a.photo; img.alt = a.name; img.style.display = 'block'; }
+  (a.links || []).forEach(([label, url]) => {
+    if (!/^(https?:|mailto:)/.test(url)) return;
+    $('#a-links').append(el('a', { href: url, class: 'chip', target: url.startsWith('http') ? '_blank' : '_self', rel: 'noopener' }, label));
+  });
+})();
+</script>
+</body>
+</html>

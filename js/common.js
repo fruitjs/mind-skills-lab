@@ -11,17 +11,23 @@
     ['brain.html', 'Brain Lab'],
     ['progress.html', 'My progress'],
     ['clinicians.html', 'For clinicians'],
+    ['about.html', 'About'],
   ];
   const here = location.pathname.split('/').pop() || 'index.html';
 
   const header = document.createElement('header');
   header.className = 'site';
   header.innerHTML =
-    '<div class="wrap"><a class="brand" href="index.html">🌿 Mind Skills Lab</a><nav aria-label="Main">' +
+    '<div class="wrap"><a class="brand" href="index.html">🌿 Mind Skills Lab</a>' +
+    '<button class="menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Menu"><span></span><span></span><span></span></button>' +
+    '<nav aria-label="Main" id="main-nav">' +
     pages.map(([href, name]) =>
       `<a href="${href}"${href === here ? ' aria-current="page"' : ''}>${name}</a>`).join('') +
     '</nav></div>';
   document.body.prepend(header);
+  const mb = header.querySelector('.menu-btn'), nav = header.querySelector('nav');
+  mb.addEventListener('click', () => { const open = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', open); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', false); mb.focus(); } });
 
   const notice = document.createElement('div');
   notice.className = 'wrap';

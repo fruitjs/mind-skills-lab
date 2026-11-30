@@ -11,7 +11,7 @@ Mind Skills Lab is a set of free, interactive browser games and exercises. Each 
 | **Interpersonal Therapy (IPT)** | Branching conversation stories covering grief, role disputes, role transitions and interpersonal sensitivity, plus a relationship map |
 | **Exposure therapy & EMDR** | Build a fear ladder and climb it over weeks with SUDS anxiety charts. EMDR's eight phases are explained, with a myth-or-fact quiz |
 | **Mindfulness & ACT** | Breathing pacer, Leaves on a Stream, thought defusion, 5-4-3-2-1 grounding and a values compass |
-| **Brain Lab** (cortical and subcortical) | Clickable brain map (lobes, cortical areas, deep structures, brain-meets-therapy quiz) and classic lab tasks linked to regions: Stroop, Go/No-Go, reaction time, 2-back, memory pairs, threat search, and a *Brain Workout* battery tracked over days |
+| **Brain Lab** (cortical and subcortical) | A clickable brain map (lobes, cortical areas, deep structures, and a brain-meets-therapy quiz), plus cognitive tasks linked to regions. Attention: classic and emotional Stroop, Flanker, Go/No-Go, threat search. Memory: N-back (1, 2 or 3), digit span forward and backward, memory pairs. Flexibility: Trail Making A & B, a WCST-style card sort, reaction time. There is also an original practice screener (not the MoCA or MMSE) and a *Brain Workout* battery. Every task has a progress bar and an on-page history |
 | **All five** | *Seven Days*, a long story game in which you guide a student through a hard week |
 
 The home page groups activities by how long they take:
@@ -63,6 +63,7 @@ story.html          Seven Days story game
 brain.html          Brain Lab: brain map and cognitive tasks
 progress.html       Progress summary, email, download, reset
 clinicians.html     Notes for clinicians
+about.html          About the site and author (fill in js/about-config.js)
 css/style.css       Shared styles (light and dark mode)
 js/common.js        Navigation, safety notice, footer, helpers
 js/*.js             One script per page

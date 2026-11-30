@@ -16,14 +16,23 @@
 
   <div class="feedback" role="note">These tasks are <b>for learning only</b>. Each one engages networks that research links to the named regions, but no single task "measures" a brain area, and your scores say nothing about your brain health. Scores vary with sleep, device and practice.</div>
 
-  <div class="tabs" role="tablist">
-    <button role="tab" aria-selected="true" data-panel="p-map">Brain map</button>
+  <div class="tabs" role="tablist" aria-label="Brain Lab sections">
+    <button role="tab" aria-selected="true" data-panel="p-map">🧠 Brain map</button>
+    <span class="tabgroup">Attention &amp; inhibition</span>
     <button role="tab" aria-selected="false" data-panel="p-stroop">Stroop</button>
+    <button role="tab" aria-selected="false" data-panel="p-flanker">Flanker</button>
     <button role="tab" aria-selected="false" data-panel="p-gonogo">Go / No-Go</button>
-    <button role="tab" aria-selected="false" data-panel="p-rt">Reaction time</button>
-    <button role="tab" aria-selected="false" data-panel="p-nback">2-back</button>
-    <button role="tab" aria-selected="false" data-panel="p-pairs">Memory pairs</button>
     <button role="tab" aria-selected="false" data-panel="p-threat">Threat search</button>
+    <span class="tabgroup">Memory</span>
+    <button role="tab" aria-selected="false" data-panel="p-nback">N-back</button>
+    <button role="tab" aria-selected="false" data-panel="p-span">Digit span</button>
+    <button role="tab" aria-selected="false" data-panel="p-pairs">Memory pairs</button>
+    <span class="tabgroup">Flexibility &amp; speed</span>
+    <button role="tab" aria-selected="false" data-panel="p-trail">Trail Making</button>
+    <button role="tab" aria-selected="false" data-panel="p-sort">Card sort switch</button>
+    <button role="tab" aria-selected="false" data-panel="p-rt">Reaction time</button>
+    <span class="tabgroup">Longer</span>
+    <button role="tab" aria-selected="false" data-panel="p-screen">Practice screener</button>
     <button role="tab" aria-selected="false" data-panel="p-workout">Brain Workout</button>
   </div>
 
@@ -38,25 +47,39 @@
   <section id="p-stroop" class="card hidden">
     <h2>Stroop task <span class="chip region">Prefrontal cortex · anterior cingulate</span></h2>
     <p class="lede">Name the <b>ink colour</b>, not the word. When the word and ink clash, your prefrontal cortex and anterior cingulate work to override the automatic urge to read. Use the buttons or keys <kbd>1</kbd> to <kbd>4</kbd>.</p>
+    <div class="row" style="margin-bottom:10px"><label for="stroop-mode" style="margin:0">Version</label>
+      <select id="stroop-mode" style="width:auto"><option value="classic">Classic: colour words</option><option value="emotional">Emotional: charged vs neutral words</option></select></div>
     <div class="task" id="stroop"></div>
+    <details style="margin-top:14px"><summary>Where does the Stroop fit?</summary>
+      <p>The <b>classic Stroop</b> (Stroop, 1935) is a test of executive attention and inhibition: the prefrontal cortex and anterior cingulate override the automatic habit of reading. Neuropsychologists use clinical versions of it alongside other executive-function tests.</p>
+      <p>The <b>emotional Stroop</b> swaps colour words for emotionally charged words. Slower colour naming for those words suggests attention is being pulled toward them. It is widely used in anxiety, PTSD and depression research, which links it to CBT's idea of attentional bias and to exposure work.</p>
+      <p>Here it is a learning demo, not a normed clinical test.</p>
+    </details>
+    <div class="prog" id="prog-stroop"></div>
+    <div class="prog" id="prog-estroop"></div>
   </section>
 
   <section id="p-gonogo" class="card hidden">
     <h2>Go / No-Go <span class="chip region">Inferior frontal cortex · basal ganglia</span></h2>
     <p class="lede">Tap or press <kbd>Space</kbd> for a <b style="color:var(--good)">green circle</b>. Do nothing for a <b style="color:var(--warn)">red square</b>. Holding back a prepared action relies on a "brake" circuit from the right inferior frontal cortex through the basal ganglia.</p>
     <div class="task" id="gonogo"></div>
+    <div class="prog" id="prog-gonogo"></div>
   </section>
 
   <section id="p-rt" class="card hidden">
     <h2>Reaction time <span class="chip region">Motor cortex · cerebellum</span></h2>
     <p class="lede">When the panel turns green, tap it or press <kbd>Space</kbd> as fast as you can. The signal travels from the eyes through the thalamus to the visual cortex, then to the motor cortex, while the cerebellum and basal ganglia time the movement.</p>
     <div class="task" id="rt"></div>
+    <div class="prog" id="prog-rt"></div>
   </section>
 
   <section id="p-nback" class="card hidden">
-    <h2>2-back <span class="chip region">Dorsolateral prefrontal · parietal cortex</span></h2>
-    <p class="lede">Letters appear one at a time. Press <b>Match</b> (or <kbd>Space</kbd>) when the letter is the same as the one <b>two steps back</b>. Holding and updating information like this is called working memory.</p>
+    <h2>N-back <span class="chip region">Dorsolateral prefrontal · parietal cortex</span></h2>
+    <p class="lede">Letters appear one at a time. Press <b>Match</b> (or <kbd>Space</kbd>) when the letter is the same as the one <b>n steps back</b>. Holding and continuously updating information like this is called working memory.</p>
+    <div class="row" style="margin-bottom:10px"><label for="nback-level" style="margin:0">Level</label>
+      <select id="nback-level" style="width:auto"><option value="1">1-back (easy)</option><option value="2" selected>2-back</option><option value="3">3-back (hard)</option></select></div>
     <div class="task" id="nback"></div>
+    <div class="prog" id="prog-nback"></div>
   </section>
 
   <section id="p-pairs" class="card hidden">
@@ -66,12 +89,53 @@
       <select id="pairs-size" style="width:auto"><option value="6">12 cards</option><option value="8" selected>16 cards</option><option value="10">20 cards</option></select>
       <button id="pairs-new" class="ghost">New game</button><span class="spacer"></span><span class="meta" id="pairs-stat"></span></div>
     <div class="task" id="pairs"></div>
+    <div class="prog" id="prog-pairs"></div>
   </section>
 
   <section id="p-threat" class="card hidden">
     <h2>Threat search <span class="chip region">Amygdala · visual cortex</span></h2>
     <p class="lede">Find the odd face out as fast as you can. The amygdala helps flag threat quickly, so many people find an angry face among happy ones faster than a happy face among angry ones. See whether you do.</p>
     <div class="task" id="threat"></div>
+    <div class="prog" id="prog-threat"></div>
+  </section>
+
+  <section id="p-flanker" class="card hidden">
+    <h2>Flanker task <span class="chip region">Anterior cingulate · parietal attention network</span></h2>
+    <p class="lede">Respond to the direction of the <b>middle arrow</b> only, ignoring the arrows around it. Use <kbd>←</kbd> <kbd>→</kbd> or the buttons. Like the Stroop, this involves conflict monitoring, but it relies more on spatial attention and motor preparation than on reading (Eriksen and Eriksen, 1974).</p>
+    <div class="task" id="flanker"></div>
+    <div class="prog" id="prog-flanker"></div>
+  </section>
+
+  <section id="p-span" class="card hidden">
+    <h2>Digit span <span class="chip region">Prefrontal · parietal · phonological loop</span></h2>
+    <p class="lede">Digits appear one at a time. Type them back <b>in the same order</b> (forward) or <b>in reverse</b> (backward). Sequences grow by one each time you succeed. Forward span reflects short-term storage. Backward span adds the mental manipulation of working memory.</p>
+    <div class="row" style="margin-bottom:10px"><label for="span-mode" style="margin:0">Direction</label>
+      <select id="span-mode" style="width:auto"><option value="f">Forward</option><option value="b">Backward</option></select></div>
+    <div class="task" id="span"></div>
+    <div class="prog" id="prog-spanf"></div>
+    <div class="prog" id="prog-spanb"></div>
+  </section>
+
+  <section id="p-trail" class="card hidden">
+    <h2>Trail Making <span class="chip region">Dorsolateral prefrontal · visual search</span></h2>
+    <p class="lede"><b>Part A:</b> click the circles in order 1 → 2 → 3 … as fast as you can. <b>Part B:</b> alternate numbers and letters: 1 → A → 2 → B → 3 → C … Part A reflects visual search and processing speed. The extra time Part B takes reflects cognitive flexibility, or set-shifting.</p>
+    <div class="task" id="trail"></div>
+    <p class="meta">A digital practice version based on the classic paper test. Paper-test norms do not apply to it.</p>
+    <div class="prog" id="prog-trail"></div>
+  </section>
+
+  <section id="p-sort" class="card hidden">
+    <h2>Card sort switch <span class="chip region">Dorsolateral prefrontal cortex</span></h2>
+    <p class="lede">Match each card to one of the four key cards. You won't be told the rule, only whether each choice is right or wrong. It could be colour, shape or number. Once you've worked it out, the rule will change without warning. Inspired by the Wisconsin Card Sorting Test, this original version practises rule-finding and set-shifting.</p>
+    <div class="task" id="sort"></div>
+    <div class="prog" id="prog-sort"></div>
+  </section>
+
+  <section id="p-screen" class="card hidden">
+    <h2>Practice screener: orientation, memory, attention, language</h2>
+    <div class="feedback warn"><b>This is not the MoCA or MMSE</b> and it is not a diagnostic test. It is an original practice exercise that covers similar domains, so students and clients can see what such screeners involve. For real assessment, use the licensed tools with a trained professional: <a href="https://mocacognition.com" target="_blank" rel="noopener">MoCA (official site)</a>, <a href="https://www.parinc.com" target="_blank" rel="noopener">MMSE-2 (PAR)</a>.</div>
+    <div class="task" id="screen"></div>
+    <div class="prog" id="prog-screen"></div>
   </section>
 
   <section id="p-workout" class="card hidden">

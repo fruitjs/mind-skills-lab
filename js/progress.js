@@ -35,8 +35,13 @@ const GROUPS = [
     const s = store.get('story', null); if (!s || !s.i) return [];
     return [`Seven Days: ${s.i} of 14 scenes; mood ${s.m}, energy ${s.e}, connection ${s.c}; skills used: ${Object.entries(s.skills).map(([k, v]) => `${k} ×${v}`).join(', ') || 'none'}`];
   }],
-  ['Brain Lab', ['brain-history', 'brain-rt-best', 'brain-pairs-6', 'brain-pairs-8', 'brain-pairs-10'], () => {
+  ['Brain Lab', ['brain-history', 'brain-rt-best', 'brain-pairs-6', 'brain-pairs-8', 'brain-pairs-10', ...['stroop', 'estroop', 'flanker', 'gonogo', 'rt', 'nback', 'spanf', 'spanb', 'trail', 'sort', 'screen', 'pairs', 'threat'].map((k) => 'brain-log-' + k)], () => {
     const out = []; const h = store.get('brain-history', []);
+    const TASKS = { stroop: ['Classic Stroop effect', 'interference', ' ms'], estroop: ['Emotional Stroop slowing', 'interference', ' ms'], gonogo: ['Go/No-Go false alarms', 'fa', '%'], rt: ['Reaction time', 'avg', ' ms'], nback: ['N-back accuracy', 'acc', '%'], flanker: ['Flanker effect', 'interference', ' ms'], spanf: ['Digit span forward', 'span', ''], spanb: ['Digit span backward', 'span', ''], trail: ['Trail Making Part B', 'b', ' s'], sort: ['Card sort perseverative errors', 'persev', ''], screen: ['Practice screener score', 'score', '/20'], pairs: ['Memory pairs moves', 'moves', ''], threat: ['Threat advantage', 'diff', ' ms'] };
+    Object.entries(TASKS).forEach(([k, [n, m, u]]) => {
+      const l = store.get('brain-log-' + k, []); if (!l.length) return;
+      out.push(`${n}: ${l.length} session${l.length > 1 ? 's' : ''}, first ${l[0][m]}${u}, latest ${l[l.length - 1][m]}${u} (recent: ${l.slice(-6).map((e) => e[m]).join(', ')})`);
+    });
     h.forEach((e) => out.push(`Workout ${e.date}: Stroop effect ${e.stroop} ms, Go/No-Go false alarms ${e.fa}%, 2-back ${e.nback}%, threat advantage ${e.threat} ms`));
     const rt = store.get('brain-rt-best', null); if (rt) out.push(`Best reaction time: ${rt} ms`);
     [6, 8, 10].forEach((k) => { const m = store.get('brain-pairs-' + k, null); if (m) out.push(`Memory pairs (${k * 2} cards) best: ${m} moves`); });
