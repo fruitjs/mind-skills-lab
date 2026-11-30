@@ -64,7 +64,7 @@
   footer.innerHTML =
     '<div class="wrap">Mind Skills Lab is a free learning resource. What you type and save stays in this browser, ' +
     'unless you choose to email your progress. Content is simplified for learning, so please learn the full ' +
-    'approach from a trained clinician.</div>';
+    'approach from a trained clinician. Created by <a href="about.html">Vineet Kumar</a>.</div>';
   document.body.append(footer);
 })();
 

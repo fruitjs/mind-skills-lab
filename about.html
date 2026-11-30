@@ -19,7 +19,7 @@
       <div style="flex:1;min-width:220px">
         <h2 id="a-name" style="margin-bottom:2px"></h2>
         <p class="meta" id="a-title"></p>
-        <p id="a-bio"></p>
+        <div id="a-bio"></div>
         <div class="row" id="a-links"></div>
       </div>
     </div>
@@ -48,7 +48,7 @@
   $('#author').classList.remove('hidden');
   $('#a-name').textContent = a.name;
   $('#a-title').textContent = a.title || '';
-  $('#a-bio').textContent = a.bio || '';
+  [].concat(a.bio || []).forEach((t) => $('#a-bio').append(el('p', {}, t)));
   if (a.photo) { const img = $('#a-photo'); img.src = a.photo; img.alt = a.name; img.style.display = 'block'; }
   (a.links || []).forEach(([label, url]) => {
     if (!/^(https?:|mailto:)/.test(url)) return;
