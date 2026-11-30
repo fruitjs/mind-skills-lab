@@ -8,6 +8,9 @@
     ['exposure.html', 'Exposure & EMDR'],
     ['mindfulness.html', 'Mindfulness & ACT'],
     ['story.html', 'Seven Days'],
+    ['brain.html', 'Brain Lab'],
+    ['progress.html', 'My progress'],
+    ['clinicians.html', 'For clinicians'],
   ];
   const here = location.pathname.split('/').pop() || 'index.html';
 

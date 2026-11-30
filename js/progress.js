@@ -1,0 +1,104 @@
+// Groups of localStorage keys, with a summariser for each.
+const GROUPS = [
+  ['CBT', ['cbt-game', 'cbt-records'], () => {
+    const g = store.get('cbt-game', null), r = store.get('cbt-records', []);
+    const out = [];
+    if (g && g.i) out.push(`Distortion Detective: ${g.i} of ${g.order ? g.order.length : 18} cases played, ${g.score} correct first try`);
+    if (r.length) {
+      out.push(`Thought records: ${r.length}`);
+      r.slice(-5).forEach((x) => out.push(`  · ${x.date}: "${x.hot}" → "${x.bal}" (${x.emo || 'emotion'} ${x.e1} → ${x.e2})`));
+    }
+    return out;
+  }],
+  ['DBT', ['dbt-game'], () => { const g = store.get('dbt-game', null); return g && g.i ? [`Skill Switchboard: ${g.i} of ${g.order ? g.order.length : 15} moments, ${g.score} matched`] : []; }],
+  ['IPT', ['ipt-done', 'ipt-inv'], () => {
+    const d = store.get('ipt-done', {}), inv = store.get('ipt-inv', []); const out = [];
+    const names = { dispute: 'Role dispute', transition: 'Role transition', grief: 'Grief', deficit: 'Interpersonal sensitivity' };
+    Object.entries(d).forEach(([k, v]) => out.push(`Story finished: ${names[k] || k} (connection ${v.conn}, mood ${v.mood})`));
+    if (inv.length) out.push(`Relationship map: ${inv.map((p) => `${p.n} (${['', 'very close', 'close', 'somewhat close'][p.c]}, ${p.f.toLowerCase()})`).join('; ')}`);
+    return out;
+  }],
+  ['Exposure', ['exp-ladder'], () => {
+    const l = store.get('exp-ladder', []); if (!l.length) return [];
+    const out = [`Fear ladder: ${l.filter((x) => x.done).length} of ${l.length} steps climbed`];
+    l.forEach((x) => out.push(`  · [${x.s}] ${x.t}${x.done ? ' ✓' : ''}${x.log && x.log.length ? ' (' + x.log.map((s) => `${s.date}: peak ${s.peak} → end ${s.end}`).join('; ') + ')' : ''}`));
+    return out;
+  }],
+  ['Mindfulness & ACT', ['mind-breaths', 'act-values', 'act-step'], () => {
+    const out = []; const b = store.get('mind-breaths', 0), v = store.get('act-values', []), s = store.get('act-step', null);
+    if (b) out.push(`Breathing sessions completed: ${b}`);
+    if (v.length) out.push(`Top values: ${v.join(', ')}`);
+    if (s && s.a) out.push(`Committed step (${s.v}): ${s.a}`);
+    return out;
+  }],
+  ['Seven Days', ['story'], () => {
+    const s = store.get('story', null); if (!s || !s.i) return [];
+    return [`Seven Days: ${s.i} of 14 scenes; mood ${s.m}, energy ${s.e}, connection ${s.c}; skills used: ${Object.entries(s.skills).map(([k, v]) => `${k} ×${v}`).join(', ') || 'none'}`];
+  }],
+  ['Brain Lab', ['brain-history', 'brain-rt-best', 'brain-pairs-6', 'brain-pairs-8', 'brain-pairs-10'], () => {
+    const out = []; const h = store.get('brain-history', []);
+    h.forEach((e) => out.push(`Workout ${e.date}: Stroop effect ${e.stroop} ms, Go/No-Go false alarms ${e.fa}%, 2-back ${e.nback}%, threat advantage ${e.threat} ms`));
+    const rt = store.get('brain-rt-best', null); if (rt) out.push(`Best reaction time: ${rt} ms`);
+    [6, 8, 10].forEach((k) => { const m = store.get('brain-pairs-' + k, null); if (m) out.push(`Memory pairs (${k * 2} cards) best: ${m} moves`); });
+    return out;
+  }],
+];
+
+function summary() {
+  const who = $('#who').value.trim();
+  const lines = [`Mind Skills Lab progress${who ? ' for ' + who : ''}`, `Generated ${new Date().toLocaleString()}`, ''];
+  let any = false;
+  GROUPS.forEach(([name, , fn]) => { const l = fn(); if (l.length) { any = true; lines.push(name.toUpperCase(), ...l, ''); } });
+  if (!any) lines.push('No activity saved yet.', '');
+  lines.push('Educational practice only, not a clinical assessment.', location.href.replace(/progress\.html.*$/, ''));
+  return lines.join('\n');
+}
+function render() {
+  $('#summary').textContent = summary();
+  const list = $('#reset-list'); list.innerHTML = '';
+  GROUPS.forEach(([name, keys, fn]) => {
+    const has = fn().length > 0;
+    const b = el('button', { onclick: () => confirmReset(b, name, keys) }, `Reset ${name}`, el('span', { class: 'meta' }, has ? '' : ' · nothing saved'));
+    if (!has) b.disabled = true;
+    list.append(b);
+  });
+}
+function confirmReset(btn, name, keys) {
+  if (btn.dataset.armed) {
+    keys.forEach((k) => { try { localStorage.removeItem(k); } catch {} });
+    $('#reset-msg').textContent = `${name} progress cleared.`;
+    render();
+    return;
+  }
+  btn.dataset.armed = 1;
+  btn.classList.add('wrong');
+  btn.firstChild.textContent = `Click again to permanently clear ${name}`;
+  setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.classList.remove('wrong'); btn.firstChild.textContent = `Reset ${name}`; } }, 4000);
+}
+const all = $('#reset-all');
+all.addEventListener('click', () => {
+  if (all.dataset.armed) {
+    GROUPS.forEach(([, keys]) => keys.forEach((k) => { try { localStorage.removeItem(k); } catch {} }));
+    delete all.dataset.armed; all.textContent = 'Reset everything';
+    $('#reset-msg').textContent = 'All progress cleared.'; render(); return;
+  }
+  all.dataset.armed = 1; all.textContent = 'Click again to clear ALL progress';
+  setTimeout(() => { delete all.dataset.armed; all.textContent = 'Reset everything'; }, 4000);
+});
+
+$('#email').addEventListener('click', () => {
+  let body = summary();
+  if (body.length > 1800) body = body.slice(0, 1800) + '\n\n[Shortened. Full summary attached as a file.]';
+  const to = $('#to').value.trim().replace(/[^\w.@+\-]/g, '');
+  location.href = `mailto:${to}?subject=${encodeURIComponent('My Mind Skills Lab progress')}&body=${encodeURIComponent(body)}`;
+  $('#share-msg').textContent = 'Opening your mail app…';
+});
+$('#dl').addEventListener('click', () => {
+  const a = el('a', { href: URL.createObjectURL(new Blob([summary()], { type: 'text/plain' })), download: `mind-skills-progress-${new Date().toISOString().slice(0, 10)}.txt` });
+  document.body.append(a); a.click(); a.remove();
+});
+$('#copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(summary()); $('#share-msg').textContent = 'Copied.'; } catch { $('#share-msg').textContent = 'Copy failed; select the summary text instead.'; }
+});
+$('#who').addEventListener('input', () => { $('#summary').textContent = summary(); });
+render();

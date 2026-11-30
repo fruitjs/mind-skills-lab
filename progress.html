@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Progress</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <h1>My progress</h1>
+    <p>Everything you've done on this site is saved only in this browser. Here you can review it, email or download a summary, for example to share with your therapist or supervisor, or reset it.</p>
+  </section>
+
+  <section class="card">
+    <h2>Summary</h2>
+    <pre id="summary" style="white-space:pre-wrap;font:inherit;background:var(--surface-2);border-radius:10px;padding:14px;margin:0;max-height:420px;overflow:auto"></pre>
+  </section>
+
+  <section class="card">
+    <h2>Share</h2>
+    <label for="to">Send to (optional)</label>
+    <input type="text" id="to" inputmode="email" placeholder="therapist@example.com" autocomplete="off">
+    <label for="who">Your name or initials (optional)</label>
+    <input type="text" id="who" placeholder="A.K." autocomplete="off">
+    <div class="row" style="margin-top:14px">
+      <button id="email">✉️ Email progress</button>
+      <button id="dl" class="ghost">⬇️ Download as text</button>
+      <button id="copy" class="ghost">📋 Copy</button>
+      <span class="meta" id="share-msg"></span>
+    </div>
+    <p class="meta" style="margin-top:10px">Email opens your own mail app with the summary filled in; you choose whether to send it. This site never sends anything itself. Very long summaries are shortened in the email, so attach the downloaded file instead.</p>
+  </section>
+
+  <section class="card">
+    <h2>Reset</h2>
+    <p class="lede">Choose what to clear. This can't be undone, so download a copy first if you want to keep it.</p>
+    <div class="options" id="reset-list"></div>
+    <div class="row" style="margin-top:10px">
+      <button id="reset-all" class="ghost" style="color:var(--warn);border-color:var(--warn)">Reset everything</button>
+      <span class="meta" id="reset-msg"></span>
+    </div>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/progress.js"></script>
+</body>
+</html>

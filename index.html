@@ -11,7 +11,7 @@
 <main class="wrap">
   <section class="hero">
     <h1>Practise the skills behind five therapy approaches</h1>
-    <p>Games and exercises built on CBT, DBT, interpersonal therapy, exposure and EMDR, and mindfulness and ACT. Pick by how much time you have: a quick reset, a medium game, or a long one you can come back to over days.</p>
+    <p>Games and exercises built on CBT, DBT, interpersonal therapy, exposure and EMDR, and mindfulness and ACT, plus a Brain Lab of cortical and subcortical tasks. Pick by how much time you have: a quick reset, a medium game, or a long one you can come back to over days.</p>
   </section>
 
   <div class="row" style="margin-bottom:6px">
@@ -32,13 +32,13 @@
       <li>Go slowly. These are practice spaces, not tests.</li>
       <li>If an exercise brings up strong distress, stop and use a quick grounding skill or reach out to someone.</li>
       <li>Exposure for trauma, and EMDR in particular, should be done with a trained therapist. This site only explains EMDR.</li>
-      <li>Your answers and progress are saved only in this browser.</li>
+      <li>Your answers and progress are saved only in this browser. Visit <a href="progress.html">My progress</a> to email, download or reset them.</li>
     </ul>
   </section>
 </main>
 <script src="js/common.js"></script>
 <script>
-const APPR = { CBT: 'var(--cbt)', DBT: 'var(--dbt)', IPT: 'var(--ipt)', 'Exposure & EMDR': 'var(--exp)', 'Mindfulness & ACT': 'var(--mind)', 'All five': 'var(--accent)' };
+const APPR = { CBT: 'var(--cbt)', DBT: 'var(--dbt)', IPT: 'var(--ipt)', 'Exposure & EMDR': 'var(--exp)', 'Mindfulness & ACT': 'var(--mind)', 'All five': 'var(--accent)', 'Brain science': 'var(--brain)' };
 const LEN = {
   quick: ['⚡ Quick', 'Under 3 minutes. For a fast reset in a hard moment.'],
   medium: ['⏱ Medium', '5 to 15 minutes. A game or exercise you finish in one sitting.'],
@@ -51,6 +51,13 @@ const GAMES = [
   ['quick', 'Mindfulness & ACT', 'Unhooking from a thought', 'Four defusion steps that loosen a sticky thought, with a grip rating.', 'mindfulness.html#p-defuse', '2 min'],
   ['quick', 'DBT', 'STOP walkthrough', 'Four guided steps for the moment before you react.', 'dbt.html#p-stop', '2 min'],
   ['quick', 'DBT', 'TIPP and paced breathing', 'Body-based skills for very high distress, with a 2 minute pacer.', 'dbt.html#p-tipp', '2 to 3 min'],
+  ['quick', 'Brain science', 'Stroop task', 'Name the ink, not the word. Measures how much a clash slows you down (prefrontal cortex, anterior cingulate).', 'brain.html#p-stroop', '2 min'],
+  ['quick', 'Brain science', 'Go / No-Go', 'Hit green, hold back on red. Tests the brain\'s brake (inferior frontal cortex, basal ganglia).', 'brain.html#p-gonogo', '2 min'],
+  ['quick', 'Brain science', 'Reaction time', 'Tap when the panel turns green (motor cortex, cerebellum).', 'brain.html#p-rt', '1 min'],
+  ['quick', 'Brain science', 'Threat search', 'Spot the odd face out. Are angry faces found faster? (amygdala).', 'brain.html#p-threat', '2 min'],
+  ['medium', 'Brain science', 'Brain map', 'Click the right region in four levels: lobes, cortical areas, subcortical structures, and brain-meets-therapy.', 'brain.html#p-map', '10 to 15 min'],
+  ['medium', 'Brain science', '2-back', 'A working memory challenge (dorsolateral prefrontal and parietal cortex).', 'brain.html#p-nback', '3 to 5 min'],
+  ['medium', 'Brain science', 'Memory pairs', 'Find matching cards and remember what was where (hippocampus).', 'brain.html#p-pairs', '3 to 8 min'],
   ['medium', 'CBT', 'Distortion Detective', 'Solve 18 cases across three levels by spotting the thinking trap.', 'cbt.html#p-game', '10 to 15 min'],
   ['medium', 'CBT', 'Thought record', 'Rewrite one of your own thoughts in seven columns and re-rate the feeling.', 'cbt.html#p-record', '10 min'],
   ['medium', 'DBT', 'Skill Switchboard', 'Match 15 tough moments to the DBT skill that fits, over three rounds.', 'dbt.html#p-game', '10 min'],
@@ -59,6 +66,7 @@ const GAMES = [
   ['medium', 'Exposure & EMDR', 'EMDR explained + Myth or fact', 'Learn the eight phases of EMDR and test yourself on exposure myths.', 'exposure.html#p-quiz', '5 to 10 min'],
   ['medium', 'Mindfulness & ACT', 'Values compass', 'Choose your top values and commit to one small step this week.', 'mindfulness.html#p-values', '5 min'],
   ['long', 'All five', 'Seven Days', 'A story game: guide Riya through a hard week using skills from every approach.', 'story.html', '25 to 30 min'],
+  ['long', 'Brain science', 'Brain Workout', 'Four lab tasks back to back, with your results tracked across days.', 'brain.html#p-workout', '12 to 15 min, repeat over days'],
   ['long', 'Exposure & EMDR', 'Fear Ladder journey', 'Build a graded ladder and climb it over days or weeks, logging anxiety each time.', 'exposure.html#p-ladder', 'Over weeks'],
   ['long', 'IPT', 'Conversation Crossroads: full campaign', 'Play all four IPT problem areas: dispute, transition, grief and sensitivity.', 'ipt.html#p-game', '20 min'],
 ];

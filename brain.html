@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain Lab</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <span class="meta">Brain science · cortical and subcortical</span>
+    <h1>Brain Lab</h1>
+    <p>The <b>cortex</b> is the brain's folded outer layer, which handles planning, language, perception and movement. <b>Subcortical</b> structures lie deeper and drive emotion, memory, habits, reward and survival. Map the regions, then try classic lab tasks that psychologists link to each one.</p>
+  </section>
+
+  <div class="feedback" role="note">These tasks are <b>for learning only</b>. Each one engages networks that research links to the named regions, but no single task "measures" a brain area, and your scores say nothing about your brain health. Scores vary with sleep, device and practice.</div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-panel="p-map">Brain map</button>
+    <button role="tab" aria-selected="false" data-panel="p-stroop">Stroop</button>
+    <button role="tab" aria-selected="false" data-panel="p-gonogo">Go / No-Go</button>
+    <button role="tab" aria-selected="false" data-panel="p-rt">Reaction time</button>
+    <button role="tab" aria-selected="false" data-panel="p-nback">2-back</button>
+    <button role="tab" aria-selected="false" data-panel="p-pairs">Memory pairs</button>
+    <button role="tab" aria-selected="false" data-panel="p-threat">Threat search</button>
+    <button role="tab" aria-selected="false" data-panel="p-workout">Brain Workout</button>
+  </div>
+
+  <section id="p-map" class="card">
+    <div class="row"><strong id="map-level"></strong><span class="spacer"></span><span>Score <span class="score" id="map-score">0</span></span></div>
+    <div class="progress" style="margin:10px 0"><div id="map-bar" style="width:0"></div></div>
+    <div class="thought" id="map-q" style="font-style:normal"></div>
+    <div id="map-stage"></div>
+    <div id="map-fb"></div>
+  </section>
+
+  <section id="p-stroop" class="card hidden">
+    <h2>Stroop task <span class="chip region">Prefrontal cortex · anterior cingulate</span></h2>
+    <p class="lede">Name the <b>ink colour</b>, not the word. When the word and ink clash, your prefrontal cortex and anterior cingulate work to override the automatic urge to read. Use the buttons or keys <kbd>1</kbd> to <kbd>4</kbd>.</p>
+    <div class="task" id="stroop"></div>
+  </section>
+
+  <section id="p-gonogo" class="card hidden">
+    <h2>Go / No-Go <span class="chip region">Inferior frontal cortex · basal ganglia</span></h2>
+    <p class="lede">Tap or press <kbd>Space</kbd> for a <b style="color:var(--good)">green circle</b>. Do nothing for a <b style="color:var(--warn)">red square</b>. Holding back a prepared action relies on a "brake" circuit from the right inferior frontal cortex through the basal ganglia.</p>
+    <div class="task" id="gonogo"></div>
+  </section>
+
+  <section id="p-rt" class="card hidden">
+    <h2>Reaction time <span class="chip region">Motor cortex · cerebellum</span></h2>
+    <p class="lede">When the panel turns green, tap it or press <kbd>Space</kbd> as fast as you can. The signal travels from the eyes through the thalamus to the visual cortex, then to the motor cortex, while the cerebellum and basal ganglia time the movement.</p>
+    <div class="task" id="rt"></div>
+  </section>
+
+  <section id="p-nback" class="card hidden">
+    <h2>2-back <span class="chip region">Dorsolateral prefrontal · parietal cortex</span></h2>
+    <p class="lede">Letters appear one at a time. Press <b>Match</b> (or <kbd>Space</kbd>) when the letter is the same as the one <b>two steps back</b>. Holding and updating information like this is called working memory.</p>
+    <div class="task" id="nback"></div>
+  </section>
+
+  <section id="p-pairs" class="card hidden">
+    <h2>Memory pairs <span class="chip region">Hippocampus · temporal lobe</span></h2>
+    <p class="lede">Flip two cards at a time and find all the matching pairs. Remembering <i>what</i> was <i>where</i> draws on the hippocampus, which binds items and places into memories.</p>
+    <div class="row"><label for="pairs-size" style="margin:0">Size</label>
+      <select id="pairs-size" style="width:auto"><option value="6">12 cards</option><option value="8" selected>16 cards</option><option value="10">20 cards</option></select>
+      <button id="pairs-new" class="ghost">New game</button><span class="spacer"></span><span class="meta" id="pairs-stat"></span></div>
+    <div class="task" id="pairs"></div>
+  </section>
+
+  <section id="p-threat" class="card hidden">
+    <h2>Threat search <span class="chip region">Amygdala · visual cortex</span></h2>
+    <p class="lede">Find the odd face out as fast as you can. The amygdala helps flag threat quickly, so many people find an angry face among happy ones faster than a happy face among angry ones. See whether you do.</p>
+    <div class="task" id="threat"></div>
+  </section>
+
+  <section id="p-workout" class="card hidden">
+    <h2>Brain Workout</h2>
+    <p class="lede">A 12 to 15 minute battery: Stroop, Go/No-Go, 2-back and threat search back to back, followed by a summary. Do it on different days to see your scores over time. Results are saved only in this browser.</p>
+    <div id="workout"></div>
+    <h3 style="margin-top:20px">Your history</h3>
+    <div id="history" class="meta">No sessions yet.</div>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/brain.js"></script>
+</body>
+</html>

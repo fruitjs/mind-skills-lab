@@ -11,6 +11,7 @@ Mind Skills Lab is a set of free, interactive browser games and exercises. Each 
 | **Interpersonal Therapy (IPT)** | Branching conversation stories covering grief, role disputes, role transitions and interpersonal sensitivity, plus a relationship map |
 | **Exposure therapy & EMDR** | Build a fear ladder and climb it over weeks with SUDS anxiety charts. EMDR's eight phases are explained, with a myth-or-fact quiz |
 | **Mindfulness & ACT** | Breathing pacer, Leaves on a Stream, thought defusion, 5-4-3-2-1 grounding and a values compass |
+| **Brain Lab** (cortical and subcortical) | Clickable brain map (lobes, cortical areas, deep structures, brain-meets-therapy quiz) and classic lab tasks linked to regions: Stroop, Go/No-Go, reaction time, 2-back, memory pairs, threat search, and a *Brain Workout* battery tracked over days |
 | **All five** | *Seven Days*, a long story game in which you guide a student through a hard week |
 
 The home page groups activities by how long they take:
@@ -25,6 +26,11 @@ The home page groups activities by how long they take:
 <img src="docs/screenshots/8-seven-days-story.png" width="49%" alt="Seven Days story game">
 <img src="docs/screenshots/4-ipt-story.png" width="49%" alt="IPT conversation story">
 </p>
+
+## My progress and clinician notes
+
+- **My progress** (`progress.html`) shows everything saved in the browser. You can email it (this opens your own mail app with a summary filled in), download it, copy it, or reset some or all of it.
+- **For clinicians** (`clinicians.html`) covers the model behind each activity, how to use it with clients, and cautions.
 
 ## Important
 
@@ -54,6 +60,9 @@ ipt.html            IPT: Conversation Crossroads, relationship map
 exposure.html       Fear Ladder, EMDR explainer, myth or fact
 mindfulness.html    Breathing, Leaves on a stream, defusion, grounding, values
 story.html          Seven Days story game
+brain.html          Brain Lab: brain map and cognitive tasks
+progress.html       Progress summary, email, download, reset
+clinicians.html     Notes for clinicians
 css/style.css       Shared styles (light and dark mode)
 js/common.js        Navigation, safety notice, footer, helpers
 js/*.js             One script per page
