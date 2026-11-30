@@ -327,3 +327,14 @@ button.pcard:hover { border-color: var(--accent); }
 :root { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; } }
+
+/* Relationship map editing */
+#inv-map { touch-action: none; }
+.inv-node { cursor: grab; outline: none; }
+.inv-node.dragging { cursor: grabbing; }
+.inv-node:focus-visible circle { stroke: var(--accent); stroke-width: 4; }
+.inv-row { border-top: 1px solid var(--border); padding: 8px 0; }
+.inv-sum { cursor: pointer; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.inv-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex: none; }
+.inv-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px 12px; margin-top: 8px; }
+.inv-fields label { display: flex; flex-direction: column; gap: 3px; font-size: .9rem; margin: 0; }

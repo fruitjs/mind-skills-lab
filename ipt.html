@@ -44,10 +44,15 @@
       <select id="inv-feel" style="flex:1;min-width:120px" aria-label="How it feels">
         <option>Supportive</option><option>Mixed</option><option>Strained</option>
       </select>
+      <select id="inv-role" style="flex:1;min-width:120px" aria-label="Relationship">
+        <option value="">Relationship…</option><option>Partner</option><option>Family</option><option>Friend</option><option>Work or study</option><option>Other</option>
+      </select>
       <button type="submit">Add</button>
     </form>
     <svg id="inv-map" viewBox="0 0 400 400" style="width:100%;max-width:420px;display:block;margin:16px auto" role="img" aria-label="Relationship circles"></svg>
+    <p class="meta" style="text-align:center;margin-top:-6px">Drag a person to another circle to change how close they are. Tap a person to edit them below.</p>
     <div id="inv-tip" class="feedback hidden"></div>
+    <div id="inv-edit"></div>
   </section>
 </main>
 <script src="js/common.js"></script>

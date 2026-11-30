@@ -131,22 +131,61 @@ function finish() {
 }
 $('#back').addEventListener('click', picker);
 
-// Relationship map
-function drawMap() {
-  const list = store.get('ipt-inv', []);
-  const svg = $('#inv-map');
-  const col = { Supportive: 'var(--good)', Mixed: 'var(--cbt)', Strained: 'var(--warn)' };
-  let h = [170, 120, 65].map((r) => `<circle cx="200" cy="200" r="${r}" fill="none" stroke="var(--border)" stroke-width="2"/>`).join('');
-  h += '<circle cx="200" cy="200" r="20" fill="var(--accent)"/><text x="200" y="205" text-anchor="middle" fill="var(--bg)" font-size="13" font-weight="700">You</text>';
+// Relationship map: add, edit, drag between circles, delete. Saved in this browser.
+const RINGS = { 1: 65, 2: 120, 3: 170 };
+const CLOSE = { 1: 'Very close', 2: 'Close', 3: 'Somewhat' };
+const FEEL = ['Supportive', 'Mixed', 'Strained'];
+const ROLE = ['', 'Partner', 'Family', 'Friend', 'Work or study', 'Other'];
+const FEELCOL = { Supportive: 'var(--good)', Mixed: 'var(--cbt)', Strained: 'var(--warn)' };
+const invGet = () => store.get('ipt-inv', []);
+const invSet = (l) => store.set('ipt-inv', l);
+const SVGNS = 'http://www.w3.org/2000/svg';
+const sv = (tag, attrs, text) => { const n = document.createElementNS(SVGNS, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); if (text != null) n.textContent = text; return n; };
+
+function positions(list) {
   const by = { 1: [], 2: [], 3: [] };
-  list.forEach((p, i) => by[p.c].push([p, i]));
-  [[1, 65], [2, 120], [3, 170]].forEach(([c, r]) => by[c].forEach(([p, i], k, arr) => {
-    const a = (k / arr.length) * Math.PI * 2 - Math.PI / 2 + c * 0.4;
-    const x = 200 + r * Math.cos(a), y = 200 + r * Math.sin(a);
-    const name = p.n.replace(/[<>&"]/g, '');
-    h += `<g><circle cx="${x}" cy="${y}" r="16" fill="${col[p.f]}"/><text x="${x}" y="${y + 30}" text-anchor="middle" fill="var(--text)" font-size="12">${name}</text></g>`;
+  list.forEach((p, i) => by[p.c].push(i));
+  const pos = [];
+  Object.entries(by).forEach(([c, idx]) => idx.forEach((i, k) => {
+    const a = list[i].a ?? ((k / idx.length) * Math.PI * 2 - Math.PI / 2 + c * 0.4);
+    pos[i] = [200 + RINGS[c] * Math.cos(a), 200 + RINGS[c] * Math.sin(a)];
   }));
-  svg.innerHTML = h;
+  return pos;
+}
+function svgPoint(svg, e) { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+
+function drawMap() {
+  const list = invGet();
+  const svg = $('#inv-map');
+  svg.innerHTML = '';
+  [170, 120, 65].forEach((r) => svg.append(sv('circle', { cx: 200, cy: 200, r, fill: 'none', stroke: 'var(--border)', 'stroke-width': 2 })));
+  svg.append(sv('circle', { cx: 200, cy: 200, r: 20, fill: 'var(--accent)' }), sv('text', { x: 200, y: 205, 'text-anchor': 'middle', fill: 'var(--bg)', 'font-size': 13, 'font-weight': 700 }, 'You'));
+  const pos = positions(list);
+  list.forEach((p, i) => {
+    const [x, y] = pos[i];
+    const g = sv('g', { class: 'inv-node', tabindex: 0, role: 'button', 'aria-label': `${p.n}, ${CLOSE[p.c]}, ${p.f}. Drag to change closeness, or press Enter to edit.`, transform: `translate(${x} ${y})` });
+    g.append(sv('circle', { r: 16, fill: FEELCOL[p.f], stroke: 'var(--surface)', 'stroke-width': 2 }), sv('text', { y: 30, 'text-anchor': 'middle', fill: 'var(--text)', 'font-size': 12 }, p.n));
+    let drag = null;
+    g.addEventListener('pointerdown', (e) => { drag = { moved: false }; g.setPointerCapture(e.pointerId); e.preventDefault(); });
+    g.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const pt = svgPoint(svg, e);
+      drag.moved = drag.moved || Math.hypot(pt.x - x, pt.y - y) > 6;
+      if (drag.moved) { g.setAttribute('transform', `translate(${pt.x} ${pt.y})`); drag.pt = pt; g.classList.add('dragging'); }
+    });
+    g.addEventListener('pointerup', () => {
+      if (!drag) return;
+      const d = drag; drag = null;
+      if (!d.moved) { editFocus(i); return; }
+      const dx = d.pt.x - 200, dy = d.pt.y - 200, r = Math.hypot(dx, dy);
+      const l = invGet();
+      l[i].c = r < 92 ? 1 : r < 145 ? 2 : 3;
+      l[i].a = Math.atan2(dy, dx);
+      invSet(l); drawMap(); drawEdit();
+    });
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); editFocus(i); } });
+    svg.append(g);
+  });
   const tip = $('#inv-tip');
   if (!list.length) { tip.classList.add('hidden'); return; }
   tip.classList.remove('hidden');
@@ -155,11 +194,58 @@ function drawMap() {
     : strained ? `${strained} relationship(s) feel strained. A therapist might explore what each of you expects from the other.`
     : 'You have supportive people close by. Notice who you could lean on this week.';
 }
+
+function editFocus(i) {
+  const row = document.querySelector(`#inv-edit [data-i="${i}"]`);
+  if (!row) return;
+  row.open = true;
+  row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  row.querySelector('input')?.focus({ preventScroll: true });
+}
+
+function drawEdit() {
+  const host = $('#inv-edit'); host.innerHTML = '';
+  const list = invGet();
+  if (!list.length) return;
+  host.append(el('h3', { style: 'margin-top:18px' }, `Edit your map (${list.length} ${list.length === 1 ? 'person' : 'people'})`));
+  list.forEach((p, i) => {
+    const upd = (k, v) => { const l = invGet(); l[i][k] = v; if (k === 'c') delete l[i].a; invSet(l); drawMap(); };
+    const sel = (opts, val, k, label, lab = (o) => o || '—') => {
+      const s = el('select', { 'aria-label': label }, ...opts.map((o) => el('option', { value: o }, lab(o))));
+      s.value = String(val ?? ''); s.addEventListener('change', () => { upd(k, k === 'c' ? +s.value : s.value); sumUpd(); }); return s;
+    };
+    const name = el('input', { type: 'text', value: p.n, maxlength: '14', 'aria-label': 'Name or initials' });
+    name.addEventListener('input', () => { if (name.value.trim()) { upd('n', name.value.trim()); sumUpd(); } });
+    const note = el('textarea', { rows: '2', maxlength: '300', placeholder: 'Notes: what you value, what is hard, what you would like to change' });
+    note.value = p.note || '';
+    note.addEventListener('input', () => upd('note', note.value));
+    const del = el('button', { type: 'button', class: 'ghost', onclick: (e) => {
+      if (e.target.dataset.arm !== '1') { e.target.dataset.arm = '1'; e.target.textContent = 'Click again to remove'; return; }
+      const l = invGet(); l.splice(i, 1); invSet(l); drawMap(); drawEdit();
+    } }, 'Remove');
+    const summary = el('summary', { class: 'inv-sum' });
+    const sumUpd = () => { const q = invGet()[i]; summary.replaceChildren(el('span', { class: 'inv-dot', style: `background:${FEELCOL[q.f]}` }), el('b', {}, q.n), el('span', { class: 'meta' }, ` · ${CLOSE[q.c]} · ${q.f}${q.r ? ' · ' + q.r : ''}`)); };
+    sumUpd();
+    host.append(el('details', { class: 'inv-row', 'data-i': i }, summary,
+      el('div', { class: 'inv-fields' },
+        el('label', {}, 'Name', name),
+        el('label', {}, 'Closeness', sel(['1', '2', '3'], p.c, 'c', 'Closeness', (o) => CLOSE[o])),
+        el('label', {}, 'How it feels', sel(FEEL, p.f, 'f', 'How it feels')),
+        el('label', {}, 'Relationship', sel(ROLE, p.r, 'r', 'Relationship')),
+        el('label', { style: 'grid-column:1/-1' }, 'Notes', note)),
+      el('div', { class: 'row', style: 'margin-top:8px' }, del, el('span', { class: 'meta' }, 'Changes save automatically.'))));
+  });
+  host.append(el('div', { class: 'row', style: 'margin-top:12px' }, el('button', { type: 'button', class: 'ghost', onclick: (e) => {
+    if (e.target.dataset.arm !== '1') { e.target.dataset.arm = '1'; e.target.textContent = 'Click again to clear the whole map'; return; }
+    invSet([]); drawMap(); drawEdit();
+  } }, 'Clear map')));
+}
+
 $('#inv-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const n = $('#inv-name').value.trim().slice(0, 14); if (!n) return;
-  const list = store.get('ipt-inv', []); list.push({ n, c: +$('#inv-close').value, f: $('#inv-feel').value }); store.set('ipt-inv', list);
-  $('#inv-name').value = ''; drawMap();
+  const list = invGet(); list.push({ n, c: +$('#inv-close').value, f: $('#inv-feel').value, r: $('#inv-role').value }); invSet(list);
+  $('#inv-name').value = ''; drawMap(); drawEdit();
 });
 
-setupTabs(); picker(); drawMap();
+setupTabs(); picker(); drawMap(); drawEdit();
