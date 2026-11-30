@@ -84,10 +84,11 @@ function profileWelcome(force) {
   });
   dlg.addEventListener('cancel', () => { try { sessionStorage.setItem('welcomed', '1'); } catch {} });
   // Close on a click in the grey backdrop (outside the dialog box).
-  dlg.addEventListener('click', (e) => {
-    const r = dlg.getBoundingClientRect();
-    if (e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) done();
-  });
+  // Only when the press also started there, so drag-selecting text never closes it.
+  const outside = (e) => { const r = dlg.getBoundingClientRect(); return e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom); };
+  let downOutside = false;
+  dlg.addEventListener('pointerdown', (e) => { downOutside = outside(e); });
+  dlg.addEventListener('click', (e) => { if (downOutside && outside(e)) done(); downOutside = false; });
   dlg.append(el('div', { class: 'info-head' }, el('h2', { id: 'wl-title' }, p.name ? `Welcome back, ${p.name}` : 'Welcome to Mind Skills Lab'),
     el('button', { type: 'button', class: 'ghost info-x', 'aria-label': 'Close', title: 'Close', onclick: done }, '✕')),
     el('p', { class: 'lede' }, p.name ? 'Please check these are still right. They help interpret your results.' : 'Before you start, a few details help interpret your results and tailor suggestions.'),
