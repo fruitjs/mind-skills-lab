@@ -9,6 +9,7 @@
     ['mindfulness.html', 'Mindfulness & ACT'],
     ['story.html', 'Seven Days'],
     ['brain.html', 'Brain Lab'],
+    ['results.html', 'Results'],
     ['progress.html', 'My progress'],
     ['clinicians.html', 'For clinicians'],
     ['about.html', 'About'],

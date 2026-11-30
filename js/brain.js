@@ -165,7 +165,7 @@ const LOGS = {
 };
 const logGet = (k) => store.get('brain-log-' + k, []);
 function logAdd(k, e) {
-  const l = logGet(k); l.push({ t: Date.now(), ...e }); store.set('brain-log-' + k, l.slice(-100));
+  const l = logGet(k); l.push({ t: Date.now(), ...e, p: typeof profileSnap === 'function' ? profileSnap() : {} }); store.set('brain-log-' + k, l.slice(-100));
   renderProgress(k);
 }
 function sparkline(vals) {
@@ -728,6 +728,7 @@ function history() {
 
 // ---------- Init ----------
 setupTabs();
+if (typeof profileGate === 'function') profileGate($('#gate'));
 renderMap();
 stroop($('#stroop'));
 gonogo($('#gonogo'));

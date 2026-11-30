@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results and Interpretation</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <span class="meta">Brain Lab</span>
+    <h1>Results and interpretation</h1>
+    <p>A summary of the Brain Lab tasks you have done in this browser, grouped by cognitive domain. Each result is read two ways: against broad reference ranges from research, adjusted roughly for your profile, and against your own earlier sessions.</p>
+  </section>
+
+  <div class="feedback warn" role="note"><b>Please read before using these results.</b> These are browser tasks, not standardised tests. Timing depends on your device, and the tasks are short, unnormed and taken without supervision. Reference ranges are approximate and come from different versions of each task. Nothing here can diagnose anything or rule anything out. Use it as a learning and discussion aid. If you have real concerns about memory or thinking, see a qualified professional for a standardised assessment.</div>
+
+  <section class="card">
+    <h2>Your profile</h2>
+    <div id="profile"></div>
+  </section>
+
+  <section class="card">
+    <h2>Overall summary</h2>
+    <div id="overall"></div>
+  </section>
+
+  <section class="card">
+    <h2>By domain</h2>
+    <div id="domains"></div>
+    <p class="meta" style="margin-top:12px">Values use the median of your last three sessions to smooth out noise. Labels: <span class="verdict v-typ">Typical</span> within the broad reference range, <span class="verdict v-good">Strong</span> better than the range, <span class="verdict v-look">Worth a look</span> outside the range in the weaker direction, <span class="verdict v-na">Own trend</span> no reference range, so it is compared with your earlier sessions only.</p>
+  </section>
+
+  <section class="card">
+    <h2>Export for research or supervision</h2>
+    <p class="lede">Download every session with your profile as a CSV file, one row per session. It opens in Excel, Google Sheets, SPSS, R or JASP. You can also email a text summary from <a href="progress.html">My progress</a>.</p>
+    <div class="row"><button id="csv">⬇️ Download CSV</button><button id="txt" class="ghost">⬇️ Download interpretation (text)</button></div>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/results.js"></script>
+</body>
+</html>

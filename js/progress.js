@@ -52,6 +52,8 @@ const GROUPS = [
 function summary() {
   const who = $('#who').value.trim();
   const lines = [`Mind Skills Lab progress${who ? ' for ' + who : ''}`, `Generated ${new Date().toLocaleString()}`, ''];
+  const pr = store.get('profile', null);
+  if (pr) lines.push(`Profile: age ${pr.age ?? '-'}, ${pr.gender || '-'}, ${pr.eduYears ?? '-'} yrs education (${pr.eduLevel || '-'}), ${pr.hand ? pr.hand + '-handed' : 'handedness -'}, first language ${pr.lang || '-'}, device ${pr.device || '-'}, sleep ${pr.sleep ?? '-'} h`, '');
   let any = false;
   GROUPS.forEach(([name, , fn]) => { const l = fn(); if (l.length) { any = true; lines.push(name.toUpperCase(), ...l, ''); } });
   if (!any) lines.push('No activity saved yet.', '');
