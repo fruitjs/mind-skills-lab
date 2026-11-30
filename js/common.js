@@ -36,8 +36,8 @@
   const footer = document.createElement('footer');
   footer.className = 'site';
   footer.innerHTML =
-    '<div class="wrap">Mind Skills Lab is a free learning resource. Nothing you type here leaves your device; ' +
-    'saved items stay in this browser only. Content is simplified for learning, so please learn the full ' +
+    '<div class="wrap">Mind Skills Lab is a free learning resource. What you type and save stays in this browser, ' +
+    'unless you choose to email your progress. Content is simplified for learning, so please learn the full ' +
     'approach from a trained clinician.</div>';
   document.body.append(footer);
 })();

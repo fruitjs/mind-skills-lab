@@ -10,7 +10,7 @@
 <main class="wrap">
   <section class="hero">
     <h1>My progress</h1>
-    <p>Everything you've done on this site is saved only in this browser. Here you can review it, email or download a summary, for example to share with your therapist or supervisor, or reset it.</p>
+    <p>Everything you've done on this site is saved only in this browser, until you choose to share it. Here you can review it, email or download a summary, for example to share with your therapist or supervisor, or reset it.</p>
   </section>
 
   <section class="card">
@@ -30,7 +30,7 @@
       <button id="copy" class="ghost">📋 Copy</button>
       <span class="meta" id="share-msg"></span>
     </div>
-    <p class="meta" style="margin-top:10px">Email opens your own mail app with the summary filled in; you choose whether to send it. This site never sends anything itself. Very long summaries are shortened in the email, so attach the downloaded file instead.</p>
+    <p class="meta" style="margin-top:10px" id="email-note"></p>
   </section>
 
   <section class="card">
@@ -44,6 +44,8 @@
   </section>
 </main>
 <script src="js/common.js"></script>
+<script src="js/email-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
 <script src="js/progress.js"></script>
 </body>
 </html>

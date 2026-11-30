@@ -86,12 +86,43 @@ all.addEventListener('click', () => {
   setTimeout(() => { delete all.dataset.armed; all.textContent = 'Reset everything'; }, 4000);
 });
 
-$('#email').addEventListener('click', () => {
+const EJ = window.EMAILJS_CONFIG || {};
+const useEmailJS = !!(EJ.publicKey && EJ.serviceId && EJ.templateId && window.emailjs);
+const openMailApp = () => {
   let body = summary();
   if (body.length > 1800) body = body.slice(0, 1800) + '\n\n[Shortened. Full summary attached as a file.]';
   const to = $('#to').value.trim().replace(/[^\w.@+\-]/g, '');
   location.href = `mailto:${to}?subject=${encodeURIComponent('My Mind Skills Lab progress')}&body=${encodeURIComponent(body)}`;
   $('#share-msg').textContent = 'Opening your mail app…';
+};
+if (useEmailJS) {
+  emailjs.init({ publicKey: EJ.publicKey });
+  $('#email').textContent = '✉️ Send email';
+  $('#email-note').innerHTML = 'Clicking <b>Send email</b> sends this summary straight to the address above through the EmailJS service, so it leaves your browser. Only send it to someone you trust, such as your therapist. <a href="#" id="mailapp">Use my own mail app instead</a>.';
+  $('#mailapp').addEventListener('click', (e) => { e.preventDefault(); openMailApp(); });
+} else {
+  $('#email-note').textContent = 'Email opens your own mail app with the summary filled in, and you choose whether to send it. Very long summaries are shortened, so attach the downloaded file instead.';
+}
+let sending = false;
+$('#email').addEventListener('click', async () => {
+  if (!useEmailJS) return openMailApp();
+  const to = $('#to').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) { $('#share-msg').textContent = 'Enter a valid email address in "Send to" first.'; $('#to').focus(); return; }
+  if (sending) return;
+  sending = true; $('#email').disabled = true; $('#share-msg').textContent = 'Sending…';
+  try {
+    await emailjs.send(EJ.serviceId, EJ.templateId, {
+      to_email: to,
+      from_name: $('#who').value.trim() || 'A Mind Skills Lab user',
+      subject: 'My Mind Skills Lab progress',
+      message: summary(),
+    });
+    $('#share-msg').textContent = `Sent to ${to}.`;
+  } catch (err) {
+    $('#share-msg').textContent = 'Sending failed' + (err && err.text ? ` (${err.text})` : '') + '. Try "Use my own mail app instead" or download the file.';
+  } finally {
+    sending = false; setTimeout(() => { $('#email').disabled = false; }, 5000);
+  }
 });
 $('#dl').addEventListener('click', () => {
   const a = el('a', { href: URL.createObjectURL(new Blob([summary()], { type: 'text/plain' })), download: `mind-skills-progress-${new Date().toISOString().slice(0, 10)}.txt` });
