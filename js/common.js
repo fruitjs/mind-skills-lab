@@ -1,20 +1,22 @@
 // Shared header, safety notice and footer for every page.
 (function () {
-  const pages = [
-    ['index.html', 'Home'],
-    ['symptoms.html', 'Symptoms'],
-    ['prescribe.html', 'Find by need'],
-    ['cbt.html', 'CBT'],
-    ['dbt.html', 'DBT'],
-    ['ipt.html', 'IPT'],
-    ['exposure.html', 'Exposure & EMDR'],
-    ['mindfulness.html', 'Mindfulness & ACT'],
-    ['story.html', 'Seven Days'],
-    ['brain.html', 'Brain Lab'],
-    ['results.html', 'Results'],
-    ['progress.html', 'My progress'],
-    ['clinicians.html', 'For clinicians'],
-    ['about.html', 'About'],
+  // Menu → submenu: group → page → activity (tab) on that page.
+  const groups = [
+    ['Start', [['index.html', '🏠', 'Home'], ['symptoms.html', '🩺', 'Symptoms'], ['prescribe.html', '🧭', 'Find by need']]],
+    ['Therapy skills', [
+      ['cbt.html', '💭', 'CBT', [['p-game', 'Distortion Detective'], ['p-record', 'Thought record'], ['p-guide', 'Trap guide']]],
+      ['dbt.html', '🌊', 'DBT', [['p-game', 'Skill Switchboard'], ['p-stop', 'STOP walkthrough'], ['p-tipp', 'TIPP and paced breathing']]],
+      ['ipt.html', '🤝', 'IPT', [['p-game', 'Conversation Crossroads'], ['p-inv', 'My relationship map']]],
+      ['exposure.html', '🪜', 'Exposure & EMDR', [['p-ladder', 'Fear Ladder'], ['p-emdr', 'EMDR explained'], ['p-quiz', 'Myth or fact']]],
+      ['mindfulness.html', '🍃', 'Mindfulness & ACT', [['p-breath', 'Breathing pacer'], ['p-stream', 'Leaves on a stream'], ['p-defuse', 'Unhooking from a thought'], ['p-ground', '5-4-3-2-1 grounding'], ['p-values', 'Values compass']]],
+      ['story.html', '📖', 'Seven Days'],
+    ]],
+    ['Brain science', [
+      ['brain.html', '🧠', 'Brain Lab', [['p-map', 'Brain map'], ['p-stroop', 'Stroop'], ['p-flanker', 'Flanker'], ['p-gonogo', 'Go / No-Go'], ['p-threat', 'Threat search'], ['p-nback', 'N-back'], ['p-span', 'Digit span'], ['p-pairs', 'Memory pairs'], ['p-trail', 'Trail Making A & B'], ['p-sort', 'Card sort switch'], ['p-rt', 'Reaction time'], ['p-screen', 'Practice screener'], ['p-workout', 'Brain Workout']]],
+      ['results.html', '📊', 'Results'],
+    ]],
+    ['You', [['progress.html', '📈', 'My progress']]],
+    ['Info', [['clinicians.html', '🩺', 'For clinicians'], ['about.html', 'ℹ️', 'About']]],
   ];
   const here = location.pathname.split('/').pop() || 'index.html';
 
@@ -27,14 +29,76 @@
     '<div class="theme-pop" id="theme-pop" hidden role="radiogroup" aria-label="Appearance"><b>Appearance</b>' +
     [['system', '🖥️ System'], ['light', '☀️ Light'], ['dark', '🌙 Dark']].map(([v, l]) => `<label><input type="radio" name="theme" value="${v}"> ${l}</label>`).join('') +
     '<span class="meta">System follows your device setting.</span></div></div>' +
-    '<button class="menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Menu"><span></span><span></span><span></span></button>' +
-    '<nav aria-label="Main" id="main-nav">' +
-    pages.map(([href, name]) =>
-      `<a href="${href}"${href === here ? ' aria-current="page"' : ''}>${name}</a>`).join('') +
-    '</nav></div>';
+    '</div>';
+  header.querySelector('.wrap').prepend(Object.assign(document.createElement('button'), {
+    className: 'menu-btn', type: 'button', innerHTML: '<span></span><span></span><span></span>',
+  }));
   document.body.prepend(header);
-  const mb = header.querySelector('.menu-btn'), nav = header.querySelector('nav');
-  mb.addEventListener('click', () => { const open = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', open); });
+
+  // Left navigation: a sidebar on desktop, a slide-in drawer on phones. The hamburger opens and closes it.
+  const nav = document.createElement('nav');
+  nav.id = 'main-nav'; nav.className = 'sidenav'; nav.setAttribute('aria-label', 'Main');
+  const navCollapsedGroups = (() => { try { return JSON.parse(localStorage.getItem('nav-groups') || '[]'); } catch { return []; } })();
+  nav.innerHTML = groups.map(([g, items], gi) => {
+    const shut = navCollapsedGroups.includes(g) && !items.some(([h]) => h === here);
+    return `<div class="nav-group${shut ? ' shut' : ''}"><button type="button" class="nav-head" aria-expanded="${!shut}" aria-controls="ng-${gi}">${g}<span class="caret" aria-hidden="true">▾</span></button><div class="nav-items" id="ng-${gi}">` +
+      items.map(([href, ic, name, subs], ii) => {
+        const cur = href === here;
+        const link = `<a href="${href}"${cur ? ' aria-current="page"' : ''}><span class="nav-ic" aria-hidden="true">${ic}</span><span class="nav-name">${name}</span></a>`;
+        if (!subs) return `<div class="nav-item">${link}</div>`;
+        const id = `ns-${gi}-${ii}`;
+        return `<div class="nav-item has-sub${cur ? ' open' : ''}"><div class="nav-row">${link}<button type="button" class="sub-toggle" aria-expanded="${cur}" aria-controls="${id}" aria-label="Show ${name} activities"><span aria-hidden="true">▸</span></button></div>` +
+          `<div class="nav-sub" id="${id}">${subs.map(([sid, sname]) => `<a href="${href}#${sid}" data-sub="${sid}">${sname}</a>`).join('')}</div></div>`;
+      }).join('') + '</div></div>';
+  }).join('');
+  nav.addEventListener('click', (e) => {
+    const head = e.target.closest('.nav-head');
+    if (head) {
+      const grp = head.parentElement, shut = grp.classList.toggle('shut');
+      head.setAttribute('aria-expanded', !shut);
+      const name = head.firstChild.textContent;
+      const list = navCollapsedGroups.filter((x) => x !== name); if (shut) list.push(name);
+      navCollapsedGroups.splice(0, navCollapsedGroups.length, ...list);
+      try { localStorage.setItem('nav-groups', JSON.stringify(list)); } catch {}
+      return;
+    }
+    const tog = e.target.closest('.sub-toggle');
+    if (tog) { const it = tog.closest('.nav-item'); tog.setAttribute('aria-expanded', it.classList.toggle('open')); }
+  });
+  const markSub = () => nav.querySelectorAll('.nav-sub a').forEach((a) => {
+    const on = a.getAttribute('href').split('#')[0] === here && ('#' + a.dataset.sub === location.hash);
+    if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+  });
+  window.addEventListener('hashchange', markSub);
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-panel]')) setTimeout(() => {
+    const b = e.target.closest('[data-panel]');
+    nav.querySelectorAll('.nav-sub a').forEach((a) => { const on = a.getAttribute('href') === here + '#' + b.dataset.panel; if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  }, 0); });
+  markSub();
+  const scrim = document.createElement('div'); scrim.className = 'nav-scrim';
+  header.after(nav, scrim);
+  document.body.classList.add('has-sidenav');
+  const mb = header.querySelector('.menu-btn');
+  mb.setAttribute('aria-controls', 'main-nav');
+  const desktop = window.matchMedia('(min-width: 861px)');
+  let collapsed = false; try { collapsed = localStorage.getItem('nav-collapsed') === '1'; } catch {}
+  const sync = () => {
+    const open = desktop.matches ? !collapsed : nav.classList.contains('open');
+    document.body.classList.toggle('nav-collapsed', desktop.matches && collapsed);
+    document.body.classList.toggle('nav-drawer-open', !desktop.matches && nav.classList.contains('open'));
+    mb.setAttribute('aria-expanded', open);
+    mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  const closeDrawer = () => { nav.classList.remove('open'); sync(); };
+  mb.addEventListener('click', () => {
+    if (desktop.matches) { collapsed = !collapsed; try { localStorage.setItem('nav-collapsed', collapsed ? '1' : '0'); } catch {} }
+    else nav.classList.toggle('open');
+    sync();
+  });
+  scrim.addEventListener('click', closeDrawer);
+  nav.addEventListener('click', (e) => { if (e.target.closest('a') && !desktop.matches) closeDrawer(); });
+  desktop.addEventListener('change', () => { nav.classList.remove('open'); sync(); });
+  sync();
   // Theme setting: system (default), light or dark.
   const cog = header.querySelector('.cog-btn'), pop = header.querySelector('.theme-pop');
   let theme = 'system'; try { theme = localStorage.getItem('theme') || 'system'; } catch {}
@@ -47,7 +111,7 @@
   cog.addEventListener('click', (e) => { e.stopPropagation(); togglePop(pop.hidden); if (!pop.hidden) pop.querySelector('input:checked')?.focus(); });
   document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target)) togglePop(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { togglePop(false); cog.focus(); } });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', false); mb.focus(); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { closeDrawer(); mb.focus(); } });
 
   const notice = document.createElement('div');
   notice.className = 'wrap';
