@@ -27,14 +27,28 @@
     '<div class="theme-pop" id="theme-pop" hidden role="radiogroup" aria-label="Appearance"><b>Appearance</b>' +
     [['system', '🖥️ System'], ['light', '☀️ Light'], ['dark', '🌙 Dark']].map(([v, l]) => `<label><input type="radio" name="theme" value="${v}"> ${l}</label>`).join('') +
     '<span class="meta">System follows your device setting.</span></div></div>' +
-    '<button class="menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Menu"><span></span><span></span><span></span></button>' +
-    '<nav aria-label="Main" id="main-nav">' +
+    '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu" title="Menu"><span></span><span></span><span></span></button>' +
+    '<div class="nav-backdrop" hidden></div>' +
+    '<nav aria-label="Main" id="main-nav" class="drawer">' +
+    '<div class="drawer-head"><span class="brand">🌿 Mind Skills Lab</span><button class="drawer-x" type="button" aria-label="Close menu">✕</button></div>' +
     pages.map(([href, name]) =>
       `<a href="${href}"${href === here ? ' aria-current="page"' : ''}>${name}</a>`).join('') +
     '</nav></div>';
   document.body.prepend(header);
   const mb = header.querySelector('.menu-btn'), nav = header.querySelector('nav');
-  mb.addEventListener('click', () => { const open = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', open); });
+  // Left slide-out drawer, opened by the hamburger on every screen size.
+  const backdrop = header.querySelector('.nav-backdrop');
+  const setNav = (open, refocus) => {
+    nav.classList.toggle('open', open); backdrop.hidden = !open;
+    mb.setAttribute('aria-expanded', open); mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.classList.toggle('nav-open', open);
+    if (open) (nav.querySelector('a[aria-current]') || nav.querySelector('a')).focus();
+    else if (refocus) mb.focus();
+  };
+  mb.addEventListener('click', () => setNav(!nav.classList.contains('open')));
+  header.querySelector('.drawer-x').addEventListener('click', () => setNav(false, true));
+  backdrop.addEventListener('click', () => setNav(false, true));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setNav(false); });
   // Theme setting: system (default), light or dark.
   const cog = header.querySelector('.cog-btn'), pop = header.querySelector('.theme-pop');
   let theme = 'system'; try { theme = localStorage.getItem('theme') || 'system'; } catch {}
@@ -47,7 +61,7 @@
   cog.addEventListener('click', (e) => { e.stopPropagation(); togglePop(pop.hidden); if (!pop.hidden) pop.querySelector('input:checked')?.focus(); });
   document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target)) togglePop(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { togglePop(false); cog.focus(); } });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', false); mb.focus(); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) setNav(false, true); });
 
   const notice = document.createElement('div');
   notice.className = 'wrap';
