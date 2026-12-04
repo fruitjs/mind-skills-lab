@@ -1,3 +1,8 @@
+// Site mode: 'therapy' (default) or 'education'. Changes framing text across the site.
+const MODE = (() => { try { return localStorage.getItem('site-mode') === 'education' ? 'education' : 'therapy'; } catch { return 'therapy'; } })();
+document.documentElement.setAttribute('data-mode', MODE);
+const modeText = (therapy, education) => (MODE === 'education' ? education : therapy);
+
 // Shared header, safety notice and footer for every page.
 (function () {
   // Menu → submenu: group → page → activity (tab) on that page.
@@ -26,9 +31,13 @@
     '<div class="wrap"><a class="brand" href="index.html">🌿 Mind Skills Lab</a>' +
     '<div class="theme-wrap notranslate" translate="no"><button class="cog-btn" type="button" aria-label="Settings: theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-pop" title="Settings">' +
     '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>' +
-    '<div class="theme-pop" id="theme-pop" hidden role="radiogroup" aria-label="Appearance"><b>Appearance</b>' +
+    '<div class="theme-pop" id="theme-pop" hidden><div role="radiogroup" aria-label="Mode" class="mode-group"><b>Mode</b>' +
+    '<label><input type="radio" name="site-mode" value="therapy"> 🩺 Therapy</label>' +
+    '<label><input type="radio" name="site-mode" value="education"> 📘 Education</label>' +
+    '<span class="meta">Therapy frames each exercise as therapeutic practice. Education frames it as learning about the approach.</span></div>' +
+    '<div role="radiogroup" aria-label="Appearance" class="theme-group"><b>Appearance</b>' +
     [['system', '🖥️ System'], ['light', '☀️ Light'], ['dark', '🌙 Dark']].map(([v, l]) => `<label><input type="radio" name="theme" value="${v}"> ${l}</label>`).join('') +
-    '<span class="meta">System follows your device setting.</span>' +
+    '<span class="meta">System follows your device setting.</span></div>' +
     '<label class="lang-row notranslate" translate="no"><b>Language</b><select id="langsel" aria-label="Language"></select></label>' +
     '<span class="meta" id="lang-note">Other languages use Google automatic translation, which may contain errors.</span></div></div>' +
     '</div>';
@@ -133,7 +142,8 @@
     try { const u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(null, '', u.pathname + u.search + location.hash); } catch {}
     location.reload();
   });
-  pop.querySelectorAll('input').forEach((r) => { r.checked = r.value === theme; r.addEventListener('change', () => applyTheme(r.value)); });
+  pop.querySelectorAll('input[name=site-mode]').forEach((r) => { r.checked = r.value === MODE; r.addEventListener('change', () => { try { localStorage.setItem('site-mode', r.value); } catch {} location.reload(); }); });
+  pop.querySelectorAll('input[name=theme]').forEach((r) => { r.checked = r.value === theme; r.addEventListener('change', () => applyTheme(r.value)); });
   const togglePop = (open) => { pop.hidden = !open; cog.setAttribute('aria-expanded', open); };
   cog.addEventListener('click', (e) => { e.stopPropagation(); togglePop(pop.hidden); if (!pop.hidden) pop.querySelector('input:checked')?.focus(); });
   document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target)) togglePop(false); });
@@ -142,20 +152,18 @@
 
   const notice = document.createElement('div');
   notice.className = 'wrap';
-  notice.innerHTML =
-    '<div class="notice" role="note"><strong>Educational practice, not therapy.</strong> ' +
-    'These exercises teach ideas from evidence-based therapies. They are not a diagnosis, treatment or a ' +
-    'substitute for a qualified professional. If you are in crisis or thinking about harming yourself, contact ' +
-    'local emergency services or a helpline now: India Tele-MANAS <b>14416</b>, US <b>988</b>, UK Samaritans ' +
-    '<b>116 123</b>, or find one near you at <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</div>';
+  const crisis = 'If you are in crisis or thinking about harming yourself, contact local emergency services or a helpline now: India Tele-MANAS <b>14416</b>, US <b>988</b>, UK Samaritans <b>116 123</b>, or find one near you at <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.';
+  notice.innerHTML = '<div class="notice" role="note">' + modeText(
+    '<strong>Therapy practice.</strong> These are therapeutic exercises from evidence-based therapies, designed to be used as part of therapy with a qualified clinician, in session or as between-session practice. They do not diagnose and are not for use alone in a crisis. ',
+    '<strong>Education mode.</strong> These exercises teach ideas from evidence-based therapies. They are not a diagnosis, treatment or a substitute for a qualified professional. ') + crisis + '</div>';
   header.after(notice);
 
   const footer = document.createElement('footer');
   footer.className = 'site';
-  footer.innerHTML =
-    '<div class="wrap">Mind Skills Lab is a free learning resource. What you type and save stays in this browser, ' +
-    'unless you choose to email your progress. Content is simplified for learning, so please learn the full ' +
-    'approach from a trained clinician. Created by <a href="about.html">Vineet Kumar</a>.</div>';
+  footer.innerHTML = '<div class="wrap">' + modeText(
+    'Mind Skills Lab is a free set of therapy practice exercises. Use them alongside a trained clinician. ',
+    'Mind Skills Lab is a free learning resource. Content is simplified for learning, so please learn the full approach from a trained clinician. ') +
+    'What you type and save stays in this browser, unless you choose to email your progress. Created by <a href="about.html">Vineet Kumar</a>.</div>';
   document.body.append(footer);
 })();
 

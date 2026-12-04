@@ -138,7 +138,7 @@ const INFO = {
         ...list('Suitable for', d.for),
         ...list('Use with caution / not for', d.caution),
         el('p', { class: 'meta' }, el('b', {}, 'Model: '), d.model),
-        el('p', { class: 'meta' }, 'General guidance for learning and professional use, not individual clinical advice.'));
+        el('p', { class: 'meta' }, modeText('General clinical guidance. Tailor it to the individual client.', 'General guidance for learning and professional use, not individual clinical advice.')));
       dlg.showModal();
     });
     sec.prepend(b);

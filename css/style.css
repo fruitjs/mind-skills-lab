@@ -388,3 +388,8 @@ body { top: 0 !important; }
 .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; align-items: end; margin-bottom: 16px; }
 .filters label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; font-weight: 600; color: var(--muted); margin: 0; }
 .filters select { width: 100%; }
+
+/* Site mode */
+:root[data-mode="education"] .m-t, :root:not([data-mode="education"]) .m-e { display: none !important; }
+.theme-pop .mode-group, .theme-pop .theme-group { display: flex; flex-direction: column; gap: 8px; }
+.theme-pop .theme-group { padding-top: 10px; border-top: 1px solid var(--border); }

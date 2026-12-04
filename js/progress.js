@@ -58,7 +58,7 @@ function summary() {
   let any = false;
   GROUPS.forEach(([name, , fn]) => { const l = fn(); if (l.length) { any = true; lines.push(name.toUpperCase(), ...l, ''); } });
   if (!any) lines.push('No activity saved yet.', '');
-  lines.push('Educational practice only, not a clinical assessment.', location.href.replace(/progress\.html.*$/, ''));
+  lines.push(modeText('Therapy practice record. Not a clinical assessment.', 'Educational practice only, not a clinical assessment.'), location.href.replace(/progress\.html.*$/, ''));
   return lines.join('\n');
 }
 function render() {
