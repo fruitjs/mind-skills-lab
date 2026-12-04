@@ -6,6 +6,8 @@ const modeText = (therapy, education) => (MODE === 'education' ? education : the
 // Shared header, safety notice and footer for every page.
 (function () {
   // Menu → submenu: group → page → activity (tab) on that page.
+  const NAVICONS = {"🏠": "<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V21h14V9.5\"/><path d=\"M10 21v-6h4v6\"/>", "🩺": "<path d=\"M6 3v6a6 6 0 0 0 12 0V3\"/><path d=\"M12 15v2a4 4 0 0 0 8 0v-3\"/><circle cx=\"20\" cy=\"12\" r=\"2\"/>", "🧭": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m15.5 8.5-2 5-5 2 2-5z\"/>", "💭": "<path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z\"/>", "🌊": "<path d=\"M2 8c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2\"/><path d=\"M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2\"/><path d=\"M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2\"/>", "🤝": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0\"/><path d=\"M16 4.5a3.5 3.5 0 0 1 0 7\"/><path d=\"M18 14a6.5 6.5 0 0 1 3.5 6\"/>", "🪜": "<path d=\"M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10\"/>", "🍃": "<path d=\"M5 19c0-9 6-14 15-15-1 9-6 15-15 15z\"/><path d=\"M5 19 14 10\"/>", "📖": "<path d=\"M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z\"/><path d=\"M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z\"/>", "🧠": "<path d=\"M9.5 3A3 3 0 0 0 6.5 6 3 3 0 0 0 4 9a3 3 0 0 0 .5 5A3 3 0 0 0 7 19a2.5 2.5 0 0 0 5 0V5a2 2 0 0 0-2.5-2z\"/><path d=\"M14.5 3a3 3 0 0 1 3 3A3 3 0 0 1 20 9a3 3 0 0 1-.5 5 3 3 0 0 1-2.5 5 2.5 2.5 0 0 1-5 0\"/>", "📊": "<path d=\"M3 3v18h18\"/><path d=\"M8 17v-5M13 17V8M18 17v-8\"/>", "📈": "<path d=\"M3 17 9 11l4 4 8-8\"/><path d=\"M15 7h6v6\"/>", "ℹ️": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v6M12 7.5v.5\"/>"};
+  const navIcon = (e) => NAVICONS[e] ? `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${NAVICONS[e]}</svg>` : e;
   const groups = [
     ['Start', [['index.html', '🏠', 'Home'], ['symptoms.html', '🩺', 'Symptoms'], ['prescribe.html', '🧭', 'Find by need']]],
     ['Therapy skills', [
@@ -55,7 +57,7 @@ const modeText = (therapy, education) => (MODE === 'education' ? education : the
     return `<div class="nav-group${shut ? ' shut' : ''}"><button type="button" class="nav-head" aria-expanded="${!shut}" aria-controls="ng-${gi}">${g}<span class="caret" aria-hidden="true">▾</span></button><div class="nav-items" id="ng-${gi}">` +
       items.map(([href, ic, name, subs], ii) => {
         const cur = href === here;
-        const link = `<a href="${href}"${cur ? ' aria-current="page"' : ''}><span class="nav-ic" aria-hidden="true">${ic}</span><span class="nav-name">${name}</span></a>`;
+        const link = `<a href="${href}"${cur ? ' aria-current="page"' : ''}><span class="nav-ic" aria-hidden="true">${navIcon(ic)}</span><span class="nav-name">${name}</span></a>`;
         if (!subs) return `<div class="nav-item">${link}</div>`;
         const id = `ns-${gi}-${ii}`;
         return `<div class="nav-item has-sub${cur ? ' open' : ''}"><div class="nav-row">${link}<button type="button" class="sub-toggle" aria-expanded="${cur}" aria-controls="${id}" aria-label="Show ${name} activities"><span aria-hidden="true">▸</span></button></div>` +
