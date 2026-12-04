@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview C: Precision Minimal</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root { --bg:#ffffff; --ink:#0a0a0a; --muted:#6e6e6e; --line:#e8e8e8; --soft:#f6f6f4; --acc:#0f766e; --acc-2:#ccfbf1; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0a0a0a; --ink:#f4f4f2; --muted:#8f8f8f; --line:#222; --soft:#121212; --acc:#5eead4; --acc-2:#042f2e; } }
+* { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 "Inter Tight", system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+.mono { font-family:"IBM Plex Mono", monospace; font-size:.74rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+.grid { display:grid; grid-template-columns:repeat(12,1fr); column-gap:20px; max-width:1280px; margin:0 auto; padding:0 24px; }
+.top { border-bottom:1px solid var(--line); position:sticky; top:0; background:color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter:blur(10px); }
+.top .grid { align-items:center; height:60px; }
+.logo { grid-column:span 3; font-weight:700; letter-spacing:-.02em; display:flex; align-items:center; gap:10px; }
+.logo b { width:10px; height:10px; background:var(--acc); border-radius:2px; display:inline-block; }
+.nav { grid-column:span 6; display:flex; gap:26px; font-size:.9rem; } .nav a { color:var(--muted); text-decoration:none; } .nav a.on { color:var(--ink); }
+.tr { grid-column:span 3; justify-self:end; }
+@media (max-width:860px){ .nav { display:none; } .logo { grid-column:span 8; } .tr { grid-column:span 4; } }
+.btn { display:inline-flex; gap:8px; align-items:center; padding:10px 16px; background:var(--ink); color:var(--bg); text-decoration:none; font-weight:600; border-radius:8px; font-size:.9rem; }
+.btn.l { background:transparent; color:var(--ink); border:1px solid var(--line); }
+.hero { padding:80px 0 48px; border-bottom:1px solid var(--line); }
+.hero .l { grid-column:1 / span 8; } .hero .r { grid-column:10 / span 3; align-self:end; }
+@media (max-width:860px){ .hero .l, .hero .r { grid-column:1 / -1; } .hero .r { margin-top:28px; } }
+h1 { font-size:clamp(2.6rem,7vw,6rem); line-height:.92; letter-spacing:-.055em; font-weight:600; margin:18px 0 0; }
+h1 .acc { color:var(--acc); }
+.hero p { color:var(--muted); font-size:1.05rem; margin:0 0 20px; }
+.row { border-bottom:1px solid var(--line); }
+.cols { display:grid; grid-template-columns:repeat(4,1fr); max-width:1280px; margin:0 auto; }
+@media (max-width:860px){ .cols { grid-template-columns:1fr 1fr; } }
+.col { padding:28px 24px; border-right:1px solid var(--line); text-decoration:none; color:inherit; transition: background .2s; position:relative; }
+.col:hover { background:var(--soft); } .col:hover .arr { transform:translate(3px,-3px); }
+.col .num { font-size:3rem; font-weight:500; letter-spacing:-.05em; line-height:1; }
+.col h3 { margin:14px 0 4px; font-size:1.05rem; font-weight:600; } .col p { margin:0; color:var(--muted); font-size:.9rem; }
+.arr { position:absolute; top:24px; right:22px; transition:transform .2s; color:var(--muted); }
+.sec { padding:56px 0; border-bottom:1px solid var(--line); }
+.sec .h { grid-column:1 / span 4; } .sec .b { grid-column:6 / span 7; }
+@media (max-width:860px){ .sec .h, .sec .b { grid-column:1 / -1; } }
+h2 { font-size:clamp(1.6rem,3vw,2.4rem); letter-spacing:-.04em; font-weight:600; margin:10px 0 0; line-height:1.05; }
+.table { width:100%; border-collapse:collapse; font-size:.92rem; }
+.table td { padding:14px 0; border-top:1px solid var(--line); } .table td:last-child { text-align:right; }
+.tag { display:inline-block; padding:2px 8px; border-radius:4px; background:var(--acc-2); color:var(--acc); font-family:"IBM Plex Mono", monospace; font-size:.72rem; }
+.meter { display:flex; gap:3px; margin-top:20px; } .meter span { height:28px; flex:1; background:var(--line); border-radius:2px; } .meter span.f { background:var(--acc); }
+.foot { padding:28px 0 48px; color:var(--muted); font-size:.82rem; }
+.foot .a { grid-column:span 6; } .foot .b { grid-column:span 6; text-align:right; }
+</style>
+</head>
+<body>
+<header class="top"><div class="grid"><span class="logo"><b></b>Mind Skills Lab</span><nav class="nav"><a class="on" href="#">Overview</a><a href="#">Symptoms</a><a href="#">Therapies</a><a href="#">Brain Lab</a><a href="#">Clinicians</a></nav><span class="tr"><a class="btn" href="#">Start ↗</a></span></div></header>
+<section class="hero"><div class="grid"><div class="l"><span class="mono">[ 01 ] Therapy practice · evidence-based</span><h1>Precise practice<br>for the mind<span class="acc">.</span></h1></div><div class="r"><p>Symptom-matched exercises from CBT, DBT, IPT, exposure and ACT, sequenced into pathways your clinician can prescribe.</p><a class="btn" href="#">Tick your symptoms</a> <a class="btn l" href="#">Clinician</a></div></div></section>
+<section class="row"><div class="cols">
+  <a class="col" href="#"><span class="mono">Exercises</span><div class="num">31</div><h3>Five therapies</h3><p>Plus a brain-science lab.</p><span class="arr">↗</span></a>
+  <a class="col" href="#"><span class="mono">Symptoms</span><div class="num">26</div><h3>Mapped pathways</h3><p>Ordered from learn to practise.</p><span class="arr">↗</span></a>
+  <a class="col" href="#"><span class="mono">Brain Lab</span><div class="num">13</div><h3>Cognitive tasks</h3><p>Standardised mode available.</p><span class="arr">↗</span></a>
+  <a class="col" href="#" style="border-right:0"><span class="mono">Privacy</span><div class="num">0</div><h3>Server storage</h3><p>Data stays on the device.</p><span class="arr">↗</span></a>
+</div></section>
+<section class="sec"><div class="grid"><div class="h"><span class="mono">[ 02 ] Pathway</span><h2>Worry and rumination</h2><div class="meter"><span class="f"></span><span class="f"></span><span class="f"></span><span></span><span></span><span></span><span></span><span></span></div><p class="mono" style="margin-top:8px">3 of 8 steps complete</p></div>
+<div class="b"><table class="table">
+  <tr><td>01 · Distortion Detective</td><td><span class="tag">Learn</span></td></tr>
+  <tr><td>02 · STOP walkthrough</td><td><span class="tag">Hard moment</span></td></tr>
+  <tr><td>03 · Unhooking from a thought</td><td><span class="tag">Practice</span></td></tr>
+  <tr><td>04 · Leaves on a stream</td><td><span class="tag">Practice</span></td></tr>
+  <tr><td>05 · Fear Ladder journey</td><td><span class="tag">Over weeks</span></td></tr>
+</table></div></div></section>
+<footer class="foot"><div class="grid"><span class="a">Mind Skills Lab — Created by Vineet Kumar</span><span class="b">Not for use alone in a crisis · Tele-MANAS 14416 · US 988</span></div></footer>
+</body>
+</html>
