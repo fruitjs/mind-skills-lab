@@ -29,7 +29,14 @@
       <button aria-pressed="false" data-len="long">🧭 Long</button>
     </div>
   </div>
-  <div class="chips" id="appr" role="group" aria-label="Filter by approach" style="margin-bottom:20px"></div>
+  <div class="chips" id="appr" role="group" aria-label="Filter by approach" style="margin-bottom:12px"></div>
+  <div class="filters" id="more-filters">
+    <label>Symptom<select id="f-sym"><option value="">Any symptom</option></select></label>
+    <label>Brain region<select id="f-reg"><option value="">Any region</option></select></label>
+    <label>Glands and body systems<select id="f-sys"><option value="">Any system</option></select></label>
+    <button type="button" class="ghost" id="f-clear" hidden>Clear filters</button>
+  </div>
+  <p class="meta" id="f-note" hidden style="margin-top:-6px">Regions and systems are those research most often links to each activity. The activities teach about them; they do not measure them.</p>
 
   <div id="catalog"></div>
 
@@ -106,11 +113,34 @@ function helps(href) {
   const n = id ? needsFor(id) : [];
   return n.length ? [el('p', { class: 'helps' }, 'Helps with: ' + n.join(' · '))] : [];
 }
+const fSym = document.getElementById('f-sym'), fReg = document.getElementById('f-reg'), fSys = document.getElementById('f-sys');
+SYMPTOMS.filter(([id]) => id !== 'risk').forEach(([id, l]) => fSym.append(el('option', { value: id }, l)));
+Object.entries(REGIONS).forEach(([k, l]) => fReg.append(el('option', { value: k }, l)));
+Object.entries(SYSTEMS).forEach(([k, l]) => fSys.append(el('option', { value: k }, l)));
+const actFor = (href) => Object.keys(ACTS).find((k) => ACTS[k].href === href);
+function symActs(sym) {
+  const needs = Object.keys(SYMPTOMS.find(([id]) => id === sym)[2]);
+  return new Set(NEEDS.filter((n) => needs.includes(n.id)).flatMap((n) => n.items.map(([a]) => a)));
+}
+function passes(href) {
+  if (!fSym.value && !fReg.value && !fSys.value) return true;
+  const id = actFor(href), a = id && ACTS[id];
+  if (!a) return false;
+  if (fSym.value && !symActs(fSym.value).has(id)) return false;
+  if (fReg.value && !(a.br || []).includes(fReg.value)) return false;
+  if (fSys.value && !(a.sys || []).includes(fSys.value)) return false;
+  return true;
+}
+[fSym, fReg, fSys].forEach((f) => f.addEventListener('change', draw));
+document.getElementById('f-clear').addEventListener('click', () => { fSym.value = fReg.value = fSys.value = ''; draw(); });
 function draw() {
+  const any = fSym.value || fReg.value || fSys.value;
+  document.getElementById('f-clear').hidden = !any;
+  document.getElementById('f-note').hidden = !(fReg.value || fSys.value);
   const c = document.getElementById('catalog'); c.innerHTML = '';
   Object.entries(LEN).forEach(([k, [name, desc]]) => {
     if (len !== 'all' && len !== k) return;
-    const items = GAMES.filter((g) => g[0] === k && (!appr || g[1] === appr));
+    const items = GAMES.filter((g) => g[0] === k && (!appr || g[1] === appr) && passes(g[4]));
     if (!items.length) return;
     c.append(el('h2', { style: 'margin-top:20px;margin-bottom:2px' }, name), el('p', { class: 'meta' }, desc));
     const grid = el('div', { class: 'grid' });
