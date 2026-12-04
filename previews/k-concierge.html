@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview K: Concierge</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Italiana&display=swap">
+<style>
+:root { --bg:#1a0f1f; --bg2:#241629; --ink:#f7eef2; --muted:#b9a5b5; --line:rgba(247,238,242,.12); --rose:#e8b4a0; --rose2:#c98a7a; --plum:#3a1f40; }
+@media (prefers-color-scheme: light) { :root { --bg:#f8f1ee; --bg2:#ffffff; --ink:#2a1630; --muted:#7c6879; --line:rgba(42,22,48,.12); --rose:#b86f5c; --rose2:#9b5747; --plum:#efe1e3; } }
+* { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--ink); font:300 16px/1.65 Outfit, system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+a { color:inherit; text-decoration:none; }
+body::before { content:""; position:fixed; inset:0; background:radial-gradient(60% 40% at 50% 0%, color-mix(in srgb, var(--rose) 22%, transparent), transparent 70%); pointer-events:none; }
+.wrap { position:relative; max-width:1100px; margin:0 auto; padding:0 clamp(16px,4vw,40px); }
+.top { display:flex; justify-content:space-between; align-items:center; padding:24px 0; }
+.logo { font-family:Italiana, serif; font-size:1.6rem; letter-spacing:.06em; }
+.top nav { display:flex; gap:26px; font-size:.88rem; color:var(--muted); } @media (max-width:760px){ .top nav a:not(:last-child){ display:none; } }
+.hero { text-align:center; padding:clamp(60px,10vw,120px) 0 40px; }
+.hello { font-size:.8rem; letter-spacing:.3em; text-transform:uppercase; color:var(--rose); }
+h1 { font-family:Italiana, serif; font-weight:400; font-size:clamp(2.8rem,7.4vw,6rem); line-height:1; margin:18px 0 34px; letter-spacing:.01em; }
+.ask { max-width:720px; margin:0 auto; border-radius:24px; background:var(--bg2); border:1px solid var(--line); box-shadow:0 30px 80px -30px rgba(0,0,0,.5), 0 0 0 6px color-mix(in srgb, var(--rose) 8%, transparent); text-align:left; overflow:hidden; }
+.q { display:flex; align-items:center; gap:14px; padding:20px 22px; border-bottom:1px solid var(--line); font-size:1.15rem; }
+.q .cur { color:var(--muted); flex:1; } .q .cur b { color:var(--ink); font-weight:400; border-right:2px solid var(--rose); padding-right:2px; }
+.kbd { font-size:.72rem; padding:3px 8px; border-radius:6px; border:1px solid var(--line); color:var(--muted); }
+.sug { padding:10px; }
+.sug small { display:block; padding:8px 12px; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+.opt { display:flex; align-items:center; gap:14px; padding:12px; border-radius:14px; }
+.opt.on { background:color-mix(in srgb, var(--rose) 14%, transparent); }
+.opt i { width:36px; height:36px; border-radius:10px; display:grid; place-items:center; font-style:normal; background:var(--plum); color:var(--rose); flex:none; }
+.opt div { flex:1; } .opt b { display:block; font-weight:500; } .opt span { color:var(--muted); font-size:.86rem; }
+.opt em { font-style:normal; font-size:.75rem; color:var(--muted); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:26px auto 0; max-width:720px; }
+.chips a { padding:8px 16px; border-radius:999px; border:1px solid var(--line); font-size:.88rem; color:var(--muted); }
+.chips a:hover { border-color:var(--rose); color:var(--ink); }
+.trio { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; padding:clamp(60px,8vw,100px) 0; }
+@media (max-width:860px){ .trio { grid-template-columns:1fr; } }
+.t { border-radius:24px; padding:30px; background:var(--bg2); border:1px solid var(--line); }
+.t .num { font-family:Italiana, serif; font-size:3.6rem; line-height:1; color:var(--rose); }
+.t h3 { font-weight:500; font-size:1.15rem; margin:14px 0 6px; } .t p { margin:0; color:var(--muted); font-size:.93rem; }
+.foot { border-top:1px solid var(--line); padding:28px 0 48px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; color:var(--muted); font-size:.85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span class="logo">MIND SKILLS LAB</span><nav><a href="#">Therapies</a><a href="#">Brain Lab</a><a href="#">Clinicians</a><a href="#">Profile</a></nav></header>
+  <section class="hero">
+    <span class="hello">Good evening</span>
+    <h1>How can we help today?</h1>
+    <div class="ask">
+      <div class="q"><span style="color:var(--rose)">⌕</span><span class="cur"><b>I keep worrying about</b> what people think</span><span class="kbd">⌘ K</span></div>
+      <div class="sug"><small>Suggested pathway · social anxiety</small>
+        <a class="opt on" href="#"><i>①</i><div><b>Distortion Detective</b><span>Spot mind-reading and fortune-telling</span></div><em>Learn · 8 min</em></a>
+        <a class="opt" href="#"><i>②</i><div><b>Unhooking from a thought</b><span>Step back from "they think I'm boring"</span></div><em>Practise · 5 min</em></a>
+        <a class="opt" href="#"><i>③</i><div><b>Fear Ladder journey</b><span>Graded steps with SUDS ratings</span></div><em>Over weeks</em></a>
+      </div>
+    </div>
+    <div class="chips"><a href="#">Racing heart</a><a href="#">Low energy</a><a href="#">Can't switch off</a><a href="#">Flashbacks</a><a href="#">Anger outbursts</a><a href="#">Poor sleep</a><a href="#">All 26 symptoms →</a></div>
+  </section>
+  <section class="trio">
+    <div class="t"><span class="num">31</span><h3>Exercises, five therapies</h3><p>CBT, DBT, IPT, exposure and ACT, each with purpose and patient fit.</p></div>
+    <div class="t"><span class="num">13</span><h3>Brain Lab tasks</h3><p>Cortical and subcortical tasks, with standardised mode.</p></div>
+    <div class="t"><span class="num">0</span><h3>Data on servers</h3><p>Plans travel as a private link. Progress stays on the device.</p></div>
+  </section>
+  <footer class="foot"><span>Mind Skills Lab · Created by Vineet Kumar</span><span>Not for use alone in a crisis · Tele-MANAS 14416 · US 988</span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview J: Ceramic Stack</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap">
+<style>
+:root { --bg:#ece6dc; --ink:#221c17; --muted:#6f655a; --p1:#f7f3ec; --p2:#c2643f; --p3:#2f3a33; --p4:#e3d3bd; --line:rgba(34,28,23,.12); }
+@media (prefers-color-scheme: dark) { :root { --bg:#16120f; --ink:#f1ebe2; --muted:#a89d90; --p1:#211b17; --p4:#2c241d; --line:rgba(241,235,226,.12); } }
+* { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--ink); font:400 16px/1.65 "DM Sans", system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+a { color:inherit; text-decoration:none; }
+.wrap { max-width:1280px; margin:0 auto; padding:0 clamp(12px,2.4vw,28px); }
+.top { display:flex; align-items:center; gap:14px; padding:18px 6px; }
+.logo { font-family:"DM Serif Display", serif; font-size:1.5rem; line-height:1; }
+.nav { margin-left:auto; display:flex; gap:6px; } .nav a { padding:9px 16px; border-radius:999px; font-size:.9rem; color:var(--muted); } .nav a.on { background:var(--ink); color:var(--bg); }
+@media (max-width:760px){ .nav a:not(.on){ display:none; } }
+.slab { position:sticky; top:12px; border-radius:36px; padding:clamp(28px,5vw,64px); margin-bottom:16px; min-height:82vh; display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(24px,4vw,60px); align-items:center; overflow:hidden; box-shadow:0 -10px 40px -20px rgba(0,0,0,.25); }
+@media (max-width:900px){ .slab { grid-template-columns:1fr; min-height:auto; position:relative; top:0; } }
+.s1 { background:var(--p1); } .s2 { background:var(--p2); color:#fbf1e8; } .s3 { background:var(--p3); color:#eef0e8; } .s4 { background:var(--p4); }
+.lab { display:inline-flex; gap:10px; align-items:center; font-size:.8rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; opacity:.75; }
+.lab b { width:28px; height:28px; border-radius:50%; border:1px solid currentColor; display:grid; place-items:center; font-size:.72rem; }
+h1, h2 { font-family:"DM Serif Display", serif; font-weight:400; letter-spacing:-.02em; margin:18px 0 18px; }
+h1 { font-size:clamp(3rem,7.4vw,6.4rem); line-height:.95; } h2 { font-size:clamp(2.4rem,5vw,4.4rem); line-height:.98; }
+h1 em, h2 em { font-style:italic; }
+.lead { font-size:1.1rem; max-width:44ch; opacity:.8; margin:0; }
+.btn { display:inline-flex; align-items:center; gap:10px; padding:15px 26px; border-radius:999px; background:var(--ink); color:var(--bg); font-weight:500; margin-top:28px; }
+.s2 .btn, .s3 .btn { background:#fbf1e8; color:#221c17; }
+.btn.o { background:transparent; color:inherit; border:1px solid currentColor; margin-left:8px; }
+.vessel { aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff8ee, #e7d6c1 40%, #c9ab8c 75%, #a8876a); box-shadow:inset -30px -40px 80px rgba(80,50,30,.35), 0 40px 80px -30px rgba(80,50,30,.5); max-width:440px; width:100%; justify-self:center; position:relative; }
+.vessel::after { content:""; position:absolute; inset:18%; border-radius:50%; border:1px solid rgba(80,50,30,.2); }
+.list { display:grid; gap:10px; }
+.li { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:18px 22px; border-radius:20px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); font-size:1.02rem; }
+.li small { font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; opacity:.75; }
+.big { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.big div { border-radius:24px; padding:24px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); }
+.big b { font-family:"DM Serif Display", serif; font-weight:400; font-size:3.6rem; line-height:1; display:block; }
+.big span { opacity:.75; font-size:.9rem; }
+.th { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.th a { padding:20px; border-radius:20px; background:var(--p1); border:1px solid var(--line); }
+.th a b { font-family:"DM Serif Display", serif; font-weight:400; font-size:1.4rem; display:block; } .th a span { color:var(--muted); font-size:.86rem; }
+.foot { padding:24px 6px 44px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; color:var(--muted); font-size:.85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span class="logo">Mind Skills Lab</span><nav class="nav"><a class="on" href="#">Home</a><a href="#">Symptoms</a><a href="#">Therapies</a><a href="#">Brain Lab</a><a href="#">Clinicians</a></nav></header>
+  <section class="slab s1"><div><span class="lab"><b>01</b>Therapy practice</span><h1>Shaped by hand, <em>held</em> with care.</h1><p class="lead">Evidence-based exercises, matched to symptoms and sequenced by your clinician. Private by design.</p><a class="btn" href="#">Tick your symptoms →</a><a class="btn o" href="#">I'm a clinician</a></div><div class="vessel"></div></section>
+  <section class="slab s2"><div><span class="lab"><b>02</b>Symptom pathway</span><h2>The right skill, in the <em>right order</em>.</h2><p class="lead">Learn the idea, steady the hard moments, practise, then work over weeks.</p><a class="btn" href="#">Start a pathway</a></div>
+    <div class="list"><div class="li">Distortion Detective<small>Learn ✓</small></div><div class="li">STOP walkthrough<small>Hard moment ✓</small></div><div class="li">Unhooking from a thought<small>Next up</small></div><div class="li">Fear Ladder journey<small>Over weeks</small></div></div></section>
+  <section class="slab s3"><div><span class="lab"><b>03</b>Brain Lab</span><h2>See the systems <em>therapy</em> works through.</h2><p class="lead">Stroop, Go/No-Go, N-back and Trail Making, linked to cortical and subcortical networks.</p><a class="btn" href="#">Open Brain Lab</a></div>
+    <div class="big"><div><b>31</b><span>exercises</span></div><div><b>26</b><span>symptoms</span></div><div><b>13</b><span>brain tasks</span></div><div><b>0</b><span>server data</span></div></div></section>
+  <section class="slab s4"><div><span class="lab"><b>04</b>Five therapies</span><h2>One <em>practice</em> space.</h2><p class="lead">Every exercise lists its purpose, who it suits, and clinician notes.</p></div>
+    <div class="th"><a href="#"><b>CBT</b><span>Thought work</span></a><a href="#"><b>DBT</b><span>Distress skills</span></a><a href="#"><b>IPT</b><span>Relationships</span></a><a href="#"><b>Exposure</b><span>Fear ladder</span></a><a href="#"><b>ACT</b><span>Defusion, values</span></a><a href="#"><b>Seven Days</b><span>A long story</span></a></div></section>
+  <footer class="foot"><span>Created by Vineet Kumar</span><span>Not for use alone in a crisis · Tele-MANAS 14416 · US 988</span></footer>
+</div>
+</body>
+</html>
