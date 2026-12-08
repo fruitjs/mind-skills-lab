@@ -4,7 +4,7 @@
   const ROLE_ORDER = ['learn', 'moment', 'practise', 'weeks', 'check'];
   const ROLE_SHORT = { learn: 'Learn', moment: 'Hard-moment skill', practise: 'Regular practice', weeks: 'Over weeks', check: 'Demonstration' };
   // Brain Lab tasks complete themselves when a result is logged after the pathway started.
-  const LOGS = { stroop: ['stroop'], estroop: ['estroop'], flanker: ['flanker'], gonogo: ['gonogo'], nback: ['nback'], span: ['spanf', 'spanb'], trail: ['trail'], sort: ['sort'], screen: ['screen'], pairs: ['pairs'], threat: ['threat'] };
+  const LOGS = { stroop: ['stroop'], estroop: ['estroop'], flanker: ['flanker'], gonogo: ['gonogo'], nback: ['nback'], span: ['spanf', 'spanb'], trail: ['trail'], sort: ['sort'], screen: ['screen'], pairs: ['pairs'], threat: ['threat'], orbit: ['orbit'] };
   const state = store.get(KEY, { sym: [], start: Date.now(), done: {} });
   const save = () => store.set(KEY, state);
 

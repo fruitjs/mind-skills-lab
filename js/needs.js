@@ -24,6 +24,7 @@ const ACTS = {
   flanker: { t: 'Flanker task', href: 'brain.html#p-flanker', a: 'Brain science', time: '2 min', role: 'check', br: ['acc', 'par'], sys: [] },
   gonogo: { t: 'Go / No-Go', href: 'brain.html#p-gonogo', a: 'Brain science', time: '2 min', role: 'check', br: ['pfc', 'bg'], sys: [] },
   threat: { t: 'Threat search', href: 'brain.html#p-threat', a: 'Brain science', time: '2 min', role: 'check', br: ['amy'], sys: ['sam'] },
+  orbit: { t: 'Odd orbit', href: 'brain.html#p-orbit', a: 'Brain science', time: '2 min', role: 'check', br: ['par'], sys: [] },
   nback: { t: 'N-back', href: 'brain.html#p-nback', a: 'Brain science', time: '3 to 5 min', role: 'check', br: ['pfc', 'par'], sys: [] },
   span: { t: 'Digit span', href: 'brain.html#p-span', a: 'Brain science', time: '2 to 4 min', role: 'check', br: ['pfc'], sys: [] },
   trail: { t: 'Trail Making A & B', href: 'brain.html#p-trail', a: 'Brain science', time: '3 to 5 min', role: 'check', br: ['pfc', 'par', 'mot'], sys: [] },

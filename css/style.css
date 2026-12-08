@@ -228,6 +228,20 @@ kbd { font: .85em ui-monospace, monospace; border: 1px solid var(--border); bord
 .cardx.got { background: var(--good-soft); border-color: var(--good); }
 .faces { display: grid; grid-template-columns: repeat(3, 72px); gap: 10px; }
 .face { font-size: 2.6rem; padding: 4px; background: var(--surface); border-color: var(--border); line-height: 1.2; }
+.orbits { --orbit-size: clamp(76px, 24vw, 104px); display: grid; gap: 10px; }
+.orbit { width: var(--orbit-size); height: var(--orbit-size); padding: 4px; background: var(--surface); border-color: var(--border); touch-action: manipulation; }
+.orbit svg { width: 100%; height: 100%; display: block; }
+.orbit .ring { fill: none; stroke: var(--border); stroke-width: 2; }
+.orbit .hub { fill: var(--border); }
+.orbit .dot { fill: var(--brain); }
+.orbit .spin { transform-box: view-box; transform-origin: 50px 50px; animation: orbit-cw linear infinite; }
+.orbit .spin.ccw { animation-direction: reverse; }
+.orbit.miss { opacity: .3; }
+.orbit.found { background: var(--good-soft); border-color: var(--good); }
+.orbit-msg { min-height: 1.4em; max-width: 34em; margin: 0; color: var(--warn); }
+.focus-tips ul { margin: 8px 0; padding-left: 20px; text-align: left; }
+.focus-tips li { margin: 4px 0; }
+@keyframes orbit-cw { to { transform: rotate(360deg); } }
 table.hist { border-collapse: collapse; width: 100%; font-size: .9rem; }
 table.hist th, table.hist td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left; white-space: nowrap; }
 

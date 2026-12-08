@@ -22,6 +22,8 @@ const METRICS = [
   { domain: 'Attention and inhibition', key: 'gonogo', name: 'Go/No-Go false alarms', get: (e) => e.fa, unit: '%', better: 'lower',
     range: () => [0, 30],
     note: 'With 75% "go" trials, pressing on some "no-go" trials is normal. A high rate points to weaker response inhibition in that session.' },
+  { domain: 'Attention and inhibition', key: 'orbit', name: 'Odd orbit search time', get: (e) => e.avg, unit: 'ms', better: 'lower', range: null,
+    note: 'There is no reference range for this task, so it is compared with your own sessions only. Wrong taps and missed rounds in the task itself show when focus slipped.' },
   { domain: 'Working memory', key: 'spanf', name: 'Digit span forward', get: (e) => e.span, unit: '', better: 'higher',
     range: () => [edu !== undefined && edu < 10 ? 4 : 5, 8],
     note: 'Most adults recall about 6 to 7 digits forwards, a bit fewer with less formal education. Note that it was typed, not spoken.' },
@@ -141,7 +143,7 @@ function renderOverall() {
 }
 
 // Exports
-const ALL_KEYS = ['stroop', 'estroop', 'flanker', 'gonogo', 'rt', 'nback', 'spanf', 'spanb', 'trail', 'sort', 'screen', 'pairs', 'threat'];
+const ALL_KEYS = ['stroop', 'estroop', 'flanker', 'gonogo', 'rt', 'nback', 'spanf', 'spanb', 'trail', 'sort', 'screen', 'pairs', 'threat', 'orbit'];
 function csv() {
   const p = getProfile() || {};
   const rows = [];

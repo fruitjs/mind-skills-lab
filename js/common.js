@@ -19,7 +19,7 @@ const modeText = (therapy, education) => (MODE === 'education' ? education : the
       ['story.html', '📖', 'Seven Days'],
     ]],
     ['Brain science', [
-      ['brain.html', '🧠', 'Brain Lab', [['p-map', 'Brain map'], ['p-stroop', 'Stroop'], ['p-flanker', 'Flanker'], ['p-gonogo', 'Go / No-Go'], ['p-threat', 'Threat search'], ['p-nback', 'N-back'], ['p-span', 'Digit span'], ['p-pairs', 'Memory pairs'], ['p-trail', 'Trail Making A & B'], ['p-sort', 'Card sort switch'], ['p-rt', 'Reaction time'], ['p-screen', 'Practice screener'], ['p-workout', 'Brain Workout']]],
+      ['brain.html', '🧠', 'Brain Lab', [['p-map', 'Brain map'], ['p-stroop', 'Stroop'], ['p-flanker', 'Flanker'], ['p-gonogo', 'Go / No-Go'], ['p-threat', 'Threat search'], ['p-orbit', 'Odd orbit'], ['p-nback', 'N-back'], ['p-span', 'Digit span'], ['p-pairs', 'Memory pairs'], ['p-trail', 'Trail Making A & B'], ['p-sort', 'Card sort switch'], ['p-rt', 'Reaction time'], ['p-screen', 'Practice screener'], ['p-workout', 'Brain Workout']]],
       ['results.html', '📊', 'Results'],
     ]],
     ['You', [['progress.html', '📈', 'My progress']]],
