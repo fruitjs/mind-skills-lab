@@ -680,3 +680,17 @@ html.embed main > .card { margin-bottom: 0; }
 .q-table th, .q-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); }
 .q-credit { margin-top: 18px; }
 .q-bg.b0 { fill: #1d8553; } .q-bg.b1 { fill: #8db33a; } .q-bg.b2 { fill: #e0a100; } .q-bg.b3 { fill: #e06a00; } .q-bg.b4 { fill: #c62828; }
+
+/* Depression tab: choose a questionnaire; BDI statement options */
+.q-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+@media (max-width: 560px) { .q-pick { grid-template-columns: 1fr; } }
+.q-pick button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 10px 14px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.q-pick button span { font-size: .85rem; color: var(--muted); font-weight: 400; }
+.q-pick button[aria-pressed="true"] { border: 2px solid var(--accent); background: var(--surface); }
+.q-pick button[aria-pressed="true"] b { color: var(--accent); }
+.q-opts.q-stmt { grid-template-columns: 1fr; gap: 5px; }
+.q-opts.q-stmt label { flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; min-height: 0; text-align: left; padding: 9px 12px; }
+.q-opts.q-stmt small { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; border: 1px solid currentColor; opacity: .8; font-weight: 700; }
+.b5 { background: #7f1d1d; } .q-bg.b5 { fill: #7f1d1d; }
+.q-opts.q-stmt label { font-weight: 400; }
+.q-opts.q-stmt label:has(input:checked) { font-weight: 600; }

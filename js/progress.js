@@ -1,14 +1,14 @@
 // Groups of localStorage keys, with a summariser for each.
 const GROUPS = [
-  ['Questionnaires', ['q-phq9', 'q-gad7', 'q-draft-phq9', 'q-draft-gad7'], () => {
+  ['Questionnaires', ['q-phq9', 'q-bdi', 'q-gad7', 'q-draft-phq9', 'q-draft-bdi', 'q-draft-gad7', 'q-pick'], () => {
     const out = [];
-    [['phq9', 'PHQ-9 (mood)', 27], ['gad7', 'GAD-7 (anxiety)', 21]].forEach(([k, n, m]) => {
+    [['phq9', 'PHQ-9 (depression)', 27, 8], ['bdi', 'Beck Depression Inventory', 63, 8], ['gad7', 'GAD-7 (anxiety)', 21]].forEach(([k, n, m, risk]) => {
       const h = store.get('q-' + k, []); if (!h.length) return;
       const d = (e) => new Date(e.t).toLocaleDateString();
       const last = h[h.length - 1];
       out.push(`${n}: ${h.length} result${h.length > 1 ? 's' : ''}, first ${h[0].score}/${m} (${h[0].band}) on ${d(h[0])}, latest ${last.score}/${m} (${last.band}) on ${d(last)}`);
       out.push(`  · All scores: ${h.map((e) => `${d(e)} ${e.score}`).join(', ')}`);
-      if (k === 'phq9' && last.items[8] > 0) out.push('  · Latest PHQ-9: thoughts of death or self-harm reported (item 9)');
+      if (risk !== undefined && last.items[risk] > 0) out.push(`  · Latest ${n}: thoughts of death or self-harm reported (item 9)`);
     });
     return out;
   }],
