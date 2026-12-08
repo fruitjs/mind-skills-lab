@@ -1,8 +1,11 @@
 // Optional participant profile, stored only in this browser.
 const PROFILE_FIELDS = [
   ['name', 'Name (or first name)', 'text', { placeholder: 'e.g. Asha', autocomplete: 'given-name' }],
-  ['age', 'Age (years)', 'number', { min: 10, max: 110 }],
+  ['age', 'Age (years)', 'number', { min: 6, max: 110 }],
   ['gender', 'Gender', 'select', ['', 'Female', 'Male', 'Non-binary', 'Self-describe', 'Prefer not to say']],
+  ['marital', 'Relationship status', 'select', ['', 'Single', 'In a relationship', 'Married', 'Separated or divorced', 'Widowed', 'Prefer not to say']],
+  ['parent', 'Children', 'select', ['', 'No children', 'Expecting a baby', 'Baby or toddler (under 3)', 'Young children (3 to 12)', 'Teenagers', 'Adult children', 'Prefer not to say']],
+  ['carer', 'Caring for an ill or elderly family member?', 'select', ['', 'No', 'Yes']],
   ['occupation', 'Occupation', 'text', { placeholder: 'e.g. Teacher, student, retired' }],
   ['eduYears', 'Years of formal education (school + college)', 'number', { min: 0, max: 30 }],
   ['eduLevel', 'Highest qualification', 'select', ['', 'Up to 10th', '12th / higher secondary', 'Diploma', "Bachelor's", "Master's", 'Doctorate / MPhil', 'Other']],
@@ -28,14 +31,15 @@ function profileForm(host, onSave) {
   form.append(el('div', { class: 'row', style: 'grid-column:1/-1;margin-top:6px' }, el('button', { type: 'submit' }, 'Save profile'), msg));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const out = { updated: Date.now() };
-    PROFILE_FIELDS.forEach(([k, , type]) => { const v = $('#pf-' + k, form).value.trim(); if (v !== '') out[k] = type === 'number' ? +v : v; });
+    // Start from the saved profile so fields not on this form (such as conditions) are kept.
+    const out = { ...(getProfile() || {}), updated: Date.now() };
+    PROFILE_FIELDS.forEach(([k, , type]) => { const v = $('#pf-' + k, form).value.trim(); if (v !== '') out[k] = type === 'number' ? +v : v; else delete out[k]; });
     store.set('profile', out);
     msg.textContent = 'Saved on this device.';
     if (onSave) onSave(out);
   });
   host.append(form,
-    el('p', { class: 'meta', style: 'margin-top:8px' }, 'All fields are optional. They stay in this browser and are only used to interpret your results more fairly, since age, education, language, device and sleep all affect scores. They are included if you email or download your results.'));
+    el('p', { class: 'meta', style: 'margin-top:8px' }, 'All fields are optional. They stay in this browser and are only used to interpret your results more fairly, since age, education, language, device and sleep all affect scores, and to tailor the suggestions on the For you page. They are included if you email or download your results.'));
 }
 // Snapshot attached to every logged result
 const profileSnap = () => { const p = getProfile() || {}; return { age: p.age, edu: p.eduYears, device: p.device, sleep: p.sleep }; };
@@ -52,7 +56,7 @@ function profileGate(host) {
 }
 
 // Welcome check-in, asked once per visit (browser session), prefilled from last time.
-const WELCOME_FIELDS = ['name', 'age', 'gender', 'occupation', 'eduLevel'];
+const WELCOME_FIELDS = ['name', 'age', 'gender', 'marital', 'occupation', 'eduLevel'];
 function profileWelcome(force) {
   let seen = false;
   try { seen = sessionStorage.getItem('welcomed') === '1'; } catch {}

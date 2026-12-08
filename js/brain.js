@@ -176,9 +176,13 @@ function shareResult(k, entry) {
   const cfg = window.SHEET_CONFIG || {};
   if (!cfg.endpoint || store.get('share-consent', null) !== 'yes') return;
   const { t, p, ...metrics } = entry;
-  const body = { pid: participantId(), task: k, time: new Date(t).toISOString(), std: !!entry.std, fps: entry.fps || '', profile: (({ name, ...rest }) => rest)(getProfile() || {}), metrics };
+  const body = { pid: participantId(), task: k, time: new Date(t).toISOString(), std: !!entry.std, fps: entry.fps || '', profile: researchProfile(), metrics };
   try { fetch(cfg.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).catch(() => {}); } catch {}
 }
+// Only the fields that help interpret task scores go to the research sheet.
+// Name, relationship, family, caring and health conditions never leave this browser.
+const RESEARCH_FIELDS = ['age', 'gender', 'occupation', 'eduYears', 'eduLevel', 'hand', 'lang', 'taskLang', 'device', 'sleep', 'colour'];
+function researchProfile() { const p = getProfile() || {}; return Object.fromEntries(RESEARCH_FIELDS.filter((k) => p[k] !== undefined).map((k) => [k, p[k]])); }
 function participantId() {
   let id = store.get('pid', null);
   if (!id) { id = 'P-' + Array.from(crypto.getRandomValues(new Uint8Array(4))).map((b) => b.toString(16).padStart(2, '0')).join('').toUpperCase(); store.set('pid', id); }

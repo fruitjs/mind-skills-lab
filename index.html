@@ -22,6 +22,8 @@
     <p>Tick what you have noticed, such as low mood, worry, panic, avoidance or anger, and get the relevant activities in order of completion with progress saved. Clinicians can use <b>Find by need</b> to send a client a practice plan.</p>
   </a>
 
+  <div id="fy-home"></div>
+
   <div class="row" style="margin-bottom:6px">
     <div class="tabs" id="len" role="group" aria-label="Filter by length" style="margin:0">
       <button aria-pressed="true" data-len="all" title="Show activities of every length">All</button>
@@ -54,6 +56,7 @@
 <script src="js/common.js"></script>
 <script src="js/profile.js"></script>
 <script src="js/needs.js"></script>
+<script src="js/lifestage.js"></script>
 <script>
 const APPR = { CBT: 'var(--cbt)', DBT: 'var(--dbt)', IPT: 'var(--ipt)', 'Exposure & EMDR': 'var(--exp)', 'Mindfulness & ACT': 'var(--mind)', 'All five': 'var(--accent)', 'Brain science': 'var(--brain)' };
 const APPR_TIP = {
@@ -161,6 +164,29 @@ function draw() {
   if (!c.children.length) c.append(el('p', { class: 'meta' }, 'Nothing in this combination yet. Try another filter.'));
 }
 draw();
+
+// For you: life-stage suggestions from the saved profile.
+function drawForYou() {
+  const host = document.getElementById('fy-home'); host.innerHTML = '';
+  const p = getProfile() || {};
+  const groups = lifeGroups(p);
+  if (!groups.length) {
+    host.append(el('a', { class: 'card fy-home', href: 'foryou.html', style: 'display:block;text-decoration:none;color:inherit;margin-bottom:16px' },
+      el('h3', { style: 'margin:0 0 4px' }, '✨ Suggestions for your stage of life'),
+      el('p', { class: 'meta', style: 'margin:0' }, 'Add your age, gender, relationship status, family situation or a condition such as ADHD, OCD or PTSD to get remedies and games matched to you.')));
+    return;
+  }
+  const recs = lifeRecommend(groups).slice(0, 3);
+  host.append(el('section', { class: 'card fy-home', style: 'margin-bottom:16px' },
+    el('div', { class: 'row', style: 'justify-content:space-between;align-items:baseline' },
+      el('h3', { style: 'margin:0' }, '✨ For you' + (p.name ? ', ' + p.name : '')),
+      el('a', { href: 'foryou.html' }, 'See remedies and more →')),
+    el('p', { class: 'meta', style: 'margin:4px 0 10px' }, 'Matched to: ' + groups.map((g) => g.t).join(' · ')),
+    el('div', { class: 'grid' }, ...recs.map((r) => { const a = ACTS[r.id]; return el('a', { class: 'tile', href: a.href, style: '--c:' + APPR[a.a] },
+      el('span', { class: 'tag' }, a.a), el('h3', {}, a.t), el('p', {}, r.why[0][1]), el('p', { class: 'meta', style: 'margin-top:8px' }, '🕒 ' + a.time)); }))));
+}
+drawForYou();
+document.addEventListener('profile-saved', drawForYou);
 </script>
 <style>#len button[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }</style>
 </body>
