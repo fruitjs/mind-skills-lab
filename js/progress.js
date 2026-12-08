@@ -2,7 +2,7 @@
 const GROUPS = [
   ['Questionnaires', ['q-phq9', 'q-bdi', 'q-gad7', 'q-draft-phq9', 'q-draft-bdi', 'q-draft-gad7', 'q-pick'], () => {
     const out = [];
-    [['phq9', 'PHQ-9 (depression)', 27, 8], ['bdi', 'Beck Depression Inventory', 63, 8], ['gad7', 'GAD-7 (anxiety)', 21]].forEach(([k, n, m, risk]) => {
+    [['phq9', 'PHQ-9 (depression)', 27, 8], ['bdi', 'Beck Depression Inventory', 66, 8], ['gad7', 'GAD-7 (anxiety)', 21]].forEach(([k, n, m, risk]) => {
       const h = store.get('q-' + k, []); if (!h.length) return;
       const d = (e) => new Date(e.t).toLocaleDateString();
       const last = h[h.length - 1];

@@ -24,7 +24,7 @@
     const d = s.data || {}, j = (k) => { try { return JSON.parse(d[k]); } catch { return null; } };
     const out = [];
     const end = s.ended || Infinity;
-    [['q-phq9', 'PHQ-9', 27], ['q-bdi', 'BDI', 63], ['q-gad7', 'GAD-7', 21]].forEach(([k, n, m]) => {
+    [['q-phq9', 'PHQ-9', 27], ['q-bdi', 'BDI', 66], ['q-gad7', 'GAD-7', 21]].forEach(([k, n, m]) => {
       (j(k) || []).filter((e) => e.t >= s.started && e.t <= end).forEach((e) => out.push(`${n} ${e.score}/${m} (${e.band})`));
     });
     const p = j('symptom-path');
