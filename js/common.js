@@ -152,21 +152,44 @@ const modeText = (therapy, education) => (MODE === 'education' ? education : the
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { togglePop(false); cog.focus(); } });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { closeDrawer(); mb.focus(); } });
 
-  const notice = document.createElement('div');
-  notice.className = 'wrap';
   const crisis = 'If you are in crisis or thinking about harming yourself, contact local emergency services or a helpline now: India Tele-MANAS <b>14416</b>, US <b>988</b>, UK Samaritans <b>116 123</b>, or find one near you at <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.';
-  notice.innerHTML = '<div class="notice" role="note">' + modeText(
-    '<strong>Therapy practice.</strong> These are therapeutic exercises from evidence-based therapies, designed to be used as part of therapy with a qualified clinician, in session or as between-session practice. They do not diagnose and are not for use alone in a crisis. ',
-    '<strong>Education mode.</strong> These exercises teach ideas from evidence-based therapies. They are not a diagnosis, treatment or a substitute for a qualified professional. ') + crisis + '</div>';
-  header.after(notice);
 
   const footer = document.createElement('footer');
   footer.className = 'site';
   footer.innerHTML = '<div class="wrap">' + modeText(
     'Mind Skills Lab is a free set of therapy practice exercises. Use them alongside a trained clinician. ',
     'Mind Skills Lab is a free learning resource. Content is simplified for learning, so please learn the full approach from a trained clinician. ') +
-    'What you type and save stays in this browser, unless you choose to email your progress. Created by <a href="about.html">Vineet Kumar</a>.</div>';
+    'What you type and save stays in this browser, unless you choose to email your progress. Created by <a href="about.html">Vineet Kumar</a>. ' +
+    '<a href="#" class="notice-link">Safety notice and crisis helplines</a></div>';
   document.body.append(footer);
+
+  // Safety notice: a bar fixed to the bottom of the screen until the user acknowledges it.
+  // The acknowledgement is remembered in this browser; the footer link shows the notice again.
+  const NOTICE_KEY = 'msl-notice-ack';
+  let notice = null;
+  const pad = () => { document.body.style.paddingBottom = notice ? notice.offsetHeight + 'px' : ''; };
+  function showNotice(focus) {
+    if (notice) { notice.querySelector('.notice-ack').focus(); return; }
+    notice = document.createElement('div');
+    notice.className = 'notice-bar';
+    notice.innerHTML = '<div class="notice" role="note">' + modeText(
+      '<strong>Therapy practice.</strong> These are therapeutic exercises from evidence-based therapies, designed to be used as part of therapy with a qualified clinician, in session or as between-session practice. They do not diagnose and are not for use alone in a crisis. ',
+      '<strong>Education mode.</strong> These exercises teach ideas from evidence-based therapies. They are not a diagnosis, treatment or a substitute for a qualified professional. ') + crisis +
+      '<div class="notice-actions"><button type="button" class="notice-ack">I understand</button></div></div>';
+    document.body.append(notice);
+    pad();
+    window.addEventListener('resize', pad);
+    notice.querySelector('.notice-ack').addEventListener('click', () => {
+      localStorage.setItem(NOTICE_KEY, '1');
+      notice.remove();
+      notice = null;
+      window.removeEventListener('resize', pad);
+      pad();
+    });
+    if (focus) notice.querySelector('.notice-ack').focus();
+  }
+  footer.querySelector('.notice-link').addEventListener('click', (e) => { e.preventDefault(); showNotice(true); });
+  if (localStorage.getItem(NOTICE_KEY) !== '1') showNotice(false);
 })();
 
 // Small helpers used by the game scripts.
