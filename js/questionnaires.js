@@ -30,9 +30,9 @@
       },
     },
 
-    // Beck Depression Inventory (21 items). Each item has its own four statements, scored 0 to 3.
+    // Beck Depression Inventory (22 items: the 21 standard items plus a urination-frequency item added for this site). Each item has its own four statements, scored 0 to 3.
     bdi: {
-      name: 'BDI', long: 'Beck Depression Inventory', topic: 'depression', panel: 'p-phq', host: 'f-bdi', riskItem: 8, max: 63,
+      name: 'BDI', long: 'Beck Depression Inventory', topic: 'depression', panel: 'p-phq', host: 'f-bdi', riskItem: 8, max: 66,
       stem: 'Read each group of statements carefully. Choose the one statement in each group that best describes how you have been feeling over the past week, including today.',
       items: [
         ['Sadness', ['sad'], ["I do not feel sad.", "I feel sad.", "I am sad all the time and I can't snap out of it.", "I am so sad and unhappy that I can't stand it."]],
@@ -56,8 +56,9 @@
         ['Weight loss', [], ["I haven't lost much weight, if any, lately.", "I have lost more than five pounds (about 2.5 kg).", "I have lost more than ten pounds (about 4.5 kg).", "I have lost more than fifteen pounds (about 7 kg)."]],
         ['Health worries', ['worry'], ["I am no more worried about my health than usual.", "I am worried about physical problems like aches, pains, upset stomach, or constipation.", "I am very worried about physical problems and it's hard to think of much else.", "I am so worried about my physical problems that I cannot think of anything else."]],
         ['Interest in sex', [], ["I have not noticed any recent change in my interest in sex.", "I am less interested in sex than I used to be.", "I have almost no interest in sex.", "I have lost interest in sex completely."]],
+        ['Passing urine', [], ["I pass urine about as often as I usually do.", "I pass urine somewhat more often than I used to.", "I pass urine much more often than I used to, including at night.", "I feel I need to pass urine all the time, day and night."]],
       ],
-      bands: [[10, 'Normal ups and downs', 'b0'], [16, 'Mild mood disturbance', 'b1'], [20, 'Borderline clinical depression', 'b2'], [30, 'Moderate depression', 'b3'], [40, 'Severe depression', 'b4'], [63, 'Extreme depression', 'b5']],
+      bands: [[10, 'Normal ups and downs', 'b0'], [16, 'Mild mood disturbance', 'b1'], [20, 'Borderline clinical depression', 'b2'], [30, 'Moderate depression', 'b3'], [40, 'Severe depression', 'b4'], [66, 'Extreme depression', 'b5']],
       meaning: {
         'Normal ups and downs': 'These ups and downs are considered normal. Keep doing what helps, and check in again if things change.',
         'Mild mood disturbance': 'A mild disturbance of mood. Routine, activity, sleep and the skills here often help. Repeat the inventory in two weeks to see the trend.',
