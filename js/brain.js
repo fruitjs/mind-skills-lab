@@ -158,7 +158,7 @@ function intro(box, text, label, go, practice) {
     go();
   };
   const btns = el('div', { class: 'row', style: 'justify-content:center' });
-  practice = practice || /^Start (Stroop|Emotional|Flanker|Go \/ No-Go|\d-back|threat)/.test(label);
+  practice = practice || /^Start (Stroop|Emotional|Flanker|Go \/ No-Go|\d-back|threat|odd orbit)/.test(label);
   if (STD && practice) btns.append(el('button', { class: 'ghost', onclick: start(true) }, 'Practice first (not scored)'));
   btns.append(el('button', { onclick: start(false) }, label));
   const warn = STD && coarseOnly() ? el('p', { class: 'meta', style: 'color:var(--warn)' }, 'Standardised mode expects a keyboard or mouse. Touch timing is less precise, so this session will be flagged.') : '';
@@ -213,6 +213,7 @@ const LOGS = {
   screen: { label: 'Practice screener', metric: 'score', unit: '', name: 'Score (of 20)', better: 'higher', extra: () => '' },
   pairs: { label: 'Memory pairs', metric: 'moves', unit: ' moves', name: 'Moves', better: 'lower', extra: (e) => `${e.cards} cards, ${e.secs} s` },
   threat: { label: 'Threat search', metric: 'diff', unit: 'ms', name: 'Threat advantage', better: 'info', extra: () => '' },
+  orbit: { label: 'Odd orbit', metric: 'avg', unit: ' ms', name: 'Average search time', better: 'lower', extra: (e) => `slope ${e.slope} ms per orbit · ${e.errors} wrong tap${e.errors === 1 ? '' : 's'} · ${e.missed || 0} missed` },
 };
 const logGet = (k) => store.get('brain-log-' + k, []);
 function logAdd(k, e) {
@@ -490,6 +491,94 @@ function threat(box, done, n = 12) {
     box.append(el('div', { class: 'results' }, stat('Angry face among happy', a + ' ms'), stat('Happy face among angry', h + ' ms'), stat('Threat advantage', (h - a) + ' ms')),
       el('div', { class: 'feedback' }, h > a ? 'You found angry faces faster. This "threat advantage" is linked to a fast route from the thalamus to the amygdala. In anxiety, this bias toward threat is often stronger, and some therapies train attention away from it.' : 'You were not faster with angry faces this time. Findings on this effect are mixed, and it depends a lot on the images used.'));
     done ? done(out) : box.append(el('button', { onclick: () => threat(box) }, 'Try again'));
+  });
+}
+
+// ---------- Odd orbit ----------
+// Several dots orbit clockwise and one anticlockwise. Set sizes 4, 6 and 9 give a search slope.
+const ORBIT_LIMIT = 20000;
+const FOCUS_EXERCISES = [
+  ['Breath counting', 'Count 10 slow breaths, then start again from 1 whenever your mind wanders. Do this for 3 to 5 minutes a day.', 'mindfulness.html#p-breath', 'Use the breathing pacer'],
+  ['Candle or dot gazing (trataka)', 'Rest your eyes on one point for 1 to 2 minutes, and bring your attention back each time it drifts.'],
+  ['Pomodoro sprints', 'Do one task for 25 minutes with no switching, then take a 5 minute break.'],
+  ['Spot-the-difference or visual search drills', 'Short daily rounds of games like this one, getting a little harder each time.'],
+  ['Counting backwards in 7s', 'Start at 100 and keep going for a minute.'],
+  ['Single-tasking walk', 'Walk for 5 minutes noticing only sounds, or only colours.'],
+];
+function focusExercises() {
+  return el('div', { class: 'feedback focus-tips' }, el('strong', {}, 'Try these to build your focus'),
+    el('ul', {}, ...FOCUS_EXERCISES.map(([t, d, href, link]) => el('li', {}, el('b', {}, t + ': '), d + (href ? ' ' : ''), href ? el('a', { href }, link + '.') : ''))),
+    el('p', { class: 'meta', style: 'margin:0' }, 'These are general wellbeing tips, not treatment. If poor focus is affecting daily life, talk to a doctor or psychologist.'));
+}
+const FOCUS_TIP = 'Keep your eyes still in the middle, take in all the orbits at once, and look for the one dot moving against the flow.';
+function orbitSVG(ccw) {
+  const dur = (1.8 + Math.random() * 1.6).toFixed(2), delay = (-Math.random() * dur).toFixed(2);
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" class="ring"/><circle cx="50" cy="50" r="3" class="hub"/>
+    <g class="spin${ccw ? ' ccw' : ''}" style="animation-duration:${dur}s;animation-delay:${delay}s"><circle cx="50" cy="16" r="9" class="dot"/></g></svg>`;
+}
+function orbit(box, done, n = 12) {
+  intro(box, `${n} rounds. In each, every dot circles clockwise except one. Tap the anticlockwise one within ${ORBIT_LIMIT / 1000} seconds.`, 'Start odd orbit', async () => {
+    const my = ++runId; const res = [];
+    const sizes = shuffle(Array.from({ length: n }, (_, i) => [4, 6, 9][i % 3])).slice(0, cap(n));
+    for (const [ti, size] of sizes.entries()) {
+      if (my !== runId) return;
+      const s = stageEl(box, ti, sizes.length);
+      s.append(el('div', { class: 'stim', style: 'opacity:.3' }, '+')); await wait(500);
+      if (my !== runId) return;
+      s.innerHTML = '';
+      const pos = Math.floor(Math.random() * size);
+      const g = el('div', { class: 'orbits', style: `grid-template-columns:repeat(${size === 4 ? 2 : 3}, var(--orbit-size))` });
+      const msg = el('p', { class: 'meta orbit-msg', 'aria-live': 'polite' }, ' ');
+      const clock = el('span', { class: 'orbit-clock', role: 'timer', 'aria-label': 'Time left' });
+      s.classList.add('timed');
+      const t0 = performance.now(); let wrong = 0, target;
+      const tick = () => { const ms = Math.max(0, ORBIT_LIMIT - (performance.now() - t0)); clock.textContent = `⏱ ${Math.ceil(ms / 1000)} s`; clock.classList.toggle('low', ms <= 5000); };
+      tick(); const iv = setInterval(tick, 200);
+      const result = await new Promise((r) => {
+        let over = false;
+        const finish = (found) => { if (over) return; over = true; clearTimeout(timer); clearInterval(iv); r(found); };
+        const timer = setTimeout(() => finish(false), ORBIT_LIMIT);
+        for (let i = 0; i < size; i++) {
+          const isT = i === pos;
+          const b = el('button', { class: 'orbit', 'aria-label': `Orbit ${i + 1}`, onclick: (e) => {
+            if (over) return;
+            if (isT) { e.currentTarget.classList.add('found'); finish(true); }
+            else { wrong++; e.currentTarget.classList.add('miss'); msg.textContent = 'Not that one. Increase your focus and check which way each dot is moving.'; }
+          } });
+          b.innerHTML = orbitSVG(isT);
+          if (isT) target = b;
+          g.append(b);
+        }
+        s.append(clock, g, msg);
+      });
+      const rt = performance.now() - t0;
+      if (my !== runId) return;
+      if (!result) {
+        target.classList.add('found');
+        clock.textContent = '⏱ 0 s';
+        msg.textContent = `You could not spot it in ${ORBIT_LIMIT / 1000} seconds. This was the odd orbit. Increase your focus: ` + FOCUS_TIP.charAt(0).toLowerCase() + FOCUS_TIP.slice(1);
+        await wait(2600);
+      } else await wait(250);
+      res.push({ size, rt, wrong, found: result });
+    }
+    const hits = res.filter((r) => r.found);
+    const by = (k) => mean(hits.filter((r) => r.size === k).map((r) => r.rt));
+    const r4 = by(4), r9 = by(9);
+    const avg = mean(hits.map((r) => r.rt)), errors = res.reduce((a, r) => a + r.wrong, 0), missed = res.length - hits.length;
+    const slope = r4 && r9 ? Math.round((r9 - r4) / 5) : 0;
+    const out = { avg, slope, errors, missed, r4, r6: by(6), r9 };
+    logAdd('orbit', out);
+    box.innerHTML = '';
+    const slips = errors + missed;
+    box.append(el('div', { class: 'results' }, stat('Average search time', avg + ' ms'), stat('With 4 orbits', r4 + ' ms'), stat('With 9 orbits', r9 + ' ms'), stat('Search slope', slope + ' ms per orbit'), stat('Wrong taps', errors), stat('Missed rounds', missed)),
+      slips
+        ? el('div', { class: 'feedback warn' }, el('strong', {}, 'You need to increase your focus. '), `The odd orbit slipped past you ${slips} time${slips > 1 ? 's' : ''} (${errors} wrong tap${errors === 1 ? '' : 's'}, ${missed} missed round${missed === 1 ? '' : 's'}). ${FOCUS_TIP} Sleep, stress and distractions all lower focus, so try again when you are settled.`)
+        : el('div', { class: 'feedback good' }, el('strong', {}, 'Sharp focus! '), 'You found every odd orbit without a wrong tap.'),
+      slips ? focusExercises() : '',
+      el('div', { class: 'feedback' }, slope < 40
+        ? 'Extra orbits barely slowed you, so the odd direction tended to pop out. Motion-sensitive area MT/V5 can flag a clash in direction across the whole view at once.'
+        : 'Each extra orbit added time, so you probably checked the orbits one by one. That serial search uses the parietal attention network to move your focus from item to item. It often gets faster with practice.'));
+    done ? done(out) : box.append(el('button', { onclick: () => orbit(box) }, 'Try again'));
   });
 }
 
@@ -822,6 +911,7 @@ screener($('#screen'));
 $('#nback-level').addEventListener('change', () => { runId++; keyHandler = null; nback($('#nback')); });
 $('#span-mode').addEventListener('change', () => { runId++; span($('#span')); });
 threat($('#threat'));
+orbit($('#orbit'));
 pairs();
 $('#pairs-new').addEventListener('click', pairs);
 $('#pairs-size').addEventListener('change', pairs);
