@@ -496,7 +496,7 @@ function threat(box, done, n = 12) {
 
 // ---------- Odd orbit ----------
 // Several dots orbit clockwise and one anticlockwise. Set sizes 4, 6 and 9 give a search slope.
-const ORBIT_LIMIT = 10000;
+const ORBIT_LIMIT = 20000;
 const FOCUS_EXERCISES = [
   ['Breath counting', 'Count 10 slow breaths, then start again from 1 whenever your mind wanders. Do this for 3 to 5 minutes a day.', 'mindfulness.html#p-breath', 'Use the breathing pacer'],
   ['Candle or dot gazing (trataka)', 'Rest your eyes on one point for 1 to 2 minutes, and bring your attention back each time it drifts.'],
@@ -529,10 +529,14 @@ function orbit(box, done, n = 12) {
       const pos = Math.floor(Math.random() * size);
       const g = el('div', { class: 'orbits', style: `grid-template-columns:repeat(${size === 4 ? 2 : 3}, var(--orbit-size))` });
       const msg = el('p', { class: 'meta orbit-msg', 'aria-live': 'polite' }, ' ');
+      const clock = el('span', { class: 'orbit-clock', role: 'timer', 'aria-label': 'Time left' });
+      s.classList.add('timed');
       const t0 = performance.now(); let wrong = 0, target;
+      const tick = () => { const ms = Math.max(0, ORBIT_LIMIT - (performance.now() - t0)); clock.textContent = `⏱ ${Math.ceil(ms / 1000)} s`; clock.classList.toggle('low', ms <= 5000); };
+      tick(); const iv = setInterval(tick, 200);
       const result = await new Promise((r) => {
         let over = false;
-        const finish = (found) => { if (over) return; over = true; clearTimeout(timer); r(found); };
+        const finish = (found) => { if (over) return; over = true; clearTimeout(timer); clearInterval(iv); r(found); };
         const timer = setTimeout(() => finish(false), ORBIT_LIMIT);
         for (let i = 0; i < size; i++) {
           const isT = i === pos;
@@ -545,14 +549,15 @@ function orbit(box, done, n = 12) {
           if (isT) target = b;
           g.append(b);
         }
-        s.append(g, msg);
+        s.append(clock, g, msg);
       });
       const rt = performance.now() - t0;
       if (my !== runId) return;
       if (!result) {
         target.classList.add('found');
-        msg.textContent = 'Time is up. This was the odd orbit. Increase your focus: ' + FOCUS_TIP.charAt(0).toLowerCase() + FOCUS_TIP.slice(1);
-        await wait(2200);
+        clock.textContent = '⏱ 0 s';
+        msg.textContent = `You could not spot it in ${ORBIT_LIMIT / 1000} seconds. This was the odd orbit. Increase your focus: ` + FOCUS_TIP.charAt(0).toLowerCase() + FOCUS_TIP.slice(1);
+        await wait(2600);
       } else await wait(250);
       res.push({ size, rt, wrong, found: result });
     }
