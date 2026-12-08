@@ -507,3 +507,97 @@ footer.site { border-top: 1px solid var(--border); }
 .cond-set { min-width: 0; }
 .pform .cond-set input[type=checkbox] { width: 18px; height: 18px; flex: none; }
 .pform .cond-set label { margin: 0; font-size: .93rem; }
+
+/* ============ Clinical theme layer ============
+   A calm healthcare look: white space, one clinical blue, a supporting green,
+   Roboto type, flat surfaces with hairline borders, 5px corners and underline tabs. */
+:root {
+  --bg: #ffffff; --surface: #ffffff; --surface-2: #f4f6f8; --text: #1f2328; --muted: #555e68;
+  --border: #dde2e7; --accent: #007bc2; --accent-2: #1d8553; --accent-soft: #e8f3fa; --on-accent: #ffffff;
+  --accent-hover: #00629b;
+  --good: #1d8553; --good-soft: #e9f5ee; --warn: #b4460f; --warn-soft: #fdf3ec;
+  --cbt: #007bc2; --dbt: #6d4ba3; --ipt: #c4572a; --exp: #1d8553; --mind: #00838f; --brain: #b0306c;
+  --glass: #ffffff; --ring: rgba(0,123,194,.32);
+  --shadow: none; --shadow-lg: 0 6px 18px -8px rgba(31,35,40,.22);
+  --radius: 8px;
+  --font: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --display: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  --bg: #0f1720; --surface: #16212c; --surface-2: #1d2a37; --text: #e8edf2; --muted: #9eabb8;
+  --border: #2a3a4a; --accent: #4fb3e8; --accent-2: #4cc38a; --accent-soft: #12324a; --on-accent: #06121c;
+  --accent-hover: #7cc7ef;
+  --good: #4cc38a; --good-soft: #10291d; --warn: #f0995e; --warn-soft: #2d1c10;
+  --cbt: #4fb3e8; --dbt: #b39ddb; --ipt: #f0995e; --exp: #4cc38a; --mind: #4dd0e1; --brain: #f48fb1;
+  --glass: #16212c; --ring: rgba(79,179,232,.38); --shadow-lg: 0 6px 18px -8px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1720; --surface: #16212c; --surface-2: #1d2a37; --text: #e8edf2; --muted: #9eabb8;
+  --border: #2a3a4a; --accent: #4fb3e8; --accent-2: #4cc38a; --accent-soft: #12324a; --on-accent: #06121c;
+  --accent-hover: #7cc7ef;
+  --good: #4cc38a; --good-soft: #10291d; --warn: #f0995e; --warn-soft: #2d1c10;
+  --cbt: #4fb3e8; --dbt: #b39ddb; --ipt: #f0995e; --exp: #4cc38a; --mind: #4dd0e1; --brain: #f48fb1;
+  --glass: #16212c; --ring: rgba(79,179,232,.38); --shadow-lg: 0 6px 18px -8px rgba(0,0,0,.6);
+}
+
+body { background: var(--bg); letter-spacing: 0; line-height: 1.6; }
+h1, h2, h3, .brand, .rx-title { letter-spacing: 0; }
+h1 { font-weight: 700; }
+h2 { color: var(--accent); font-weight: 700; }
+.card h2, .lg summary { color: var(--accent); }
+h3 { font-weight: 700; color: var(--text); }
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--accent-hover); }
+
+/* Header and sidebar: solid white, hairline borders */
+header.site { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 1px solid var(--border); }
+header.site .brand { color: var(--text); text-decoration: none; font-weight: 700; }
+.menu-btn, .cog-btn { border-radius: 5px; box-shadow: none; }
+.sidenav { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.sidenav a { border-radius: 0 5px 5px 0; text-decoration: none; }
+.sidenav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+
+/* Hero: plain heading with a short accent bar under the label */
+.hero { padding: 40px 0 20px; }
+.hero h1 { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--text); }
+.hero .meta { display: block; padding: 0 0 10px; border-radius: 0; background: none; color: var(--text); font-size: .85rem; font-weight: 500; letter-spacing: 0; text-transform: none; margin-bottom: 14px; position: relative; }
+.hero .meta::after { content: ""; position: absolute; left: 0; bottom: 0; width: 40px; height: 4px; background: var(--accent); border-radius: 2px; }
+.hero p { color: var(--muted); }
+
+/* Cards and tiles: flat with borders */
+.card { box-shadow: none; border-radius: var(--radius); }
+.tile { box-shadow: none; border-radius: var(--radius); text-decoration: none; color: var(--text); }
+.tile::before { height: 4px; background: var(--c, var(--accent)); }
+.tile:hover { transform: none; box-shadow: var(--shadow-lg); border-color: var(--c, var(--accent)); }
+.tile h3 { color: var(--accent); }
+.tile .tag::before { box-shadow: none; }
+
+/* Buttons: solid blue, 5px corners */
+button, .btn { border-radius: 5px; font-weight: 500; background: var(--accent); color: var(--on-accent); box-shadow: none; text-decoration: none; }
+button:hover:not(:disabled), .btn:hover { background: var(--accent-hover); filter: none; box-shadow: none; color: var(--on-accent); }
+button:active:not(:disabled) { transform: none; }
+button.ghost, .btn.ghost { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+button.ghost:hover:not(:disabled), .btn.ghost:hover { background: var(--accent-soft); color: var(--accent); }
+
+/* Tabs: underline style */
+.tabs { background: none; padding: 0; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; gap: 0; }
+.tabs button { border-radius: 0; padding: 10px 16px; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tabs button:hover { background: none; color: var(--accent); }
+.tabs button[aria-selected="true"], #len button[aria-pressed="true"] { background: none; color: var(--accent); box-shadow: none; border-bottom: 3px solid var(--accent); }
+
+/* Chips, options, inputs */
+.chip { border-radius: 5px; }
+.options button { border-radius: 5px; background: var(--surface); color: var(--text); }
+.options button:hover:not(:disabled) { background: var(--accent-soft); color: var(--text); }
+input[type=text], input[type=number], textarea, select { border-radius: 5px; }
+.need, .sym { border-radius: 5px; }
+.feedback { border-radius: 5px; }
+.notice { border-radius: var(--radius); }
+.cond-set, .lg-kind { border-radius: 5px; }
+
+/* Dialogs, progress */
+.info-dlg, .theme-pop { border-radius: 10px; box-shadow: 0 20px 50px -20px rgba(31,35,40,.4); }
+.progress > div { background: var(--accent); }
+footer.site { background: var(--surface-2); }
