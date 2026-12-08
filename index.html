@@ -24,10 +24,10 @@
 
   <div class="row" style="margin-bottom:6px">
     <div class="tabs" id="len" role="group" aria-label="Filter by length" style="margin:0">
-      <button aria-pressed="true" data-len="all">All</button>
-      <button aria-pressed="false" data-len="quick">⚡ Quick</button>
-      <button aria-pressed="false" data-len="medium">⏱ Medium</button>
-      <button aria-pressed="false" data-len="long">🧭 Long</button>
+      <button aria-pressed="true" data-len="all" title="Show activities of every length">All</button>
+      <button aria-pressed="false" data-len="quick" title="Quick: under 3 minutes, for a fast reset in a hard moment">⚡ Quick</button>
+      <button aria-pressed="false" data-len="medium" title="Medium: 5 to 15 minutes, finished in one sitting">⏱ Medium</button>
+      <button aria-pressed="false" data-len="long" title="Long: 20 minutes or more, or played over days and weeks">🧭 Long</button>
     </div>
   </div>
   <div class="chips" id="appr" role="group" aria-label="Filter by approach" style="margin-bottom:12px"></div>
@@ -35,7 +35,7 @@
     <label>Symptom<select id="f-sym"><option value="">Any symptom</option></select></label>
     <label>Brain region<select id="f-reg"><option value="">Any region</option></select></label>
     <label>Glands and body systems<select id="f-sys"><option value="">Any system</option></select></label>
-    <button type="button" class="ghost" id="f-clear" hidden>Clear filters</button>
+    <button type="button" class="ghost" id="f-clear" title="Reset the symptom, brain region and body system filters" hidden>Clear filters</button>
   </div>
   <p class="meta" id="f-note" hidden style="margin-top:-6px"><span class="m-t">Regions and systems are those research most often links to each exercise's therapeutic target. The exercises work through them but do not measure them.</span><span class="m-e">Regions and systems are those research most often links to each activity. The activities teach about them; they do not measure them.</span></p>
 
@@ -56,6 +56,15 @@
 <script src="js/needs.js"></script>
 <script>
 const APPR = { CBT: 'var(--cbt)', DBT: 'var(--dbt)', IPT: 'var(--ipt)', 'Exposure & EMDR': 'var(--exp)', 'Mindfulness & ACT': 'var(--mind)', 'All five': 'var(--accent)', 'Brain science': 'var(--brain)' };
+const APPR_TIP = {
+  CBT: 'Cognitive Behavioural Therapy: spot and rethink unhelpful thoughts',
+  DBT: 'Dialectical Behaviour Therapy: skills for intense emotions and distress',
+  IPT: 'Interpersonal Therapy: improve relationships and handle life changes',
+  'Exposure & EMDR': 'Exposure and EMDR: face fears step by step and learn how EMDR works',
+  'Mindfulness & ACT': 'Mindfulness and Acceptance and Commitment Therapy: stay present and act on your values',
+  'All five': 'Activities that combine skills from all five approaches',
+  'Brain science': 'Brain science: cognitive tasks for attention, memory and self-control',
+};
 const LEN = {
   quick: ['⚡ Quick', 'Under 3 minutes. For a fast reset in a hard moment.'],
   medium: ['⏱ Medium', '5 to 15 minutes. A game or exercise you finish in one sitting.'],
@@ -97,7 +106,7 @@ const GAMES = [
 let len = 'all', appr = null;
 const ap = document.getElementById('appr');
 Object.keys(APPR).forEach((a) => {
-  const b = el('button', { class: 'chip', style: `border-color:${APPR[a]};cursor:pointer;color:var(--text);background:var(--surface-2);font-weight:500`, 'aria-pressed': 'false', onclick: () => {
+  const b = el('button', { class: 'chip', style: `border-color:${APPR[a]};cursor:pointer;color:var(--text);background:var(--surface-2);font-weight:500`, 'aria-pressed': 'false', title: APPR_TIP[a] + '. Click to filter; click again to show all.', onclick: () => {
     appr = appr === a ? null : a;
     [...ap.children].forEach((x) => { const on = x.textContent === appr; x.setAttribute('aria-pressed', on); x.style.background = on ? APPR[x.textContent] : 'var(--surface-2)'; x.style.color = on ? 'var(--bg)' : 'var(--text)'; });
     draw();
