@@ -694,3 +694,27 @@ html.embed main > .card { margin-bottom: 0; }
 .b5 { background: #7f1d1d; } .q-bg.b5 { fill: #7f1d1d; }
 .q-opts.q-stmt label { font-weight: 400; }
 .q-opts.q-stmt label:has(input:checked) { font-weight: 600; }
+
+/* Record room and the in-session bar */
+.sess-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 14px; margin: 0 0 16px; background: #e8f3fb; border: 1px solid var(--accent); border-radius: 8px; font-size: .92rem; }
+[data-theme=dark] .sess-bar { background: rgba(0,123,194,.18); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .sess-bar { background: rgba(0,123,194,.18); } }
+.sess-dot { width: 10px; height: 10px; border-radius: 50%; background: #1d8553; box-shadow: 0 0 0 3px rgba(29,133,83,.25); }
+.sess-actions { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sess-actions button { min-height: 0; padding: 5px 12px; font-size: .85rem; }
+.rr-find { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; max-width: 640px; }
+.rr-find label { font-size: .9rem; margin-top: 6px; }
+.rr-find label[for=rr-phone] { grid-column: 1; grid-row: 1; } .rr-find #rr-phone { grid-column: 1; grid-row: 2; }
+.rr-find label[for=rr-name] { grid-column: 2; grid-row: 1; } .rr-find #rr-name { grid-column: 2; grid-row: 2; }
+.rr-find .row { grid-column: 1 / -1; margin-top: 10px; }
+@media (max-width: 560px) { .rr-find { grid-template-columns: 1fr; } .rr-find label, .rr-find input { grid-column: 1 !important; grid-row: auto !important; } }
+.rr-find input, .rr-name { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; }
+.rr-name { max-width: 260px; }
+.rr-open { border-left: 4px solid #1d8553; }
+.rr-sessions { list-style: none; margin: 0; padding: 0; }
+.rr-session { padding: 12px 0; border-top: 1px solid var(--border); }
+.rr-session.open { background: var(--surface-2); margin: 0 -12px; padding: 12px; border-radius: 8px; }
+.rr-session textarea { width: 100%; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; resize: vertical; }
+.rr-sum { margin: 6px 0 0; padding-left: 18px; font-size: .92rem; }
+#rr-list tr.sel td { background: var(--surface-2); font-weight: 600; }
+button.danger { color: #c62828; border-color: #c62828; }

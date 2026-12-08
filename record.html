@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record room</title>
+<meta name="description" content="Keep each client's work as numbered sessions, found by their 10-digit phone number. Start, resume or restart a session.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <span class="meta">Record room</span>
+    <h1>Client sessions</h1>
+    <p>Find a client by their 10-digit phone number, then start, resume or restart a session. While a session is open, everything done on the site (questionnaires, the symptom pathway, games and exercises) is saved to that client. Pause to switch to another client and resume later from here.</p>
+  </section>
+
+  <div id="rr-active"></div>
+
+  <section class="card">
+    <h2>Find or add a client</h2>
+    <form id="rr-find" class="rr-find" novalidate>
+      <label for="rr-phone">Phone number (10 digits)</label>
+      <input id="rr-phone" type="tel" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="e.g. 98765 43210" required>
+      <label for="rr-name">Name <span class="meta">(optional, for a new client)</span></label>
+      <input id="rr-name" type="text" autocomplete="off" placeholder="e.g. Asha">
+      <div class="row"><button type="submit">Find client</button><span id="rr-msg" class="meta" aria-live="polite"></span></div>
+    </form>
+  </section>
+
+  <div id="rr-client"></div>
+
+  <section class="card">
+    <h2>All clients</h2>
+    <div id="rr-list"></div>
+  </section>
+
+  <section class="card">
+    <h2>Backup</h2>
+    <p class="meta">Records are kept only in this browser on this device. Anyone who uses this browser can open them, so use the Record room on your own device. Clearing the browser's data deletes them: download a backup regularly.</p>
+    <div class="row">
+      <button type="button" id="rr-export" class="ghost">Download backup</button>
+      <label class="btn ghost" for="rr-import" style="cursor:pointer">Restore from backup</label>
+      <input type="file" id="rr-import" accept="application/json,.json" hidden>
+      <span id="rr-io" class="meta" aria-live="polite"></span>
+    </div>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/record.js"></script>
+</body>
+</html>

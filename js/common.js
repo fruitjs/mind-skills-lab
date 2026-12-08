@@ -6,7 +6,7 @@ const modeText = (therapy, education) => (MODE === 'education' ? education : the
 // Shared header, safety notice and footer for every page.
 (function () {
   // Menu → submenu: group → page → activity (tab) on that page.
-  const NAVICONS = {"📋": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4V3h6v1\"/><path d=\"m8.5 11 1.5 1.5 3-3M8.5 16.5h7\"/>", "🏠": "<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V21h14V9.5\"/><path d=\"M10 21v-6h4v6\"/>", "🩺": "<path d=\"M6 3v6a6 6 0 0 0 12 0V3\"/><path d=\"M12 15v2a4 4 0 0 0 8 0v-3\"/><circle cx=\"20\" cy=\"12\" r=\"2\"/>", "🧭": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m15.5 8.5-2 5-5 2 2-5z\"/>", "💭": "<path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z\"/>", "🌊": "<path d=\"M2 8c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2\"/><path d=\"M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2\"/><path d=\"M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2\"/>", "🤝": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0\"/><path d=\"M16 4.5a3.5 3.5 0 0 1 0 7\"/><path d=\"M18 14a6.5 6.5 0 0 1 3.5 6\"/>", "🪜": "<path d=\"M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10\"/>", "🍃": "<path d=\"M5 19c0-9 6-14 15-15-1 9-6 15-15 15z\"/><path d=\"M5 19 14 10\"/>", "📖": "<path d=\"M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z\"/><path d=\"M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z\"/>", "🧠": "<path d=\"M9.5 3A3 3 0 0 0 6.5 6 3 3 0 0 0 4 9a3 3 0 0 0 .5 5A3 3 0 0 0 7 19a2.5 2.5 0 0 0 5 0V5a2 2 0 0 0-2.5-2z\"/><path d=\"M14.5 3a3 3 0 0 1 3 3A3 3 0 0 1 20 9a3 3 0 0 1-.5 5 3 3 0 0 1-2.5 5 2.5 2.5 0 0 1-5 0\"/>", "📊": "<path d=\"M3 3v18h18\"/><path d=\"M8 17v-5M13 17V8M18 17v-8\"/>", "📈": "<path d=\"M3 17 9 11l4 4 8-8\"/><path d=\"M15 7h6v6\"/>", "✨": "<path d=\"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z\"/><path d=\"M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z\"/>", "ℹ️": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v6M12 7.5v.5\"/>"};
+  const NAVICONS = {"🗂️": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><path d=\"M8 13h8M8 16.5h5\"/>", "📋": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4V3h6v1\"/><path d=\"m8.5 11 1.5 1.5 3-3M8.5 16.5h7\"/>", "🏠": "<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V21h14V9.5\"/><path d=\"M10 21v-6h4v6\"/>", "🩺": "<path d=\"M6 3v6a6 6 0 0 0 12 0V3\"/><path d=\"M12 15v2a4 4 0 0 0 8 0v-3\"/><circle cx=\"20\" cy=\"12\" r=\"2\"/>", "🧭": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m15.5 8.5-2 5-5 2 2-5z\"/>", "💭": "<path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z\"/>", "🌊": "<path d=\"M2 8c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2\"/><path d=\"M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2\"/><path d=\"M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2\"/>", "🤝": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0\"/><path d=\"M16 4.5a3.5 3.5 0 0 1 0 7\"/><path d=\"M18 14a6.5 6.5 0 0 1 3.5 6\"/>", "🪜": "<path d=\"M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10\"/>", "🍃": "<path d=\"M5 19c0-9 6-14 15-15-1 9-6 15-15 15z\"/><path d=\"M5 19 14 10\"/>", "📖": "<path d=\"M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z\"/><path d=\"M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z\"/>", "🧠": "<path d=\"M9.5 3A3 3 0 0 0 6.5 6 3 3 0 0 0 4 9a3 3 0 0 0 .5 5A3 3 0 0 0 7 19a2.5 2.5 0 0 0 5 0V5a2 2 0 0 0-2.5-2z\"/><path d=\"M14.5 3a3 3 0 0 1 3 3A3 3 0 0 1 20 9a3 3 0 0 1-.5 5 3 3 0 0 1-2.5 5 2.5 2.5 0 0 1-5 0\"/>", "📊": "<path d=\"M3 3v18h18\"/><path d=\"M8 17v-5M13 17V8M18 17v-8\"/>", "📈": "<path d=\"M3 17 9 11l4 4 8-8\"/><path d=\"M15 7h6v6\"/>", "✨": "<path d=\"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z\"/><path d=\"M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z\"/>", "ℹ️": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v6M12 7.5v.5\"/>"};
   const navIcon = (e) => NAVICONS[e] ? `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${NAVICONS[e]}</svg>` : e;
   const groups = [
     ['Start', [['index.html', '🏠', 'Home'], ['foryou.html', '✨', 'For you'], ['symptoms.html', '🩺', 'Symptoms'], ['questionnaires.html', '📋', 'Questionnaires', [['p-phq', 'Depression'], ['p-gad', 'Anxiety'], ['p-hist', 'My scores']]], ['prescribe.html', '🧭', 'Find by need']]],
@@ -22,7 +22,7 @@ const modeText = (therapy, education) => (MODE === 'education' ? education : the
       ['brain.html', '🧠', 'Brain Lab', [['p-map', 'Brain map'], ['p-stroop', 'Stroop'], ['p-flanker', 'Flanker'], ['p-gonogo', 'Go / No-Go'], ['p-threat', 'Threat search'], ['p-orbit', 'Odd orbit'], ['p-nback', 'N-back'], ['p-span', 'Digit span'], ['p-pairs', 'Memory pairs'], ['p-trail', 'Trail Making A & B'], ['p-sort', 'Card sort switch'], ['p-rt', 'Reaction time'], ['p-screen', 'Practice screener'], ['p-workout', 'Brain Workout']]],
       ['results.html', '📊', 'Results'],
     ]],
-    ['You', [['progress.html', '📈', 'My progress']]],
+    ['You', [['progress.html', '📈', 'My progress'], ['record.html', '🗂️', 'Record room']]],
     ['Info', [['clinicians.html', '🩺', 'For clinicians'], ['about.html', 'ℹ️', 'About']]],
   ];
   const here = location.pathname.split('/').pop() || 'index.html';
@@ -278,6 +278,93 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
 };
+
+// Record room: each client's work kept as numbered sessions, found by a 10-digit phone number.
+// While a session is open, the site works on that client's data; pausing or ending it saves the
+// data back into the record and brings back what this browser had before. All of it stays in
+// this browser.
+const recordRoom = (() => {
+  const KEY = 'record-room';
+  // Device settings stay with the browser; every other saved key belongs to the client.
+  const KEEP = new Set([KEY, 'theme', 'site-mode', 'msl-notice-ack', 'nav-collapsed', 'nav-groups', 'lang', 'std-mode', 'q-pick']);
+  const load = () => store.get(KEY, null) || { clients: {}, active: null, idle: null };
+  const save = (r) => store.set(KEY, r);
+  const keys = () => { const out = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!KEEP.has(k)) out.push(k); } return out; };
+  const snapshot = () => Object.fromEntries(keys().map((k) => [k, localStorage.getItem(k)]));
+  const restore = (data) => { keys().forEach((k) => localStorage.removeItem(k)); Object.entries(data || {}).forEach(([k, v]) => { try { localStorage.setItem(k, v); } catch {} }); };
+  const find = (r, phone, sid) => (r.clients[phone]?.sessions || []).find((s) => s.id === sid);
+  const current = (r = load()) => (r.active ? { client: r.clients[r.active.phone], session: find(r, r.active.phone, r.active.sid) } : null);
+
+  // Copy the open session's data into its record (called on leaving a page and before showing records).
+  function sync() {
+    const r = load(); if (!r.active) return;
+    const s = find(r, r.active.phone, r.active.sid); if (!s) return;
+    s.data = snapshot(); s.updated = Date.now(); save(r);
+  }
+  // Pause ('paused') or end ('completed') the open session.
+  function close(status) {
+    const r = load(); if (!r.active) return;
+    const s = find(r, r.active.phone, r.active.sid);
+    if (s) { s.data = snapshot(); s.updated = Date.now(); s.status = status; if (status === 'completed') s.ended = Date.now(); }
+    restore(r.idle); r.active = null; r.idle = null; save(r);
+  }
+  // Open a session: its data becomes the site's working data.
+  function open(phone, sid) {
+    let r = load();
+    if (r.active && !(r.active.phone === phone && r.active.sid === sid)) { close('paused'); r = load(); }
+    const s = find(r, phone, sid); if (!s) return;
+    if (!r.active) r.idle = snapshot();
+    s.status = 'active'; s.ended = null; s.updated = Date.now();
+    r.active = { phone, sid };
+    restore(s.data); save(r);
+  }
+  // Start the client's next session. It carries on from the latest session, so scores and
+  // progress build up over time; a new client starts empty, with their name filled in.
+  function start(phone, name) {
+    const r = load();
+    const c = r.clients[phone] || (r.clients[phone] = { phone, name: name || '', created: Date.now(), sessions: [] });
+    if (name && !c.name) c.name = name;
+    const last = c.sessions[c.sessions.length - 1];
+    if (last && r.active && r.active.phone === phone && r.active.sid === last.id) last.data = snapshot();
+    const base = last ? { ...last.data } : (c.name ? { profile: JSON.stringify({ name: c.name }) } : {});
+    const s = { id: Date.now().toString(36), n: (last ? last.n : 0) + 1, started: Date.now(), updated: Date.now(), ended: null, status: 'paused', base, data: { ...base }, notes: '' };
+    c.sessions.push(s); save(r);
+    open(phone, s.id);
+    return s;
+  }
+  // Restart a session: back to how it was when it started.
+  function restart(phone, sid) {
+    const r = load(); const s = find(r, phone, sid); if (!s) return;
+    s.data = { ...s.base }; s.started = Date.now(); s.updated = Date.now();
+    const isOpen = r.active && r.active.phone === phone && r.active.sid === sid;
+    save(r);
+    if (isOpen) { restore(s.data); } else open(phone, sid);
+  }
+  return { KEY, load, save, sync, close, open, start, restart, current };
+})();
+
+// While a session is open: a bar at the top of every page shows whose session it is.
+(function () {
+  if (new URLSearchParams(location.search).has('embed')) return;
+  const cur = recordRoom.current();
+  if (!cur || !cur.session) return;
+  const main = document.querySelector('main'); if (!main) return;
+  const fmt = (p) => p.slice(0, 5) + ' ' + p.slice(5);
+  const bar = el('div', { class: 'sess-bar', role: 'status' },
+    el('span', { class: 'sess-dot', 'aria-hidden': 'true' }),
+    el('span', {}, 'In session: ', el('b', {}, cur.client.name || 'Client'), ` · ${fmt(cur.client.phone)} · Session ${cur.session.n}`),
+    el('span', { class: 'sess-actions' },
+      el('a', { href: 'record.html' }, 'Record room'),
+      el('button', { type: 'button', class: 'ghost', onclick: () => { recordRoom.close('paused'); location.href = 'record.html'; } }, 'Pause'),
+      el('button', { type: 'button', onclick: (e) => {
+        if (e.target.dataset.arm !== '1') { e.target.dataset.arm = '1'; e.target.textContent = 'Click again to end'; return; }
+        recordRoom.close('completed'); location.href = 'record.html';
+      } }, 'End session')));
+  main.prepend(bar);
+  window.addEventListener('pagehide', () => recordRoom.sync());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) recordRoom.sync(); });
+})();
+
 function setupTabs(root = document) {
   root.querySelectorAll('.tabs').forEach((tabs) => {
     const btns = [...tabs.querySelectorAll('button')];
