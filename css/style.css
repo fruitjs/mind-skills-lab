@@ -619,3 +619,25 @@ input[type=text], input[type=number], textarea, select { border-radius: 5px; }
 .info-dlg, .theme-pop { border-radius: 10px; box-shadow: 0 20px 50px -20px rgba(31,35,40,.4); }
 .progress > div { background: var(--accent); }
 footer.site { background: var(--surface-2); }
+
+/* Symptom pathway: activity played inline, step statuses, tracker on activity pages */
+.chip.st-done { background: #e6f4ec; border-color: #1d8553; color: #146c41; font-weight: 600; }
+.chip.st-progress { background: #fff4e0; border-color: #c77700; color: #8a5200; font-weight: 600; }
+.chip.st-todo { color: var(--muted); }
+[data-theme=dark] .chip.st-done { background: rgba(29,133,83,.2); color: #6fd3a0; }
+[data-theme=dark] .chip.st-progress { background: rgba(199,119,0,.2); color: #f3b75a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .chip.st-done { background: rgba(29,133,83,.2); color: #6fd3a0; } :root:not([data-theme=light]) .chip.st-progress { background: rgba(199,119,0,.2); color: #f3b75a; } }
+.step.playing { background: var(--surface-2); margin: 0 -12px; padding: 12px; border-radius: 8px; }
+.player { margin-top: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); overflow: hidden; scroll-margin-top: 80px; }
+.player-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.play-frame { display: block; width: 100%; height: 70vh; border: 0; background: var(--bg); }
+.path-strip { margin-top: 28px; }
+.path-strip h2 { margin: 0; }
+.path-strip .rx-head button { margin-left: auto; min-height: 0; padding: 6px 12px; font-size: .85rem; }
+.path-strip .step.next { background: var(--surface-2); margin: 0 -12px; padding: 12px; border-radius: 8px; }
+/* Embedded activity (inside the pathway page) */
+html.embed header.site, html.embed nav.sidenav, html.embed .nav-scrim, html.embed footer.site, html.embed .notice-bar, .embed-hide { display: none !important; }
+html.embed body { padding: 0 !important; background: var(--bg); }
+html.embed body > * { margin-left: 0 !important; }
+html.embed main.wrap { margin: 0 !important; padding: 12px !important; max-width: none; }
+html.embed main > .card { margin-bottom: 0; }

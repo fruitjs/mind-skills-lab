@@ -26,6 +26,26 @@ const modeText = (therapy, education) => (MODE === 'education' ? education : the
     ['Info', [['clinicians.html', '🩺', 'For clinicians'], ['about.html', 'ℹ️', 'About']]],
   ];
   const here = location.pathname.split('/').pop() || 'index.html';
+  // Embedded mode (?embed=1): the symptom pathway shows one activity inside its own page.
+  // Only that activity is shown; the menu, header, notice and footer are hidden.
+  const EMBED = new URLSearchParams(location.search).has('embed') && window.top !== window;
+  if (EMBED) {
+    document.documentElement.classList.add('embed');
+    document.addEventListener('DOMContentLoaded', () => {
+      const main = document.querySelector('main');
+      const target = location.hash && document.getElementById(location.hash.slice(1));
+      if (main && target && main.contains(target)) {
+        for (let n = target; n !== main; n = n.parentElement) {
+          [...n.parentElement.children].forEach((s) => { if (s !== n && s.tagName !== 'SCRIPT') s.classList.add('embed-hide'); });
+        }
+      } else main?.querySelector(':scope > .hero')?.classList.add('embed-hide');
+    });
+    // Links to other pages leave the embedded view and open in the full window.
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (a && !a.getAttribute('href').startsWith('#') && !a.target) a.target = '_top';
+    }, true);
+  }
 
   const header = document.createElement('header');
   header.className = 'site';
@@ -163,6 +183,55 @@ const modeText = (therapy, education) => (MODE === 'education' ? education : the
     '<a href="#" class="notice-link">Safety notice and crisis helplines</a></div>';
   document.body.append(footer);
 
+  // Symptom pathway tracker: on a page that holds a step of the user's pathway, list every
+  // step at the bottom with its status, so the other steps are one click away.
+  const PATH_KEY = 'symptom-path';
+  const PATH_LABEL = { done: '✓ Completed', progress: 'In progress', todo: 'Not started' };
+  const readPath = () => { try { return JSON.parse(localStorage.getItem(PATH_KEY) || 'null'); } catch { return null; } };
+  const pathHere = (p) => !!(p && p.sym && p.sym.length && Array.isArray(p.list) && p.list.some((s) => s.href.split('#')[0] === here));
+  if (!EMBED && here !== 'symptoms.html' && pathHere(readPath())) {
+    const strip = document.createElement('section');
+    strip.className = 'wrap path-strip';
+    strip.setAttribute('aria-label', 'Your symptom pathway');
+    footer.before(strip);
+    const logged = (p, s) => (s.logs || []).some((k) => { try { return JSON.parse(localStorage.getItem('brain-log-' + k) || '[]').some((e) => e.t >= p.start); } catch { return false; } });
+    const drawStrip = () => {
+      const p = readPath();
+      if (!pathHere(p)) { strip.hidden = true; return; }
+      strip.hidden = false;
+      p.done = p.done || {}; p.started = p.started || {};
+      const cur = p.list.find((s) => s.href === here + location.hash) || (!location.hash && p.list.find((s) => s.href.split('#')[0] === here)) || null;
+      if (cur && !p.started[cur.id]) { p.started[cur.id] = Date.now(); localStorage.setItem(PATH_KEY, JSON.stringify(p)); }
+      const st = (s) => (p.done[s.id] || logged(p, s) ? 'done' : p.started[s.id] ? 'progress' : 'todo');
+      const n = p.list.filter((s) => st(s) === 'done').length;
+      strip.innerHTML = '<div class="card"><div class="row" style="justify-content:space-between;align-items:baseline">' +
+        `<h2>Your pathway</h2><a href="symptoms.html">Back to the full pathway</a></div>` +
+        `<p class="meta">${n} of ${p.list.length} steps complete</p>` +
+        `<div class="progress" style="margin:4px 0 10px;height:8px"><div style="width:${p.list.length ? 100 * n / p.list.length : 0}%"></div></div><ol class="path-steps">` +
+        p.list.map((s, i) => {
+          const k = st(s), me = s === cur;
+          const btn = logged(p, s) ? '' : `<button type="button" class="${k === 'done' ? 'ghost' : ''}" data-done="${s.id}" aria-pressed="${k === 'done'}">${k === 'done' ? '✓ Completed' : 'Mark complete'}</button>`;
+          return `<li class="step${k === 'done' ? ' done' : ''}${me ? ' next' : ''}"><div class="step-num" aria-hidden="true">${k === 'done' ? '✓' : i + 1}</div>` +
+            `<div class="step-body"><div class="rx-head"><a class="rx-title" href="${s.href}"${me ? ' aria-current="step"' : ''}>${s.t}</a>` +
+            `<span class="chip st-${k}">${PATH_LABEL[k]}</span>${me ? '<span class="chip region">You are here</span>' : ''}${btn}</div></div></li>`;
+        }).join('') + '</ol></div>';
+    };
+    strip.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-done]');
+      if (!b) return;
+      const p = readPath(); p.done = p.done || {};
+      if (p.done[b.dataset.done]) delete p.done[b.dataset.done]; else p.done[b.dataset.done] = Date.now();
+      localStorage.setItem(PATH_KEY, JSON.stringify(p));
+      drawStrip();
+    });
+    // Keep statuses current: tab changes, other tabs, and results logged by the activity on this page.
+    window.addEventListener('hashchange', drawStrip);
+    window.addEventListener('storage', (e) => { if (e.key === PATH_KEY || (e.key || '').startsWith('brain-log-')) drawStrip(); });
+    window.addEventListener('pageshow', drawStrip);
+    ['click', 'keyup'].forEach((t) => document.addEventListener(t, (e) => { if (!strip.contains(e.target)) setTimeout(drawStrip, 60); }));
+    drawStrip();
+  }
+
   // Safety notice: a bar fixed to the bottom of the screen until the user acknowledges it.
   // The acknowledgement is remembered in this browser; the footer link shows the notice again.
   const NOTICE_KEY = 'msl-notice-ack';
@@ -189,7 +258,7 @@ const modeText = (therapy, education) => (MODE === 'education' ? education : the
     if (focus) notice.querySelector('.notice-ack').focus();
   }
   footer.querySelector('.notice-link').addEventListener('click', (e) => { e.preventDefault(); showNotice(true); });
-  if (localStorage.getItem(NOTICE_KEY) !== '1') showNotice(false);
+  if (!EMBED && localStorage.getItem(NOTICE_KEY) !== '1') showNotice(false);
 })();
 
 // Small helpers used by the game scripts.
