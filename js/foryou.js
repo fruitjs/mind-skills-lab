@@ -1,6 +1,6 @@
 // For you page: life-stage profile → groups → remedies, games and common symptoms.
 (function () {
-  const APPR_C = { CBT: 'var(--cbt)', DBT: 'var(--dbt)', IPT: 'var(--ipt)', 'Exposure & EMDR': 'var(--exp)', 'Mindfulness & ACT': 'var(--mind)', 'All five': 'var(--accent)', 'Brain science': 'var(--brain)' };
+  const APPR_C = { CBT: 'var(--cbt)', DBT: 'var(--dbt)', IPT: 'var(--ipt)', Couples: 'var(--couple)', 'Exposure & EMDR': 'var(--exp)', 'Mindfulness & ACT': 'var(--mind)', 'All five': 'var(--accent)', 'Brain science': 'var(--brain)' };
 
   // Short form with only the fields this page uses.
   const about = $('#about');

@@ -105,7 +105,7 @@ const LIFE_GROUPS = [
     sym: ['argue', 'giving', 'anger', 'tense'],
     needs: { conflict: 1, emotion: 0.5, stress: 0.5 },
     remedies: ['Use "I feel ... when ... because ..." instead of "you always".', 'Take a 20-minute break when an argument overheats, then come back to it.', 'Set aside 10 minutes a day to talk without screens.', 'Notice and thank each other for small things.'],
-    games: [['iptgame', 'The role-dispute story models how to repair an argument.'], ['switch', 'DEAR MAN and GIVE skills for asking and listening.'], ['stop', 'Pause before saying something you will regret.']],
+    games: [['cpcheck', 'Each of you fills in a short check-in, then compare answers side by side.'], ['cprelay', 'Practise arguing more kindly as a team.'], ['cptalk', 'Structured conversations about roles, money, in-laws and closeness.'], ['iptgame', 'The role-dispute story models how to repair an argument.'], ['switch', 'DEAR MAN and GIVE skills for asking and listening.'], ['stop', 'Pause before saying something you will regret.']],
     refer: 'If there is fear, control or violence in the relationship, contact a domestic abuse service. Communication skills alone are not enough.' },
   { id: 'separated', kind: 'Relationship', t: 'Separated or divorced', icon: '🧩',
     match: (p) => p.marital === 'Separated or divorced',

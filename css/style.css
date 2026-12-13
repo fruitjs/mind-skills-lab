@@ -718,3 +718,47 @@ html.embed main > .card { margin-bottom: 0; }
 .rr-sum { margin: 6px 0 0; padding-left: 18px; font-size: .92rem; }
 #rr-list tr.sel td { background: var(--surface-2); font-weight: 600; }
 button.danger { color: #c62828; border-color: #c62828; }
+
+/* Couples counselling */
+:root { --couple: #c2185b; --cp-a: #007bc2; --cp-b: #1d8553; }
+:root[data-theme="dark"] { --couple: #f06292; --cp-a: #4fb3e8; --cp-b: #4cc38a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --couple: #f06292; --cp-a: #4fb3e8; --cp-b: #4cc38a; } }
+.cp-safe { margin: 0 0 16px; }
+.cp-names { margin-bottom: 16px; }
+.cp-name { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 160px; font-weight: 600; font-size: .9rem; }
+.cp-name input { padding: 9px 11px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-weight: 400; }
+.cp-pick { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.q-opts.cp-5 { grid-template-columns: repeat(5, 1fr); }
+.q-opts.cp-yn { grid-template-columns: repeat(2, minmax(0, 140px)); }
+@media (max-width: 640px) { .q-opts.cp-5 { grid-template-columns: 1fr; } .q-opts.cp-5 label { min-height: 40px; } }
+.cp-who { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 8px; }
+.cp-who button { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.cp-who button[aria-pressed="true"].cp-a { background: var(--cp-a); border-color: var(--cp-a); color: #fff; }
+.cp-who button[aria-pressed="true"].cp-b { background: var(--cp-b); border-color: var(--cp-b); color: #fff; }
+.cp-chip { display: inline-block; padding: 1px 10px; border-radius: 999px; font-weight: 700; color: #fff; }
+.cp-chip.cp-a { background: var(--cp-a); } .cp-chip.cp-b { background: var(--cp-b); }
+:root[data-theme="dark"] .cp-chip, :root[data-theme="dark"] .cp-who button[aria-pressed="true"] { color: #06121c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cp-chip, :root:not([data-theme="light"]) .cp-who button[aria-pressed="true"] { color: #06121c; } }
+.cp-subs { display: grid; gap: 6px; margin: 10px 0; }
+.cp-sub { display: grid; grid-template-columns: minmax(120px, 220px) 1fr auto; gap: 10px; align-items: center; font-size: .92rem; }
+.cp-sub .progress, .cp-bar .progress, .cp-warm .progress { height: 10px; }
+.cp-prompt { padding: 16px; border-radius: 8px; background: var(--surface-2); border-left: 4px solid var(--couple); margin: 8px 0 10px; }
+.cp-turn { margin: 0 0 8px; font-weight: 500; }
+.cp-q { font-size: 1.15rem; font-weight: 600; margin: 6px 0; }
+.cp-timer { margin-top: 6px; }
+.cp-clock { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 3.2em; color: var(--couple); }
+.cp-timer select, #p-know select { width: auto; } 
+.cp-timer select { padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; }
+.cp-notes { display: block; margin-top: 14px; }
+.cp-notes textarea { width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; resize: vertical; }
+.cp-pass { text-align: center; padding: 28px 12px; border: 2px dashed var(--border); border-radius: 8px; margin: 12px 0; }
+.cp-pass p { font-size: 1.1rem; }
+.cp-how { padding-left: 20px; }
+#p-know select, #p-relay select { padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; }
+.cp-warm { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; margin: 10px 0; }
+.cp-warm .progress > div { background: linear-gradient(90deg, #e0a100, var(--couple)); }
+.cp-compare { display: grid; grid-template-columns: minmax(110px, 200px) 1fr 1fr; gap: 8px 14px; align-items: center; font-size: .92rem; }
+.cp-bar { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+.cp-bar.cp-a .progress > div { background: var(--cp-a); } .cp-bar.cp-b .progress > div { background: var(--cp-b); }
+.cp-a-t { color: var(--cp-a); } .cp-b-t { color: var(--cp-b); }
+@media (max-width: 560px) { .cp-sub { grid-template-columns: 1fr auto; } .cp-sub .progress { grid-column: 1 / -1; grid-row: 2; } .cp-compare { grid-template-columns: 1fr 1fr 1fr; } }
