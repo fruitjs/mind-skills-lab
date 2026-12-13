@@ -30,6 +30,24 @@ const GROUPS = [
     if (inv.length) out.push(`Relationship map: ${inv.map((p) => `${p.n} (${['', 'very close', 'close', 'somewhat close'][p.c]}, ${p.f.toLowerCase()})`).join('; ')}`);
     return out;
   }],
+  ['Couples', ['cp-names', 'cp-pick', 'cp-q-sat', 'cp-q-conf', 'cp-q-conn', 'cp-draft-sat-a', 'cp-draft-sat-b', 'cp-draft-conf-a', 'cp-draft-conf-b', 'cp-draft-conn-a', 'cp-draft-conn-b', 'cp-talk', 'cp-talk-notes', 'cp-talk-min', 'cp-know', 'cp-relay'], () => {
+    const out = [];
+    const nm = store.get('cp-names', {});
+    const who = (w) => (nm[w] || '').trim() || (w === 'a' ? 'Partner A' : 'Partner B');
+    [['sat', 'Relationship satisfaction', 32], ['conf', 'Conflict patterns', 36], ['conn', 'Connection and trust', 48]].forEach(([k, n, m]) => {
+      const h = store.get('cp-q-' + k, []); if (!h.length) return;
+      ['a', 'b'].forEach((w) => {
+        const mine = h.filter((e) => e.who === w); if (!mine.length) return;
+        const last = mine[mine.length - 1];
+        out.push(`${n} (${who(w)}): ${mine.length} result${mine.length > 1 ? 's' : ''}, latest ${last.score}/${m} (${last.band}) on ${new Date(last.t).toLocaleDateString()}`);
+      });
+    });
+    const t = store.get('cp-talk', {}); const done = Object.entries(t).filter(([, v]) => v.done).map(([k]) => k);
+    if (done.length) out.push(`Guided conversations finished: ${done.join(', ')}`);
+    const kn = store.get('cp-know', []); if (kn.length) { const l = kn[kn.length - 1]; out.push(`Know me better: ${kn.length} game${kn.length > 1 ? 's' : ''}, latest ${l.a + l.b} of ${l.n} guessed right`); }
+    const r = store.get('cp-relay', {}); Object.entries(r).forEach(([k, v]) => out.push(`Warmth relay (${k}): best warmth ${v.best}%, played ${v.plays}×`));
+    return out;
+  }],
   ['Exposure', ['exp-ladder'], () => {
     const l = store.get('exp-ladder', []); if (!l.length) return [];
     const out = [`Fear ladder: ${l.filter((x) => x.done).length} of ${l.length} steps climbed`];

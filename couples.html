@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Couples counselling: check-ins, conversations and games</title>
+<meta name="description" content="Relationship check-ins each partner fills in, guided conversation sets for married couples, and two games couples play together. Original practice tools for couples counselling.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <span class="meta">Couples counselling</span>
+    <h1>Work on your marriage together</h1>
+    <p>Each partner fills in short relationship check-ins, then you compare answers side by side. Guided conversations give you something structured to talk about, and two games help you practise understanding each other and arguing more kindly. Everything stays in this browser.</p>
+  </section>
+
+  <div class="feedback warn cp-safe" role="note"><b>Is it safe to work on this together?</b> Couples work is for relationships where both people feel safe. If either of you is afraid of the other, is being hurt, threatened or controlled, please do not use these together. Take the private <a href="#p-check" data-goto="safety">safety check</a> on your own, and contact a domestic abuse helpline: India Women Helpline <b>181</b>, US <b>1-800-799-7233</b>, UK <b>0808 2000 247</b>.</div>
+
+  <div class="card cp-names">
+    <h2>Who is playing?</h2>
+    <p class="lede">Add your first names or initials. They label your answers and turns. Leave them blank to use Partner A and Partner B.</p>
+    <div class="row">
+      <label class="cp-name">Partner A<input type="text" id="cp-a" maxlength="24" placeholder="Partner A" autocomplete="off"></label>
+      <label class="cp-name">Partner B<input type="text" id="cp-b" maxlength="24" placeholder="Partner B" autocomplete="off"></label>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-panel="p-check">Relationship check-ins</button>
+    <button role="tab" aria-selected="false" data-panel="p-talk">Guided conversations</button>
+    <button role="tab" aria-selected="false" data-panel="p-know">Know me better</button>
+    <button role="tab" aria-selected="false" data-panel="p-relay">Warmth relay</button>
+    <button role="tab" aria-selected="false" data-panel="p-ours">Our results</button>
+  </div>
+
+  <section id="p-check" class="card">
+    <h2>Relationship check-ins</h2>
+    <p class="lede">Each of you answers on your own, ideally without looking at the other's answers. When you have both finished, open <b>Our results</b> to see where you agree and where you see things differently.</p>
+    <div class="q-pick cp-pick" role="group" aria-label="Choose a check-in" id="cp-pick"></div>
+    <div id="cp-form"></div>
+  </section>
+
+  <section id="p-talk" class="card hidden">
+    <h2>Guided conversations</h2>
+    <p class="lede">Prompt sets for couples to work through together, or for a counsellor to use in session. Take turns: one speaks, the other listens and sums up what they heard before replying. A turn timer keeps it fair.</p>
+    <div id="talk"></div>
+  </section>
+
+  <section id="p-know" class="card hidden">
+    <h2>Know me better</h2>
+    <p class="lede">Pass the phone between you. One partner secretly picks their true answer, then the other guesses it. Every reveal comes with a follow-up question, so a wrong guess starts a conversation rather than an argument.</p>
+    <div id="know"></div>
+  </section>
+
+  <section id="p-relay" class="card hidden">
+    <h2>Warmth relay</h2>
+    <p class="lede">A cooperative game. You play one everyday disagreement together, taking turns to choose what to say. Gentle start-ups, owning your part and repair attempts raise the shared warmth meter. Criticism, contempt, defensiveness and shutting down lower it. You win or lose as a team.</p>
+    <div id="relay"></div>
+  </section>
+
+  <section id="p-ours" class="card hidden">
+    <div id="ours"></div>
+  </section>
+
+  <p class="meta q-credit">The check-ins on this page are original practice questionnaires written for Mind Skills Lab. They are modelled on areas that couples research commonly measures (satisfaction, conflict patterns, responsiveness and trust) but they are not published, validated instruments, they have no norms, and their bands are rough guides only. They are not a diagnosis. A counsellor can use them as conversation starters alongside a full assessment.</p>
+</main>
+<script src="js/common.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/info.js"></script>
+<script src="js/couples.js"></script>
+</body>
+</html>
